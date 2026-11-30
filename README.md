@@ -101,10 +101,20 @@ $env:QDRANT_COLLECTION = "marine_knowledge"
 
 ```powershell
 $env:MARINE_SENSOR_URL = "http://ship-edge:8080/api/telemetry"
+$env:MARINE_SENSOR_TOKEN = "可选令牌"
+$env:MARINE_SENSOR_INTERVAL = "10"
 ```
 
 接口约定返回 `{"vessel": "...", "metrics": [{"id", "name", "unit", "value", "min", "max", "baseline"}]}`。
 刷新接口：`POST /api/sensors/refresh`。
+
+也支持边缘节点主动推送：
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:4173/api/sensors/ingest `
+  -ContentType 'application/json' `
+  -Body '{"vessel":"远海轮","source":"edge-push","metrics":[{"id":"me-lube-pressure","name":"主机滑油压力","unit":"MPa","value":0.17,"min":0.22,"max":0.45}]}'
+```
 
 需要联调时，可先启动本地遥测模拟器：
 

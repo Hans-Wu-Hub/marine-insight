@@ -273,6 +273,15 @@ def sensors_refresh():
     return jsonify(sensor_store.refresh())
 
 
+@app.post("/api/sensors/ingest")
+def sensors_ingest():
+    payload = request.get_json(silent=True) or {}
+    try:
+        return jsonify(sensor_store.ingest(payload))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+
 @app.route("/")
 def index():
     return send_from_directory(FRONTEND_DIR, "index.html")

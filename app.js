@@ -1197,6 +1197,14 @@ function renderSettings() {
               <label for="sensor-url">传感器数据接口</label>
               <input id="sensor-url" value="" placeholder="http://ship-edge:8080/api/telemetry" />
             </div>
+            <div class="form-group">
+              <label for="sensor-token">接入令牌（可选）</label>
+              <input id="sensor-token" type="password" value="" placeholder="Bearer token，可留空" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="sensor-interval">拉取间隔（秒）</label>
+              <input id="sensor-interval" type="number" min="1" value="10" />
+            </div>
           </div>
         </div>
         <div class="settings-section">
@@ -1518,6 +1526,8 @@ async function loadSettingsForm() {
     setFieldValue("llm-base-url", data.llm_base_url || "");
     setFieldValue("llm-model", data.llm_model || "");
     setFieldValue("sensor-url", data.sensor_url || "");
+    setFieldValue("sensor-token", data.sensor_token ? "" : "");
+    setFieldValue("sensor-interval", String(data.sensor_interval ?? 10));
     const retriever = document.getElementById("retriever-select");
     if (retriever) retriever.value = data.retriever || "semantic";
     const deep = document.getElementById("deep-search-toggle");
@@ -1525,6 +1535,10 @@ async function loadSettingsForm() {
     const keyInput = document.getElementById("llm-api-key");
     if (keyInput && data.llm_api_key) {
       keyInput.placeholder = data.llm_api_key.startsWith("••") ? "已配置（留空保持不变）" : "已配置";
+    }
+    const sensorToken = document.getElementById("sensor-token");
+    if (sensorToken && data.sensor_token) {
+      sensorToken.placeholder = "已配置（留空保持不变）";
     }
   } catch {
     /* 设置页保持默认值 */
@@ -1538,14 +1552,17 @@ function setFieldValue(id, value) {
 
 async function saveSettingsForm() {
   const keyValue = document.getElementById("llm-api-key")?.value.trim() || "";
+  const sensorTokenValue = document.getElementById("sensor-token")?.value.trim() || "";
   const payload = {
     llm_base_url: document.getElementById("llm-base-url")?.value.trim() || "",
     llm_model: document.getElementById("llm-model")?.value.trim() || "",
     sensor_url: document.getElementById("sensor-url")?.value.trim() || "",
+    sensor_interval: Number(document.getElementById("sensor-interval")?.value || 10),
     retriever: document.getElementById("retriever-select")?.value || "semantic",
     deep_search: document.getElementById("deep-search-toggle")?.checked ?? true,
   };
   if (keyValue && !keyValue.startsWith("••")) payload.llm_api_key = keyValue;
+  if (sensorTokenValue && !sensorTokenValue.startsWith("••")) payload.sensor_token = sensorTokenValue;
 
   try {
     const response = await fetch(`${API_BASE}/api/settings`, {

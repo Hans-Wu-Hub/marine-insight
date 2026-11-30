@@ -40,13 +40,23 @@ class SensorStore:
         thread.start()
 
     def _poll_loop(self) -> None:
-        while not self._stop_event.wait(10):
+        while not self._stop_event.wait(self._poll_interval()):
             url = (
                 os.getenv("MARINE_SENSOR_URL", "").strip()
                 or settings_store.get("sensor_url", "").strip()
             )
             if url:
                 self._fetch_remote()
+
+    @staticmethod
+    def _poll_interval() -> float:
+        raw = os.getenv("MARINE_SENSOR_INTERVAL", "").strip()
+        if raw:
+            try:
+                return max(1.0, float(raw))
+            except ValueError:
+                pass
+        return max(1.0, float(settings_store.get("sensor_interval", 10)))
 
     def _load(self) -> dict:
         if SNAPSHOT_FILE.exists():
@@ -148,8 +158,19 @@ class SensorStore:
         )
         if not url:
             return False
+        token = (
+            os.getenv("MARINE_SENSOR_TOKEN", "").strip()
+            or settings_store.get("sensor_token", "").strip()
+        )
+        headers = {"Authorization": f"Bearer {token}"} if token else {}
+        timeout = 5
+        if os.getenv("MARINE_SENSOR_TIMEOUT", "").strip():
+            try:
+                timeout = max(1, int(os.getenv("MARINE_SENSOR_TIMEOUT", "5")))
+            except ValueError:
+                pass
         try:
-            response = requests.get(url, timeout=5)
+            response = requests.get(url, headers=headers, timeout=timeout)
             response.raise_for_status()
             data = response.json()
             if not isinstance(data, dict) or "metrics" not in data:
@@ -161,6 +182,38 @@ class SensorStore:
             return True
         except (requests.RequestException, ValueError):
             return False
+
+    def ingest(self, payload: dict) -> dict:
+        if not isinstance(payload, dict) or not isinstance(payload.get("metrics"), list):
+            raise ValueError("payload 必须包含 metrics 数组")
+        metrics = []
+        for item in payload["metrics"]:
+            if not isinstance(item, dict) or "id" not in item:
+                continue
+            try:
+                value = float(item.get("value", 0))
+            except (TypeError, ValueError):
+                value = 0.0
+            metric = {
+                "id": str(item["id"]),
+                "name": str(item.get("name", item["id"])),
+                "unit": str(item.get("unit", "")),
+                "value": value,
+                "min": float(item.get("min", 0)),
+                "max": float(item.get("max", 0)),
+                "baseline": float(item.get("baseline", value)),
+                "trend": str(item.get("trend", "stable")),
+            }
+            metric["status"] = item.get("status") or self._status_for(metric)
+            metrics.append(metric)
+        with self._lock:
+            self._snapshot = {
+                "vessel": str(payload.get("vessel", "“远海”轮")),
+                "source": str(payload.get("source", "push")),
+                "generated_at": _now(),
+                "metrics": metrics,
+            }
+        return self.snapshot()
 
     def metrics_for(self, entry: dict | None) -> list[dict]:
         snapshot = self.snapshot()

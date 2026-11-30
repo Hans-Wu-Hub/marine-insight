@@ -15,6 +15,8 @@ DEFAULTS = {
     "llm_api_key": "",
     "llm_model": "gpt-4o-mini",
     "sensor_url": "",
+    "sensor_token": "",
+    "sensor_interval": 10,
     "retriever": "semantic",
     "deep_search": True,
 }
@@ -38,6 +40,8 @@ class SettingsStore:
         values = dict(self._values)
         if mask_secret and values.get("llm_api_key"):
             values["llm_api_key"] = "••••••••" + values["llm_api_key"][-4:]
+        if mask_secret and values.get("sensor_token"):
+            values["sensor_token"] = "••••••••" + values["sensor_token"][-4:]
         return values
 
     def update(self, payload: dict) -> dict:
@@ -52,8 +56,10 @@ class SettingsStore:
                         continue
                     self._values[key] = secret
                     continue
-                if key in {"llm_base_url", "llm_api_key", "llm_model", "sensor_url", "retriever"}:
+                if key in {"llm_base_url", "llm_api_key", "llm_model", "sensor_url", "sensor_token", "retriever"}:
                     self._values[key] = str(value).strip()
+                elif key == "sensor_interval":
+                    self._values[key] = max(1, int(value))
                 elif key == "deep_search":
                     self._values[key] = bool(value)
             DATA_DIR.mkdir(parents=True, exist_ok=True)
