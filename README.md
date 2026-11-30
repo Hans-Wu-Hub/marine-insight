@@ -123,15 +123,17 @@ python -m backend.smoke_test
 python -m backend.evaluate
 ```
 
-预热后预期达到 Top-1 准确率 100%、平均响应时间在数十毫秒级。
+评测集含 66 条故障描述（含 6 条非领域负例），输出 Top-1、Top-3、召回率和延迟分布。
 
 端到端联调：
 
 ```powershell
 python -m backend.integration_test
+python -m backend.load_test
 ```
 
-该脚本会启动遥测模拟器，验证“传感器接入 → 诊断问答 → 实时工况依据”整条链路。
+第一个脚本启动遥测模拟器，验证“传感器接入 → 诊断问答 → 实时工况依据”整条链路；
+第二个脚本模拟 100 个请求、10 并发，输出成功率、吞吐和延迟分位数。
 
 一键执行全部检查：
 

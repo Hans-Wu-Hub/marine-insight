@@ -9,7 +9,8 @@
 | 前后端开发 | Flask API + 原生 HTML/CSS/JS 单页应用 | 完成 |
 | 系统集成 | 传感器接入层、设置 API、遥测模拟器 | 完成 |
 | 部署 | Dockerfile + docker-compose（含可选 Qdrant） | 配置完成，待 Docker 机器验证 |
-| 评测指标 | Top-1 准确率 100%（10 条回归），预热后平均响应约 20 ms | 通过 |
+| 评测指标 | 66 条回归：Top-1 87.9%、Top-3 90.9%、召回率 100%，平均 18ms / P95 24ms | 通过 |
+| 并发能力 | 100 请求 / 10 并发：成功率 100%，37.4 req/s，P95 364ms | 通过 |
 | 高并发 | Docker 内 gunicorn 双 worker，预留横向扩展 | 配置完成 |
 
 ## 一键检查
@@ -18,6 +19,7 @@
 python -m backend.smoke_test
 python -m backend.evaluate
 python -m backend.integration_test
+python -m backend.load_test
 ```
 
 当前未完成项仅剩：在有 Docker 的机器上执行镜像构建，以及将遥测模拟器替换为真实船端数据地址。
