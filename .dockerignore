@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.git/
+.gitignore
+data/qdrant_local/
+data/*.npz
+.codex/
+*.png

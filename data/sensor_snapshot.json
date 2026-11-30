@@ -1,0 +1,51 @@
+{
+  "vessel": "“远海”轮",
+  "source": "simulation",
+  "generated_at": "14:31:52",
+  "metrics": [
+    {
+      "id": "me-lube-pressure",
+      "name": "主机滑油压力",
+      "unit": "MPa",
+      "value": 0.18,
+      "min": 0.22,
+      "max": 0.45,
+      "baseline": 0.31,
+      "status": "warning",
+      "trend": "down"
+    },
+    {
+      "id": "me-lube-temperature",
+      "name": "主机滑油温度",
+      "unit": "°C",
+      "value": 69.2,
+      "min": 45,
+      "max": 68,
+      "baseline": 58,
+      "status": "warning",
+      "trend": "up"
+    },
+    {
+      "id": "tc-vibration",
+      "name": "增压器振动",
+      "unit": "mm/s",
+      "value": 3.4,
+      "min": 0,
+      "max": 6,
+      "baseline": 3.2,
+      "status": "normal",
+      "trend": "stable"
+    },
+    {
+      "id": "sw-cooling-flow",
+      "name": "海水冷却流量",
+      "unit": "m³/h",
+      "value": 38.6,
+      "min": 40,
+      "max": 55,
+      "baseline": 44,
+      "status": "danger",
+      "trend": "down"
+    }
+  ]
+}

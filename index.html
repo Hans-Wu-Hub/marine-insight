@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="船擎智检——面向船舶装备故障诊断的智能问答与运维决策系统。"
+    />
+    <title>船擎智检 · 船舶装备智能诊断</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="m12 3-1.3 4.1a5.5 5.5 0 0 1-3.6 3.6L3 12l4.1 1.3a5.5 5.5 0 0 1 3.6 3.6L12 21l1.3-4.1a5.5 5.5 0 0 1 3.6-3.6L21 12l-4.1-1.3a5.5 5.5 0 0 1-3.6-3.6L12 3Z" />
+        <path d="M5 3v4M3 5h4M19 17v4M17 19h4" />
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" />
+        <path d="M8 9h8M8 13h5" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+      </symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24">
+        <path d="M3 12h4l2.4-7 4.2 14 2.4-7h5" />
+      </symbol>
+      <symbol id="i-report" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+        <path d="M14 2v6h6M8 13h8M8 17h6" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="m22 2-7 20-4-9-9-4Z" />
+        <path d="M22 2 11 13" />
+      </symbol>
+      <symbol id="i-paperclip" viewBox="0 0 24 24">
+        <path d="m21.4 11.6-8.9 8.9a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5" />
+      </symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24">
+        <rect x="9" y="2" width="6" height="12" rx="3" />
+        <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M10.3 2.9 1.8 17a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 2.9a2 2 0 0 0-3.4 0Z" />
+        <path d="M12 9v4M12 17h.01" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z" />
+        <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M8 7h8M8 11h6" />
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24">
+        <path d="M14.7 6.3a4.5 4.5 0 0 0-6-6l2.1 2.1-2.4 2.4-2.1-2.1a4.5 4.5 0 0 0 6 6L3 18l3 3 9.1-9.1a4.5 4.5 0 0 0 6-6l-2.1 2.1-2.4-2.4 2.1-2.1-.3-.3a4.5 4.5 0 0 0-3 2.4Z" />
+      </symbol>
+      <symbol id="i-trending" viewBox="0 0 24 24">
+        <path d="m3 17 6-6 4 4 8-8M15 7h6v6" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1" />
+        <path d="M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 7h-5V2M4 17h5v5" />
+        <path d="M18.5 9A8 8 0 0 0 5 5.3L3 7M5.5 15A8 8 0 0 0 19 18.7l2-1.7" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M4 4h16l-6.5 8v6l-3 2v-8Z" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="1" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+        <circle cx="19" cy="12" r="1" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="i-ship" viewBox="0 0 24 24">
+        <path d="M3 15h18l-3 5H6l-3-5ZM6 15V9h12v6M9 9V5h6v4M12 2v3" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" />
+      </symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24">
+        <rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" />
+      </symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24">
+        <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M2 9a14 14 0 0 1 20 0" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#diagnosis" aria-label="船擎智检首页">
+          <span class="brand-mark">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M8 23.5c4.3 3.1 8.8 3.1 13.1 0 2.7-2 5-2 6.9-.1" />
+              <path d="M11 20.5V13h14v7.5M16 13V9h4v4" />
+              <path d="M18 5v4" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>船擎智检</strong>
+            <small>MARINE INSIGHT</small>
+          </span>
+        </a>
+
+        <div class="workspace-name">
+          <span class="workspace-icon"><svg class="icon"><use href="#i-ship"></use></svg></span>
+          <span>
+            <small>当前船舶</small>
+            <strong>“远海”轮 · YM2024</strong>
+          </span>
+          <svg class="icon workspace-chevron"><use href="#i-chevron"></use></svg>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <p class="nav-label">工作台</p>
+          <button class="nav-item active" data-page="diagnosis">
+            <svg class="icon"><use href="#i-spark"></use></svg>
+            <span>智能诊断</span>
+            <span class="nav-pill">AI</span>
+          </button>
+          <button class="nav-item" data-page="knowledge">
+            <svg class="icon"><use href="#i-database"></use></svg>
+            <span>故障知识库</span>
+          </button>
+          <button class="nav-item" data-page="monitoring">
+            <svg class="icon"><use href="#i-activity"></use></svg>
+            <span>设备监测</span>
+            <span class="nav-alert">3</span>
+          </button>
+          <button class="nav-item" data-page="reports">
+            <svg class="icon"><use href="#i-report"></use></svg>
+            <span>诊断报告</span>
+          </button>
+
+          <p class="nav-label nav-label-second">系统</p>
+          <button class="nav-item" data-page="sources">
+            <svg class="icon"><use href="#i-book"></use></svg>
+            <span>数据与知识源</span>
+          </button>
+          <button class="nav-item" data-page="settings">
+            <svg class="icon"><use href="#i-settings"></use></svg>
+            <span>系统设置</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="edge-status">
+            <div class="edge-status-top">
+              <span class="status-dot"></span>
+              <strong>船端边缘节点在线</strong>
+              <span>12ms</span>
+            </div>
+            <div class="edge-meter"><span></span></div>
+            <small>知识库已同步 · 2 分钟前</small>
+          </div>
+          <button class="user-menu" id="user-menu" data-action="user-profile" aria-label="查看账号信息">
+            <span class="avatar">陈</span>
+            <span class="user-copy">
+              <strong>陈海川</strong>
+              <small>轮机长 · 高级权限</small>
+            </span>
+            <svg class="icon"><use href="#i-more"></use></svg>
+          </button>
+        </div>
+      </aside>
+
+      <button class="sidebar-scrim" id="sidebar-scrim" aria-label="关闭菜单"></button>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button menu-button" id="menu-button" aria-label="打开菜单">
+              <svg class="icon"><use href="#i-menu"></use></svg>
+            </button>
+            <div class="breadcrumbs">
+              <span>工作台</span>
+              <svg class="icon"><use href="#i-chevron"></use></svg>
+              <strong id="page-crumb">智能诊断</strong>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <div class="network-status" id="network-status">
+              <svg class="icon"><use href="#i-wifi"></use></svg>
+              <span>正在连接诊断服务</span>
+            </div>
+            <button class="icon-button notification-button" id="notification-button" aria-label="查看通知">
+              <svg class="icon"><use href="#i-bell"></use></svg>
+              <span></span>
+            </button>
+            <span class="topbar-divider"></span>
+            <div class="topbar-date">
+              <strong>2026年11月30日</strong>
+              <span>星期一 · 14:32</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="page-content" id="page-content"></div>
+      </main>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <input type="file" id="file-input" hidden accept=".pdf,.doc,.docx,.txt,.csv" />
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    ports:
+      - "4173:4173"
+    environment:
+      MARINE_RETRIEVER: ${MARINE_RETRIEVER:-semantic}
+      MARINE_SENSOR_URL: ${MARINE_SENSOR_URL:-}
+      QDRANT_URL: ${QDRANT_URL:-}
+      QDRANT_API_KEY: ${QDRANT_API_KEY:-}
+    volumes:
+      - app-data:/app/data
+      - modelscope-cache:/root/.cache/modelscope
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    profiles: ["qdrant"]
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant-storage:/qdrant/storage
+    restart: unless-stopped
+
+volumes:
+  app-data:
+  modelscope-cache:
+  qdrant-storage:
