@@ -5,7 +5,8 @@ on:
   pull_request:
 
 env:
-  PIP_INDEX_URL: https://pypi.tuna.tsinghua.edu.cn/simple
+  PIP_INDEX_URL: https://pypi.org/simple
+  MARINE_RETRIEVER: keyword
 
 jobs:
   test:
@@ -16,7 +17,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r backend/requirements.txt
+      - run: pip install -r backend/requirements-ci.txt
       - run: python -m backend.smoke_test
       - run: python -m backend.evaluate
       - run: python -m backend.integration_test
@@ -33,3 +34,7 @@ jobs:
           context: .
           push: false
           tags: marine-insight:ci
+          build-args: |
+            PIP_INDEX_URL=https://pypi.org/simple
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

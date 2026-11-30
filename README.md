@@ -38,6 +38,13 @@ $env:QDRANT_URL = "http://qdrant:6333"
 docker compose --profile qdrant up --build -d
 ```
 
+国内网络构建较慢时，可改用镜像源：
+
+```powershell
+$env:PIP_INDEX_URL = "https://pypi.tuna.tsinghua.edu.cn/simple"
+docker compose build --build-arg PIP_INDEX_URL=$env:PIP_INDEX_URL
+```
+
 ## 接入大模型（可选）
 
 默认使用内置模板生成回答。可在系统设置页直接填写 OpenAI 兼容接口信息并保存，
