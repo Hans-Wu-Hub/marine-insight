@@ -170,6 +170,7 @@ python -m backend.load_test
 
 完整的赛题对照见 [PROJECT_STATUS.md](E:/Project/PROJECT_STATUS.md)。
 参考资料见 [REFERENCES.md](E:/Project/REFERENCES.md)。
+交付文档见 [docs](E:/Project/docs)，提交压缩包位于 [deliverables/船擎智检_提交包.zip](E:/Project/deliverables/船擎智检_提交包.zip)。
 
 ## 已实现
 
