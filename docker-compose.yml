@@ -8,6 +8,9 @@ services:
       MARINE_SENSOR_URL: ${MARINE_SENSOR_URL:-}
       QDRANT_URL: ${QDRANT_URL:-}
       QDRANT_API_KEY: ${QDRANT_API_KEY:-}
+      NEO4J_URI: ${NEO4J_URI:-}
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-password}
     volumes:
       - app-data:/app/data
       - modelscope-cache:/root/.cache/modelscope
@@ -22,7 +25,20 @@ services:
       - qdrant-storage:/qdrant/storage
     restart: unless-stopped
 
+  neo4j:
+    image: neo4j:5
+    profiles: ["graph"]
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/password}
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j-data:/data
+    restart: unless-stopped
+
 volumes:
   app-data:
   modelscope-cache:
   qdrant-storage:
+  neo4j-data:

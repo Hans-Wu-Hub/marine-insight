@@ -220,12 +220,37 @@ class SemanticRetriever:
             return configured
         if Path(model_name).exists():
             return model_name
+        local_path = SemanticRetriever._find_local_path(model_name)
+        if local_path:
+            return local_path
         try:
             from modelscope import snapshot_download
 
             return snapshot_download(model_name)
         except Exception:
             return model_name
+
+    @staticmethod
+    def _find_local_path(model_name: str) -> str | None:
+        hub_name = model_name.replace("/", "--")
+        roots = [
+            Path.home() / ".cache" / "modelscope" / "models" / hub_name,
+            Path.home() / ".cache" / "huggingface" / "hub" / f"models--{hub_name}",
+        ]
+        for root in roots:
+            if not root.exists():
+                continue
+            snapshots = root / "snapshots"
+            if snapshots.exists():
+                children = [child for child in snapshots.iterdir() if child.is_dir()]
+                if children:
+                    children.sort(key=lambda path: path.stat().st_mtime, reverse=True)
+                    for child in children:
+                        if (child / "config.json").exists() or (child / "config_sentence_transformers.json").exists():
+                            return str(child)
+            if (root / "config.json").exists():
+                return str(root)
+        return None
 
     def _load_or_build(self):
         import numpy as np

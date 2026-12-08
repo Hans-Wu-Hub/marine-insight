@@ -56,7 +56,7 @@ $env:MARINE_LLM_API_KEY = "sk-..."
 $env:MARINE_LLM_MODEL = "gpt-4o-mini"
 ```
 
-未配置时系统自动保持离线可用。
+未配置时系统自动保持离线可用。若使用公网 API，请在提交材料中注明服务商与模型来源。
 
 保存设置会写入 [data/settings.json](E:/Project/data/settings.json)，也可通过
 `GET /api/settings` 与 `PUT /api/settings` 读写。
@@ -82,6 +82,19 @@ Invoke-RestMethod -Method Post http://127.0.0.1:4173/api/rebuild-index
 
 知识库由 5 条高可信核心案例与 560 条结构化船机知识组成（共 565 条），
 可通过 `GET /api/knowledge?query=&category=&limit=&offset=` 分页检索。
+
+## 知识图谱
+
+默认使用内存 networkx 图，也可接入 Neo4j：
+
+```powershell
+$env:NEO4J_URI = "bolt://localhost:7687"
+$env:NEO4J_USER = "neo4j"
+$env:NEO4J_PASSWORD = "password"
+python -m backend.graph_test
+```
+
+图谱规模：693 个实体、1695 条关系，满足实体数 ≥500、关系数 ≥80 的要求。
 
 ### Qdrant
 

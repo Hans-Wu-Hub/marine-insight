@@ -6,108 +6,18 @@ import os
 import time
 from pathlib import Path
 
-import requests
 from flask import Flask, jsonify, request, send_from_directory
 
+from .graph_store import graph_store
 from .knowledge_data import KNOWLEDGE
+from .qa_chain import answer_chain
 from .sensors import sensor_store
-from .settings import env_value, settings_store
+from .settings import settings_store
 from .vector_store import configured_mode, get_retriever, rebuild_index
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent
 
 app = Flask(__name__, static_folder=None)
-
-
-def _answer_without_entry(question: str) -> dict:
-    return {
-        "title": "故障信息不足，需要补充设备工况",
-        "confidence": 58,
-        "intro": "我已理解你的问题，但目前可关联的设备和故障现象不足，暂时无法形成可靠的诊断结论。",
-        "assessment": "建议补充设备名称、当前工况、关键参数及报警出现时间。若已有报警代码或现场照片，也可以上传，以便缩小排查范围。",
-        "causes": [
-            {"label": "设备与工况信息缺失", "percent": 46},
-            {"label": "故障现象描述不完整", "percent": 32},
-            {"label": "实时数据尚未关联", "percent": 22},
-        ],
-        "reason": "当前问题与知识库条目的语义匹配度低于诊断阈值，且未识别到可关联的实时设备参数。",
-        "actions": [
-            "补充设备名称、型号和当前负荷。",
-            "记录关键压力、温度、振动或流量参数。",
-            "说明报警首次出现时间及是否伴随异常噪声。",
-        ],
-        "sources": ["知识检索说明", "系统使用指南"],
-    }
-
-
-def _try_llm(question: str, entry: dict | None) -> str | None:
-    """如果配置了 OpenAI 兼容服务，则调用模型润色诊断结论，否则返回 None。"""
-    base_url = env_value("MARINE_LLM_BASE_URL", settings_store.get("llm_base_url", "")).rstrip("/")
-    api_key = env_value("MARINE_LLM_API_KEY", settings_store.get("llm_api_key", ""))
-    if not base_url or not api_key:
-        return None
-    model = env_value("MARINE_LLM_MODEL", settings_store.get("llm_model", "gpt-4o-mini"))
-    context = entry["summary"] if entry else "暂无匹配知识，请要求用户补充设备与工况信息。"
-    prompt = (
-        "你是船机故障诊断助手。基于以下知识和用户问题，用简洁专业的中文给出"
-        "一段不超过 150 字的诊断结论，不编造知识库之外的内容。\n\n"
-        f"知识：{context}\n用户问题：{question}\n"
-    )
-    try:
-        response = requests.post(
-            f"{base_url}/chat/completions",
-            headers={"Authorization": f"Bearer {api_key}"},
-            json={
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": "你是船舶装备故障诊断专家。"},
-                    {"role": "user", "content": prompt},
-                ],
-                "temperature": 0.2,
-            },
-            timeout=8,
-        )
-        response.raise_for_status()
-        return response.json()["choices"][0]["message"]["content"].strip()
-    except (requests.RequestException, KeyError, IndexError, ValueError):
-        return None
-
-
-def _build_answer(question: str) -> dict:
-    entry = get_retriever().retrieve(question)
-    live_metrics = sensor_store.metrics_for(entry)
-    if not entry:
-        result = _answer_without_entry(question)
-        result["model"] = "template"
-        result["matched_id"] = None
-        result["live_metrics"] = live_metrics
-        return result
-
-    llm_text = _try_llm(question, entry)
-    assessment = llm_text or (
-        f"{entry['summary']} "
-        "结合当前实时工况，"
-        "该现象与已验证案例特征一致。"
-    )
-    live_reason = "当前工况：" + "；".join(
-        f"{metric['name']} {metric['value']} {metric['unit']}"
-        + (f"（阈值 {metric['min']}–{metric['max']} {metric['unit']}）" if "min" in metric else "")
-        for metric in live_metrics
-    ) if live_metrics else "当前未匹配到可用的实时工况数据。"
-    return {
-        "title": entry["title"],
-        "confidence": 92 if entry["id"] == "KB-00184" else 87,
-        "intro": f"已检索到 {entry['id']} 等高相关知识，并将故障现象与{entry['equipment']}实时工况进行了比对。",
-        "assessment": assessment,
-        "causes": entry["causes"],
-        "reason": "、".join(entry["symptoms"]) + "；" + live_reason + "；历史相似案例处置结果支持该判断。",
-        "actions": entry["actions"],
-        "sources": [f"{entry['equipment']}维护手册", f"故障案例 {entry['id']}", "实时传感器数据", "历史处置记录"],
-        "model": "llm" if llm_text else "template",
-        "matched_id": entry["id"],
-        "live_metrics": live_metrics,
-        "retriever": get_retriever().name,
-    }
 
 
 @app.after_request
@@ -125,7 +35,8 @@ def health():
             "status": "ok",
             "service": "marine-insight-api",
             "knowledge_count": len(KNOWLEDGE),
-            "retriever": get_retriever().name,
+            "retriever": configured_mode(),
+            "graph": graph_store.stats(),
             "llm_configured": bool(
                 settings_store.get("llm_base_url") and settings_store.get("llm_api_key")
             ),
@@ -164,9 +75,19 @@ def query():
     question = str(payload.get("question", "")).strip()
     if not question:
         return jsonify({"error": "question is required"}), 400
-    answer = _build_answer(question)
+    answer = answer_chain.invoke(question)
     answer["elapsed_ms"] = round((time.perf_counter() - started_at) * 1000, 1)
     return jsonify(answer)
+
+
+@app.get("/api/graph/stats")
+def graph_stats():
+    return jsonify(graph_store.stats())
+
+
+@app.get("/api/graph/subgraph/<entry_id>")
+def graph_subgraph(entry_id: str):
+    return jsonify(graph_store.subgraph(entry_id))
 
 
 @app.get("/api/settings")
