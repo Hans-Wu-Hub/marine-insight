@@ -293,10 +293,28 @@ class SemanticRetriever:
         )
         return semantic + keyword_boost * 0.025
 
+    def _raw_scores(self, query: str):
+        import numpy as np
+
+        query_vec = self._model.encode(
+            [query],
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )[0]
+        semantic = (self._embeddings @ query_vec).astype(float)
+        keyword_boost = np.array(
+            [float(_score(query, entry)) for entry in KNOWLEDGE],
+            dtype=float,
+        )
+        return semantic, keyword_boost
+
     def retrieve(self, query: str) -> dict | None:
         if not query.strip():
             return None
-        scores = self._scores(query)
+        semantic, keyword_boost = self._raw_scores(query)
+        if float(keyword_boost.max()) == 0 and float(semantic.max()) < 0.62:
+            return None
+        scores = semantic + keyword_boost * 0.025
         best_index = int(scores.argmax())
         if scores[best_index] < 0.32:
             return None

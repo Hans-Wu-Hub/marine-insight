@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import statistics
 import time
+from math import log2
 
 from .app import app
 from .vector_store import get_retriever
@@ -100,13 +101,19 @@ def run() -> dict:
     client.post("/api/query", json={"question": "预热模型", "deep": False})
 
     top1_hits = 0
-    top3_hits = 0
     positive_cases = 0
+    negative_cases = 0
+    rejected = 0
     latencies = []
+    ranks = []
+    hits_at_k = {k: 0 for k in (1, 3, 5, 10)}
+    ndcg_at_k = {k: 0.0 for k in (1, 3, 5, 10)}
+
     for question, expected in CASES:
         if expected is not None:
             positive_cases += 1
-        top3_ids = [entry["id"] for entry in get_retriever().search(question, "全部")[:3]]
+        else:
+            negative_cases += 1
 
         started = time.perf_counter()
         response = client.post("/api/query", json={"question": question, "deep": False})
@@ -117,21 +124,45 @@ def run() -> dict:
         if expected is None:
             if matched is None:
                 top1_hits += 1
-                top3_hits += 1
+                rejected += 1
         else:
             if matched == expected:
                 top1_hits += 1
-            if expected in top3_ids:
-                top3_hits += 1
+            ranked_ids = [entry["id"] for entry in get_retriever().search(question, "全部")]
+            if expected in ranked_ids:
+                rank = ranked_ids.index(expected) + 1
+            else:
+                rank = None
+            ranks.append(rank)
+            if rank:
+                for k in hits_at_k:
+                    if rank <= k:
+                        hits_at_k[k] += 1
+                for k in ndcg_at_k:
+                    if rank <= k:
+                        ndcg_at_k[k] += 1 / log2(rank + 1)
+
+    precision_at_k = {
+        k: round(hits_at_k[k] / positive_cases / k, 4) if positive_cases else 0
+        for k in hits_at_k
+    }
+    reciprocal_ranks = [1 / rank for rank in ranks if rank]
+    mrr = round(sum(reciprocal_ranks) / positive_cases, 4) if positive_cases else 0
+    ndcg = {
+        k: round(ndcg_at_k[k] / positive_cases, 4) if positive_cases else 0
+        for k in ndcg_at_k
+    }
 
     return {
         "cases": len(CASES),
         "positive_cases": positive_cases,
+        "negative_cases": negative_cases,
         "top1_hits": top1_hits,
         "top1_accuracy": round(top1_hits / len(CASES), 4),
-        "top3_hits": top3_hits,
-        "top3_accuracy": round(top3_hits / len(CASES), 4),
-        "recall": round(top3_hits / positive_cases, 4) if positive_cases else 0,
+        "rejection_rate": round(rejected / negative_cases, 4) if negative_cases else 0,
+        "precision_at_k": precision_at_k,
+        "mrr": mrr,
+        "ndcg_at_k": ndcg,
         "avg_response_ms": round(statistics.fmean(latencies), 1),
         "p95_response_ms": round(_percentile(latencies, 0.95), 1),
     }
@@ -144,10 +175,18 @@ if __name__ == "__main__":
         f"({result['top1_hits']}/{result['cases']})"
     )
     print(
-        f"Top-3 准确率: {result['top3_accuracy'] * 100:.1f}% "
-        f"({result['top3_hits']}/{result['cases']})"
+        f"精确匹配 Top-1 准确率: {result['top1_accuracy'] * 100:.1f}%"
     )
-    print(f"召回率: {result['recall'] * 100:.1f}%")
+    print(
+        "Precision@k: "
+        + ", ".join(f"P@{k}={value * 100:.1f}%" for k, value in result["precision_at_k"].items())
+    )
+    print(f"MRR: {result['mrr'] * 100:.1f}%")
+    print(
+        "NDCG@k: "
+        + ", ".join(f"NDCG@{k}={value * 100:.1f}%" for k, value in result["ndcg_at_k"].items())
+    )
+    print(f"非领域问题拒绝率: {result['rejection_rate'] * 100:.1f}%")
     print(
         f"响应时间: 平均 {result['avg_response_ms']} ms, "
         f"P95 {result['p95_response_ms']} ms"

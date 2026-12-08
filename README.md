@@ -146,7 +146,8 @@ python -m backend.smoke_test
 python -m backend.evaluate
 ```
 
-评测集含 66 条故障描述（含 6 条非领域负例），输出 Top-1、Top-3、召回率和延迟分布。
+评测集含 66 条故障描述（含 6 条非领域负例），输出精确匹配 Top-1、Precision@k、
+MRR、NDCG@k、非领域拒绝率和延迟分布。
 
 端到端联调：
 
@@ -168,6 +169,7 @@ python -m backend.load_test
 会自动运行测试并构建 Docker 镜像。
 
 完整的赛题对照见 [PROJECT_STATUS.md](E:/Project/PROJECT_STATUS.md)。
+参考资料见 [REFERENCES.md](E:/Project/REFERENCES.md)。
 
 ## 已实现
 
