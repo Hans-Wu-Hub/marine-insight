@@ -10,6 +10,7 @@ dist/
 .ppt-build/
 .codex-finalizer/
 .video/
+.chart-data-*/
 MarineInsight.spec
 *.log
 .DS_Store
