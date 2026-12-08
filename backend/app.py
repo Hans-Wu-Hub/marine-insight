@@ -164,6 +164,21 @@ def monitoring():
                 "delta": "波动范围 0.4%",
             })
 
+    if not equipment:
+        status_text = {"normal": "正常", "warning": "关注", "danger": "告警"}
+        for index, metric in enumerate(metrics[:4]):
+            equipment.append({
+                "id": metric["id"],
+                "name": metric["name"],
+                "code": f"UCI-{index + 1:02d}",
+                "status": metric["status"],
+                "status_text": status_text.get(metric["status"], "正常"),
+                "reading": str(metric["value"]),
+                "unit": metric["unit"],
+                "label": "实时值",
+                "delta": "外部公开数据集",
+            })
+
     alert_map = {"warning": "warning", "danger": "danger", "normal": "info"}
     alerts = []
     for metric in metrics:

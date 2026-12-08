@@ -129,6 +129,19 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:4173/api/sensors/ingest `
   -Body '{"vessel":"远海轮","source":"edge-push","metrics":[{"id":"me-lube-pressure","name":"主机滑油压力","unit":"MPa","value":0.17,"min":0.22,"max":0.45}]}'
 ```
 
+### UCI 船用推进装置公开数据集
+
+已接入 UCI Naval Propulsion Plants 数据集作为外部真实数据源：
+
+```powershell
+$env:MARINE_SENSOR_URL = "uci://naval-propulsion"
+python -m backend.app
+```
+
+系统会按顺序读取 18 个燃气轮机推进装置测点，包括航速、轴扭矩、转速、
+高压涡轮温度压力、压气机参数、燃油流量和性能衰减系数。监测页会展示前四路工况，
+诊断问答会引用该数据源。
+
 需要联调时，可先启动本地遥测模拟器：
 
 ```powershell

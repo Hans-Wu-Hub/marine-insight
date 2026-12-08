@@ -158,6 +158,12 @@ class SensorStore:
         )
         if not url:
             return False
+        if url.startswith("uci://"):
+            from .uci_naval import next_snapshot
+
+            with self._lock:
+                self._snapshot = next_snapshot()
+            return True
         token = (
             os.getenv("MARINE_SENSOR_TOKEN", "").strip()
             or settings_store.get("sensor_token", "").strip()
