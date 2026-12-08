@@ -7,11 +7,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "deliverables"
-OUTPUT = OUT_DIR / "船擎智检_提交包.zip"
+OUTPUT = OUT_DIR / "船擎智检_提交包_full.zip"
 
 INCLUDE = [
     "backend",
     "data",
+    "deliverables",
     "docs",
     "tools",
     ".github",
@@ -39,8 +40,9 @@ EXCLUDE_PARTS = {
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    if OUTPUT.exists():
-        OUTPUT.unlink()
+    for old in OUT_DIR.glob("*.zip"):
+        if old != OUTPUT:
+            old.unlink()
     with zipfile.ZipFile(OUTPUT, "w", zipfile.ZIP_DEFLATED) as archive:
         for name in INCLUDE:
             path = ROOT / name
@@ -54,6 +56,8 @@ def main() -> None:
                     if any(part in relative for part in EXCLUDE_PARTS):
                         continue
                     if file.suffix == ".npz":
+                        continue
+                    if file.suffix == ".zip" and relative.startswith("deliverables/"):
                         continue
                     archive.write(file, relative)
     size_mb = OUTPUT.stat().st_size / 1048576

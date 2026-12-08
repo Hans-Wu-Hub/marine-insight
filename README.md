@@ -170,7 +170,16 @@ python -m backend.load_test
 
 完整的赛题对照见 [PROJECT_STATUS.md](E:/Project/PROJECT_STATUS.md)。
 参考资料见 [REFERENCES.md](E:/Project/REFERENCES.md)。
-交付文档见 [docs](E:/Project/docs)，提交压缩包位于 [deliverables/船擎智检_提交包.zip](E:/Project/deliverables/船擎智检_提交包.zip)。
+交付文档见 [docs](E:/Project/docs)。
+
+提交材料：
+
+- 项目概要：[项目概要介绍.md](E:/Project/docs/项目概要介绍.md)
+- 项目 PPT：[船擎智检_项目简介.pptx](E:/Project/deliverables/船擎智检_项目简介.pptx)
+- 演示视频：[船擎智检_项目演示视频.mp4](E:/Project/deliverables/船擎智检_项目演示视频.mp4)
+- 可执行程序：[MarineInsight.exe](E:/Project/deliverables/MarineInsight.exe)
+- 测试报告：[测试报告.md](E:/Project/deliverables/测试报告.md)
+- 完整压缩包：[船擎智检_提交包_full.zip](E:/Project/deliverables/船擎智检_提交包_full.zip)
 
 ## 已实现
 

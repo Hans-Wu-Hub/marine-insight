@@ -5,6 +5,12 @@ __pycache__/
 .mypy_cache/
 data/qdrant_local/
 data/*.npz
+build/
+dist/
+.ppt-build/
+.codex-finalizer/
+.video/
+MarineInsight.spec
 *.log
 .DS_Store
 Thumbs.db
