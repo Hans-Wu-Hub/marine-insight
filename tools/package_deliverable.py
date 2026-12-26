@@ -35,6 +35,7 @@ EXCLUDE_PARTS = {
     ".venv",
     "qdrant_local",
     ".git",
+    "target",
 }
 
 

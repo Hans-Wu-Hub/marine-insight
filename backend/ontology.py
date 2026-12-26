@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import Counter
 from functools import lru_cache
 import hashlib
+import re
 
 from .knowledge_data import KNOWLEDGE
 
@@ -230,6 +231,85 @@ def subgraph_for_entry(entry_id: str) -> dict:
         "nodes": list(node_index.values()),
         "links": links,
     }
+
+
+def _normalize_query(text: str) -> str:
+    return re.sub(r"[^0-9a-zA-Z\u4e00-\u9fff]+", "", str(text).lower())
+
+
+def _phrase_similarity(query: str, phrase: str) -> float:
+    """术语包含关系与字符二元组重叠，用于结构化图路径的轻量召回。"""
+    phrase = _normalize_query(phrase)
+    if not query or not phrase:
+        return 0.0
+    if phrase in query or query in phrase:
+        return 1.0
+    if len(query) < 2 or len(phrase) < 2:
+        return 0.0
+    query_grams = {query[index:index + 2] for index in range(len(query) - 1)}
+    phrase_grams = {phrase[index:index + 2] for index in range(len(phrase) - 1)}
+    if not query_grams or not phrase_grams:
+        return 0.0
+    return len(query_grams & phrase_grams) / min(len(query_grams), len(phrase_grams))
+
+
+@lru_cache(maxsize=1)
+def _retrieval_profiles() -> dict:
+    """从本体实例生成检索画像：设备、部件、原因、维修步骤与注意事项。"""
+    graph = build_ontology()
+    nodes = {node["id"]: node for node in graph["nodes"]}
+    profiles = {}
+    for entry_id, ids in graph["by_entry"].items():
+        profiles[entry_id] = {
+            "phenomenon": nodes[ids["phenomenon"]]["name"],
+            "equipment": nodes[ids["equipment"]]["name"],
+            "components": [nodes[node_id]["name"] for node_id in ids["components"]],
+            "causes": [nodes[node_id]["name"] for node_id in ids["causes"]],
+            "steps": [nodes[node_id]["name"] for node_id in ids["steps"]],
+            "precautions": [nodes[node_id]["name"] for node_id in ids["precautions"]],
+        }
+    return profiles
+
+
+def retrieval_scores(query: str) -> dict[str, float]:
+    """返回知识编号到 0..1 图结构匹配分的映射。
+
+    分数由现象、设备、部件、故障原因和维修步骤等图谱实体名称计算，
+    不读取语义向量；调用方可将它与关键词、语义分融合。
+    """
+    normalized = _normalize_query(query)
+    if not normalized:
+        return {}
+    raw: dict[str, float] = {}
+    for entry_id, profile in _retrieval_profiles().items():
+        score = 0.0
+        title_match = _phrase_similarity(normalized, profile["phenomenon"])
+        if title_match >= 1.0:
+            score += 8.0
+        elif title_match >= 0.45:
+            score += title_match * 3.5
+        if profile["equipment"] in normalized:
+            score += 1.5
+        for component in profile["components"]:
+            if component in normalized:
+                score += min(4.5, 1.2 + len(component) * 0.25)
+            else:
+                similarity = _phrase_similarity(normalized, component)
+                if similarity >= 0.7:
+                    score += similarity * 1.2
+        for cause in profile["causes"]:
+            similarity = _phrase_similarity(normalized, cause)
+            if similarity >= 0.75:
+                score += similarity * 3.0
+        for step in profile["steps"]:
+            if len(step) >= 4 and step in normalized:
+                score += 1.0
+        if score > 0:
+            raw[entry_id] = score
+    if not raw:
+        return {}
+    maximum = max(raw.values())
+    return {entry_id: score / maximum for entry_id, score in raw.items()}
 
 
 def export_graph() -> dict:

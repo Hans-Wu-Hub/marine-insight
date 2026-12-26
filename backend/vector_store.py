@@ -14,6 +14,7 @@ from pathlib import Path
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 from .knowledge_data import KNOWLEDGE
+from .ontology import retrieval_scores
 from .retrieval import _score, retrieve as keyword_retrieve
 from .settings import settings_store
 
@@ -324,7 +325,9 @@ class SemanticRetriever:
             [float(_score(query, entry)) for entry in KNOWLEDGE],
             dtype=float,
         )
-        return semantic + keyword_boost * 0.025
+        graph_scores = retrieval_scores(query)
+        graph_boost = np.array([graph_scores.get(entry["id"], 0.0) for entry in KNOWLEDGE], dtype=float)
+        return semantic + keyword_boost * 0.025 + graph_boost * 0.08
 
     def _raw_scores(self, query: str):
         import numpy as np
@@ -339,15 +342,17 @@ class SemanticRetriever:
             [float(_score(query, entry)) for entry in KNOWLEDGE],
             dtype=float,
         )
-        return semantic, keyword_boost
+        graph_scores = retrieval_scores(query)
+        graph_boost = np.array([graph_scores.get(entry["id"], 0.0) for entry in KNOWLEDGE], dtype=float)
+        return semantic, keyword_boost, graph_boost
 
     def retrieve(self, query: str) -> dict | None:
         if not query.strip():
             return None
-        semantic, keyword_boost = self._raw_scores(query)
+        semantic, keyword_boost, graph_boost = self._raw_scores(query)
         if float(keyword_boost.max()) == 0 and float(semantic.max()) < 0.62:
             return None
-        scores = semantic + keyword_boost * 0.025
+        scores = semantic + keyword_boost * 0.025 + graph_boost * 0.08
         best_index = int(scores.argmax())
         if scores[best_index] < 0.32:
             return None
@@ -357,8 +362,8 @@ class SemanticRetriever:
         """返回融合排序：语义余弦分 + 规范化关键词命中加权。"""
         if not query.strip():
             return []
-        semantic, keyword_boost = self._raw_scores(query)
-        fused = semantic + keyword_boost * 0.025
+        semantic, keyword_boost, graph_boost = self._raw_scores(query)
+        fused = semantic + keyword_boost * 0.025 + graph_boost * 0.08
         order = fused.argsort()[::-1][:limit]
         allowed = not (float(keyword_boost.max()) == 0 and float(semantic.max()) < 0.62)
         return [
@@ -367,6 +372,7 @@ class SemanticRetriever:
                 "score": float(fused[index]),
                 "semantic_score": float(semantic[index]),
                 "keyword_score": float(keyword_boost[index]),
+                "graph_score": float(graph_boost[index]),
                 "matched": allowed and float(fused[index]) >= 0.32,
             }
             for index in order

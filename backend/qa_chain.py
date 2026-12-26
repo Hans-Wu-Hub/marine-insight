@@ -103,6 +103,7 @@ def _build_answer(
             "score": round(item["score"], 4),
             "semantic_score": round(item["semantic_score"], 4),
             "keyword_score": round(item["keyword_score"], 2),
+            "graph_score": round(item.get("graph_score", 0.0), 4),
         }
         for item in retrieved
     ]
@@ -144,6 +145,7 @@ def _build_answer(
         "generation_ms": generated.get("latency_ms"),
         "generation_cached": generated.get("cached", False),
         "retriever": retriever_name,
+        "retrieval_fusion": "semantic+keyword+knowledge_graph",
         "matched_id": entry["id"],
         "retrieved": evidence,
         "live_metrics": live_metrics,

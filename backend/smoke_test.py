@@ -25,6 +25,7 @@ def run() -> dict:
     query = client.post("/api/query", json={"question": "海水冷却泵流量下降"}).get_json()
     checks.append(("POST /api/query 命中", query.get("matched_id") == "KB-00412"))
     checks.append(("POST /api/query 实时工况", len(query.get("live_metrics", [])) >= 1))
+    checks.append(("三路检索证据", query.get("retrieval_fusion") == "semantic+keyword+knowledge_graph" and "graph_score" in (query.get("retrieved") or [{}])[0]))
 
     monitoring = client.get("/api/monitoring").get_json()
     checks.append(("GET /api/monitoring", len(monitoring.get("equipment", [])) == 4))

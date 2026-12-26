@@ -21,7 +21,7 @@ python -m backend.app
 | 语义向量 | BAAI/bge-small-zh-v1.5 | 24M | MIT |
 | 诊断生成 | Qwen/Qwen2.5-0.5B-Instruct | 0.49B | Apache-2.0 |
 
-服务主进程启动时预热混合检索和本地生成模型，实测约 15.4 秒后开始监听端口。可用环境变量调整：
+服务主进程启动时预热混合检索和本地生成模型，含长上下文预热推理实测约 18.1 秒后开始监听端口。可用环境变量调整：
 
 ~~~powershell
 $env:MARINE_LOCAL_LLM_PATH = "D:\models\Qwen2.5-0.5B-Instruct"
@@ -53,16 +53,16 @@ $env:NEO4J_PASSWORD = "password"
 python -m backend.graph_test
 ~~~
 
-后端会自动创建六类节点的唯一约束，并批量同步全部节点和关系。未配置 NEO4J_URI 时不需要数据库服务。
+后端会自动创建六类节点的唯一约束，并批量同步全部节点和关系。未配置 NEO4J_URI 时不需要数据库服务。已使用 Neo4j Community 5.26.2 实际内核完成 Bolt 导入验证，数据库内为 1,096 个节点、7,248 条关系并创建六个唯一约束，证据见 docs/Neo4j验证报告.md 与 data/neo4j_verification.json。
 
 ## 混合检索与生成
 
-默认检索器把 bge-small-zh-v1.5 语义余弦分与规范化的关键词命中分融合，一次查询返回 Top-10 证据、分项得分和是否达到匹配阈值。生成流程只把排名第一且通过阈值的知识交给 Qwen，结构化原因、维修步骤和注意事项直接取自命中的知识条目，来源包含知识编号和手册或案例类别，避免模型脱离证据自由发挥。
+默认检索器把 bge-small-zh-v1.5 语义余弦分、规范化关键词命中分和故障图谱结构分融合，一次查询返回 Top-10 证据、三路分项得分和是否达到匹配阈值。图谱结构分由本体中的现象、设备、零部件、原因、步骤和注意事项名称计算，实际参与问答排序。生成流程只把排名第一且通过阈值的知识交给 Qwen，结构化原因、维修步骤和注意事项直接取自命中的知识条目，来源包含知识编号和手册或案例类别，避免模型脱离证据自由发挥。
 
 可通过环境变量切换降级模式：
 
 ~~~powershell
-$env:MARINE_RETRIEVER = "semantic" # 语义向量 + 关键词融合
+$env:MARINE_RETRIEVER = "semantic" # 语义向量 + 关键词 + 图谱结构融合
 $env:MARINE_RETRIEVER = "tfidf"    # 字符 n-gram 向量
 $env:MARINE_RETRIEVER = "keyword"  # 纯关键词
 $env:MARINE_RETRIEVER = "qdrant"   # Qdrant 向量 + 关键词
@@ -115,6 +115,11 @@ python -m tools.export_test_report 会重新运行完整问答链路，生成 de
 - 项目概要：docs/项目概要介绍.md
 - 项目详细方案：docs/项目详细方案.md
 - 知识体系与术语规范：docs/知识体系与术语规范.md
+- 数据来源与标注审计：docs/数据来源与标注审计说明.md、docs/03-实体抽取与关系标注.md
+- Neo4j 实际运行验证：docs/Neo4j验证报告.md
+- 离线部署与模型清单：docs/离线部署与模型清单.md、data/model_manifest.json
+- 专家评测工具：docs/专家评测说明.md、deliverables/专家评测记录表.csv
+- 源代码调用关系图与关键代码截图：docs/源代码调用关系图.png、docs/code_*.png
 - 测试报告：deliverables/测试报告.md
 - 项目 PPT：deliverables/船擎智检_项目简介.pptx
 - 演示视频：deliverables/船擎智检_项目演示视频.mp4

@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-26T12:40:00+08:00",
+  "measured_at": "2026-12-26T13:34:00+08:00",
   "operating_system": "Windows 11",
   "processor": "Intel Core Ultra 7 155H",
   "logical_processors": 22,
@@ -9,9 +9,9 @@
   "embedding_model": "BAAI/bge-small-zh-v1.5",
   "dtype": "float32",
   "threads": 16,
-  "startup_seconds_samples": [15.365, 13.561, 19.053],
-  "working_set_mb": 2572.6,
-  "private_commit_mb": 3751.8,
+  "startup_seconds_samples": [18.084],
+  "working_set_mb": 2599.2,
+  "private_commit_mb": 3782.0,
   "memory_limit_mb": 8192,
   "startup_limit_seconds": 30,
   "offline": true

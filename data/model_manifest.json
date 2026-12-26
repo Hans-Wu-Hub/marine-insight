@@ -1,0 +1,148 @@
+{
+  "generated_at": "2026-12-26T13:29:08+08:00",
+  "note": "权重不进入 Git 和源码压缩包，首次联网下载后复制 ModelScope 缓存即可离线部署。",
+  "models": [
+    {
+      "id": "BAAI/bge-small-zh-v1.5",
+      "cache_dir": "BAAI--bge-small-zh-v1.5",
+      "role": "中文语义向量嵌入",
+      "parameters": "约 24M",
+      "license": "MIT",
+      "source": "https://modelscope.cn/models/BAAI/bge-small-zh-v1.5",
+      "cache_snapshot": "C:\\Users\\39621\\.cache\\modelscope\\models\\BAAI--bge-small-zh-v1.5\\snapshots\\master",
+      "file_count": 13,
+      "total_bytes": 192248675,
+      "files": [
+        {
+          "relative_path": "1_Pooling/config.json",
+          "size_bytes": 190,
+          "sha256": "aaa8861589f80c961a03cc86c7eeaef7605c1676b9ab55329d33a304738769c6"
+        },
+        {
+          "relative_path": "config.json",
+          "size_bytes": 776,
+          "sha256": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a"
+        },
+        {
+          "relative_path": "config_sentence_transformers.json",
+          "size_bytes": 124,
+          "sha256": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56"
+        },
+        {
+          "relative_path": "configuration.json",
+          "size_bytes": 76,
+          "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+        },
+        {
+          "relative_path": "model.safetensors",
+          "size_bytes": 95827648,
+          "sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+        },
+        {
+          "relative_path": "modules.json",
+          "size_bytes": 349,
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        {
+          "relative_path": "pytorch_model.bin",
+          "size_bytes": 95842633,
+          "sha256": "7c5fe667bbed05dc10e246e229b701ad266fe4d95ab946e9e5aa402056611b88"
+        },
+        {
+          "relative_path": "README.md",
+          "size_bytes": 27670,
+          "sha256": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369"
+        },
+        {
+          "relative_path": "sentence_bert_config.json",
+          "size_bytes": 52,
+          "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf"
+        },
+        {
+          "relative_path": "special_tokens_map.json",
+          "size_bytes": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "size_bytes": 439125,
+          "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "size_bytes": 367,
+          "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a"
+        },
+        {
+          "relative_path": "vocab.txt",
+          "size_bytes": 109540,
+          "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+        }
+      ]
+    },
+    {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "cache_dir": "Qwen--Qwen2.5-0.5B-Instruct",
+      "role": "离线诊断结论生成",
+      "parameters": "0.49B",
+      "license": "Apache-2.0",
+      "source": "https://modelscope.cn/models/Qwen/Qwen2.5-0.5B-Instruct",
+      "cache_snapshot": "C:\\Users\\39621\\.cache\\modelscope\\models\\Qwen--Qwen2.5-0.5B-Instruct\\snapshots\\master",
+      "file_count": 10,
+      "total_bytes": 999602609,
+      "files": [
+        {
+          "relative_path": "config.json",
+          "size_bytes": 659,
+          "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"
+        },
+        {
+          "relative_path": "configuration.json",
+          "size_bytes": 2,
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "relative_path": "generation_config.json",
+          "size_bytes": 242,
+          "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+        },
+        {
+          "relative_path": "LICENSE",
+          "size_bytes": 11343,
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+        },
+        {
+          "relative_path": "merges.txt",
+          "size_bytes": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "relative_path": "model.safetensors",
+          "size_bytes": 988097824,
+          "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+        },
+        {
+          "relative_path": "README.md",
+          "size_bytes": 4917,
+          "sha256": "b19c806a904db6dc878a0462e70b551f6b7ac78dfbb88c2eb966ca2b9109ae15"
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "size_bytes": 7031645,
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "size_bytes": 7305,
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+        },
+        {
+          "relative_path": "vocab.json",
+          "size_bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      ]
+    }
+  ],
+  "total_bytes": 1191851284
+}

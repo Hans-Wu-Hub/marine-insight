@@ -1,0 +1,191 @@
+{
+  "captured_at": "2026-12-26T13:27:19+08:00",
+  "neo4j_uri": "bolt://127.0.0.1:7687",
+  "components": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.2"
+      ],
+      "edition": "community"
+    }
+  ],
+  "sync_seconds": 7.997,
+  "statistics": {
+    "backend": "neo4j",
+    "entity_count": 1096,
+    "relation_count": 7248,
+    "entity_types": {
+      "Component": 143,
+      "Equipment": 5,
+      "FaultCause": 210,
+      "FaultPhenomenon": 645,
+      "Precaution": 18,
+      "RepairStep": 75
+    },
+    "relation_types": {
+      "CAUSES": 1935,
+      "HAS_COMPONENT": 143,
+      "HAS_PRECAUTION": 1935,
+      "OCCURS_ON": 655,
+      "SOLUTION_FOR": 2580
+    },
+    "meets_entity_target": true,
+    "meets_relation_target": true
+  },
+  "labels": [
+    {
+      "label": "Component",
+      "count": 143
+    },
+    {
+      "label": "Equipment",
+      "count": 5
+    },
+    {
+      "label": "FaultCause",
+      "count": 210
+    },
+    {
+      "label": "FaultPhenomenon",
+      "count": 645
+    },
+    {
+      "label": "Precaution",
+      "count": 18
+    },
+    {
+      "label": "RepairStep",
+      "count": 75
+    }
+  ],
+  "relations": [
+    {
+      "relation": "CAUSES",
+      "count": 1935
+    },
+    {
+      "relation": "HAS_COMPONENT",
+      "count": 143
+    },
+    {
+      "relation": "HAS_PRECAUTION",
+      "count": 1935
+    },
+    {
+      "relation": "OCCURS_ON",
+      "count": 655
+    },
+    {
+      "relation": "SOLUTION_FOR",
+      "count": 2580
+    }
+  ],
+  "constraints": [
+    {
+      "name": "component_id",
+      "type": "UNIQUENESS",
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Component"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "equipment_id",
+      "type": "UNIQUENESS",
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Equipment"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "faultcause_id",
+      "type": "UNIQUENESS",
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "FaultCause"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "faultphenomenon_id",
+      "type": "UNIQUENESS",
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "FaultPhenomenon"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "precaution_id",
+      "type": "UNIQUENESS",
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Precaution"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "repairstep_id",
+      "type": "UNIQUENESS",
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "RepairStep"
+      ],
+      "properties": [
+        "id"
+      ]
+    }
+  ],
+  "sample_engine_path": {
+    "phenomenon": "主机滑油压力持续偏低",
+    "causes": [
+      "吸油滤器或管路堵塞",
+      "调压阀异常或轴瓦间隙增大",
+      "滑油泵容积效率下降"
+    ],
+    "steps": [
+      "对比主滑油滤器前后压差，压差高于 0.08 MPa 时切换备用滤器。",
+      "切换至备用滑油泵，检查主泵驱动端与泵体是否存在异常噪声。",
+      "检查调压阀回油温度及开度，排除安全阀卡滞或弹簧失效。",
+      "先降低主机负荷，保持转速稳定，并确认滑油压力是否恢复。"
+    ],
+    "precautions": [
+      "涉及高温、高压滑油或燃油管路时，先泄压并等待部件冷却至允许温度。",
+      "调整或复位保护装置后，按规程盘车、试运转并记录压力、温度和振动。",
+      "检修前执行上锁挂牌，确认主机已停机、盘车机已脱开并防止误启动。"
+    ]
+  },
+  "sample_electrical_path": {
+    "phenomenon": "发电机定子绕组绝缘降低",
+    "causes": [
+      "发电机定子绕组受潮或表面凝露污染",
+      "连接电缆外皮破损或接地屏蔽异常",
+      "发电机定子绕组绝缘材料老化或过热碳化"
+    ],
+    "steps": [
+      "检查电缆端头、接地屏蔽和接线盒是否受潮、积尘或破损。",
+      "报告值班轮机员并隔离故障回路，执行上锁挂牌和停电验电。",
+      "断电放电后清洁并干燥发电机定子绕组，使用经校验的兆欧表测绝缘。",
+      "绝缘仍未恢复时安排更换受损绕组或电缆，并复测相间及对地绝缘。"
+    ],
+    "precautions": [
+      "恢复送电前确认绝缘、接地、防护罩和短路保护装置完好，并办理送电确认。",
+      "使用经校验的绝缘电阻表和万用表，作业前核对量程、极性和接地状态。",
+      "严格执行上锁挂牌、停电验电和绝缘防护，禁止带电拆接线或更换保护元件。"
+    ]
+  },
+  "verified": true
+}

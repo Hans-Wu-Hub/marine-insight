@@ -612,7 +612,7 @@ function renderAnswer(answer) {
           <span class="answer-icon">${icon("activity")}</span>
           <div>
             <strong>${escapeHtml(answer.title)}</strong>
-            <span>${answer.retriever === "hybrid" ? "关键词 + 语义混合检索" : answer.retriever ? `检索引擎：${escapeHtml(answer.retriever)}` : "知识库检索"}${answer.model_provider === "local" ? " · 本地 Qwen2.5-0.5B" : answer.model ? ` · ${escapeHtml(answer.model)}` : ""}${answer.elapsed_ms ? ` · 响应 ${(answer.elapsed_ms / 1000).toFixed(1)}s` : ""}</span>
+            <span>${answer.retriever === "hybrid" ? "关键词 + 语义 + 知识图谱融合检索" : answer.retriever ? `检索引擎：${escapeHtml(answer.retriever)}` : "知识库检索"}${answer.model_provider === "local" ? " · 本地 Qwen2.5-0.5B" : answer.model ? ` · ${escapeHtml(answer.model)}` : ""}${answer.elapsed_ms ? ` · 响应 ${(answer.elapsed_ms / 1000).toFixed(1)}s` : ""}</span>
           </div>
         </div>
         <div class="confidence"><span>诊断置信度</span><strong>${answer.confidence}%</strong></div>

@@ -111,7 +111,10 @@ def run(prewarm: bool = True) -> dict:
     expected_entries = {entry["id"]: entry for entry in KNOWLEDGE}
     client = app.test_client()
     if prewarm:
-        client.post("/api/query", json={"question": "预热模型", "deep": False})
+        from .local_llm import preload_local_llm
+
+        preload_local_llm()
+        client.post("/api/query", json={"question": "设备运行中润滑油压力下降的常见原因有哪些", "deep": False})
 
     positive_cases = sum(1 for _, expected in CASES if expected is not None)
     negative_cases = len(CASES) - positive_cases

@@ -205,16 +205,17 @@ class LocalGenerator:
         started = time.perf_counter()
         if not self.load():
             return {"loaded": False, "error": self.load_error, "seconds": 0.0}
-        messages = [
-            {"role": "system", "content": "你是船舶故障诊断助手，只输出一句简短结论。"},
-            {"role": "user", "content": "知识：滑油压力低可能由滑油泵磨损引起。问题：滑油压力低的原因？请用不超过20个汉字回答。"},
-        ]
         try:
-            text, _ = self._raw_generate(messages, max_new_tokens=24)
+            # 使用与业务请求相同的长上下文模板和最大 token 数预热，避免首个真实问题承担额外开销。
+            from .knowledge_data import KNOWLEDGE
+            warmed = self.generate("主机润滑油压力偏低通常有哪些原因？", KNOWLEDGE[0])
+            if not warmed:
+                return {"loaded": False, "error": self.load_error or "warmup returned empty", "seconds": round(time.perf_counter() - started, 3)}
             return {
                 "loaded": True,
                 "seconds": round(time.perf_counter() - started, 3),
-                "sample": text,
+                "sample": warmed["text"],
+                "generation_ms": warmed["latency_ms"],
             }
         except Exception as exc:
             self.load_error = f"warmup: {type(exc).__name__}: {exc}"

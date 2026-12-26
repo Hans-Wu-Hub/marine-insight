@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-26T12:36:58+08:00",
+  "captured_at": "2026-12-26T13:35:18+08:00",
   "summary": {
     "cases": 74,
     "positive_cases": 68,
@@ -29,10 +29,10 @@
     "final_correct": 72,
     "answer_accuracy": 0.973,
     "local_generation_rate": 1.0,
-    "avg_response_ms": 1063.4,
-    "p95_response_ms": 1582.1,
-    "max_response_ms": 2779.2,
-    "avg_generation_ms": 1112.1,
+    "avg_response_ms": 962.5,
+    "p95_response_ms": 1394.5,
+    "max_response_ms": 2112.5,
+    "avg_generation_ms": 1000.3,
     "targets": {
       "recall_at_5": true,
       "answer_accuracy": true,
@@ -47,7 +47,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 2779.2,
+      "percent": 1100.7,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -57,7 +57,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1104.8,
+      "percent": 1176.3,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -67,7 +67,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1104.0,
+      "percent": 1191.6,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -77,7 +77,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1138.2,
+      "percent": 1199.7,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -87,7 +87,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1146.8,
+      "percent": 1155.7,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -97,7 +97,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1142.3,
+      "percent": 1004.5,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -107,7 +107,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1138.2,
+      "percent": 993.9,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -117,7 +117,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1203.8,
+      "percent": 931.5,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -127,7 +127,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1170.8,
+      "percent": 1095.0,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -137,7 +137,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1168.2,
+      "percent": 1026.0,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -147,7 +147,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1234.9,
+      "percent": 1099.2,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -157,7 +157,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1223.5,
+      "percent": 1226.4,
       "correct": true,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -167,7 +167,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1191.4,
+      "percent": 1304.0,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -177,7 +177,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1363.2,
+      "percent": 1151.1,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -187,7 +187,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1316.8,
+      "percent": 1134.0,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -197,7 +197,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1373.5,
+      "percent": 1126.1,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -207,7 +207,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1300.1,
+      "percent": 1104.8,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -217,7 +217,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1042.3,
+      "percent": 860.6,
       "correct": true,
       "assessment": "排气阀烧蚀。"
     },
@@ -227,7 +227,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1311.2,
+      "percent": 1173.7,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -237,7 +237,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1253.2,
+      "percent": 1119.0,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -247,7 +247,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1272.0,
+      "percent": 1113.1,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -257,7 +257,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1251.6,
+      "percent": 1114.7,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -267,7 +267,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1105.9,
+      "percent": 981.9,
       "correct": false,
       "assessment": "压气机叶轮积垢。"
     },
@@ -277,7 +277,7 @@
       "matched_id": "KB-00217",
       "title": "主机排气温度异常升高",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1231.0,
+      "percent": 1118.5,
       "correct": true,
       "assessment": "喷油器雾化不良或滴漏。"
     },
@@ -287,7 +287,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1111.0,
+      "percent": 1053.3,
       "correct": true,
       "assessment": "液压油含气或液位不足。"
     },
@@ -297,7 +297,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1099.7,
+      "percent": 1058.5,
       "correct": true,
       "assessment": "液压油含气或液位不足。"
     },
@@ -307,7 +307,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1073.2,
+      "percent": 1032.0,
       "correct": true,
       "assessment": "液压油含气或液位不足。"
     },
@@ -317,7 +317,7 @@
       "matched_id": "KB-00184",
       "title": "主机滑油压力持续偏低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1078.3,
+      "percent": 1072.4,
       "correct": false,
       "assessment": "滑油泵容积效率下降。"
     },
@@ -327,7 +327,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1121.1,
+      "percent": 1045.4,
       "correct": true,
       "assessment": "液压油含气或液位不足。"
     },
@@ -337,7 +337,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1227.8,
+      "percent": 1088.1,
       "correct": true,
       "assessment": "液压油含气或液位不足。"
     },
@@ -347,7 +347,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1337.4,
+      "percent": 1040.3,
       "correct": true,
       "assessment": "液压油含气或液位不足。"
     },
@@ -357,7 +357,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1441.3,
+      "percent": 807.4,
       "correct": true,
       "assessment": "伺服阀卡滞。"
     },
@@ -367,7 +367,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 2100.4,
+      "percent": 829.3,
       "correct": true,
       "assessment": "液压油含气。"
     },
@@ -377,7 +377,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1474.0,
+      "percent": 1141.0,
       "correct": true,
       "assessment": "液压油含气或液位不足。"
     },
@@ -387,7 +387,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1039.4,
+      "percent": 1010.5,
       "correct": true,
       "assessment": "液压油含气或液位不足。"
     },
@@ -397,7 +397,7 @@
       "matched_id": "KB-00306",
       "title": "舵机液压压力波动",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1113.1,
+      "percent": 1071.0,
       "correct": true,
       "assessment": "液压油含气或液位不足。"
     },
@@ -407,7 +407,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 747.6,
+      "percent": 806.8,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -417,7 +417,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 766.8,
+      "percent": 799.5,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -427,7 +427,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 795.5,
+      "percent": 801.3,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -437,7 +437,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 767.5,
+      "percent": 808.4,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -447,7 +447,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 780.7,
+      "percent": 790.6,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -457,7 +457,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 776.0,
+      "percent": 816.4,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -467,7 +467,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 758.3,
+      "percent": 817.2,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -477,7 +477,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 791.5,
+      "percent": 835.4,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -487,7 +487,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 793.4,
+      "percent": 810.4,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -497,7 +497,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 798.6,
+      "percent": 811.5,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -507,7 +507,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 786.1,
+      "percent": 822.4,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -517,7 +517,7 @@
       "matched_id": "KB-00412",
       "title": "海水冷却系统流量不足",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 753.5,
+      "percent": 804.8,
       "correct": true,
       "assessment": "海水滤器堵塞。"
     },
@@ -527,7 +527,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 789.8,
+      "percent": 838.2,
       "correct": true,
       "assessment": "叶轮积垢。"
     },
@@ -537,7 +537,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1031.0,
+      "percent": 1007.3,
       "correct": true,
       "assessment": "压气机叶轮积垢。"
     },
@@ -547,7 +547,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1019.7,
+      "percent": 981.4,
       "correct": true,
       "assessment": "压气机叶轮积垢。"
     },
@@ -557,7 +557,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1032.3,
+      "percent": 986.1,
       "correct": true,
       "assessment": "压气机叶轮积垢。"
     },
@@ -567,7 +567,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 807.5,
+      "percent": 840.3,
       "correct": true,
       "assessment": "叶轮积垢。"
     },
@@ -577,7 +577,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 817.2,
+      "percent": 886.2,
       "correct": true,
       "assessment": "叶轮积垢。"
     },
@@ -587,7 +587,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 822.3,
+      "percent": 892.2,
       "correct": true,
       "assessment": "叶轮积垢。"
     },
@@ -597,7 +597,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 966.6,
+      "percent": 967.0,
       "correct": true,
       "assessment": "进气滤网阻塞。"
     },
@@ -607,7 +607,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 802.0,
+      "percent": 828.9,
       "correct": true,
       "assessment": "叶轮积垢。"
     },
@@ -617,7 +617,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1241.0,
+      "percent": 1154.7,
       "correct": true,
       "assessment": "废气旁通阀动作异常引发喘振。"
     },
@@ -627,7 +627,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 982.2,
+      "percent": 964.0,
       "correct": true,
       "assessment": "压气机叶轮积垢。"
     },
@@ -637,7 +637,7 @@
       "matched_id": "KB-00538",
       "title": "增压器异常振动与喘振",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 992.2,
+      "percent": 979.6,
       "correct": true,
       "assessment": "压气机叶轮积垢。"
     },
@@ -647,7 +647,7 @@
       "matched_id": "KB-200010",
       "title": "发电机定子绕组绝缘降低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1583.9,
+      "percent": 1436.4,
       "correct": true,
       "assessment": "发电机定子绕组绝缘材料老化或过热碳化。"
     },
@@ -657,7 +657,7 @@
       "matched_id": "KB-200050",
       "title": "主配电板母线绝缘降低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1581.1,
+      "percent": 1497.9,
       "correct": true,
       "assessment": "主配电板母线受潮或表面凝露污染。"
     },
@@ -667,7 +667,7 @@
       "matched_id": "KB-200062",
       "title": "框架式空气断路器接触不良",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1550.1,
+      "percent": 1417.9,
       "correct": true,
       "assessment": "端子松动、触头氧化烧蚀或压力不足。"
     },
@@ -677,7 +677,7 @@
       "matched_id": "KB-200081",
       "title": "热过载继电器温度异常",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1529.4,
+      "percent": 1335.6,
       "correct": true,
       "assessment": "过载、冷却不良、接触电阻增大、内部损耗增加。"
     },
@@ -687,7 +687,7 @@
       "matched_id": "KB-200133",
       "title": "不间断电源UPS功能失效",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 998.2,
+      "percent": 1008.8,
       "correct": true,
       "assessment": "控制电源或熔断器异常。"
     },
@@ -697,7 +697,7 @@
       "matched_id": "KB-200141",
       "title": "逆变器功率模块温度异常",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1508.6,
+      "percent": 1381.9,
       "correct": true,
       "assessment": "过载、冷却不良、接触电阻增大、内部损耗增加。"
     },
@@ -707,7 +707,7 @@
       "matched_id": "KB-200160",
       "title": "全船绝缘监测仪绝缘降低",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 2438.3,
+      "percent": 2112.5,
       "correct": true,
       "assessment": "全船绝缘监测仪报警可能是由于受潮、灰尘污染、绕组老化或电缆外皮损伤引起。"
     },
@@ -717,7 +717,7 @@
       "matched_id": "KB-200183",
       "title": "岸电接入柜功能失效",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "percent": 1014.3,
+      "percent": 992.7,
       "correct": true,
       "assessment": "控制电源或熔断器异常。"
     },
@@ -727,7 +727,7 @@
       "matched_id": null,
       "title": "故障信息不足，需要补充设备工况",
       "model": "not-generated",
-      "percent": 18.4,
+      "percent": 42.8,
       "correct": true,
       "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。"
     },
@@ -737,7 +737,7 @@
       "matched_id": null,
       "title": "故障信息不足，需要补充设备工况",
       "model": "not-generated",
-      "percent": 12.2,
+      "percent": 42.0,
       "correct": true,
       "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。"
     },
@@ -747,7 +747,7 @@
       "matched_id": null,
       "title": "故障信息不足，需要补充设备工况",
       "model": "not-generated",
-      "percent": 13.7,
+      "percent": 40.4,
       "correct": true,
       "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。"
     },
@@ -757,7 +757,7 @@
       "matched_id": null,
       "title": "故障信息不足，需要补充设备工况",
       "model": "not-generated",
-      "percent": 14.0,
+      "percent": 35.5,
       "correct": true,
       "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。"
     },
@@ -767,7 +767,7 @@
       "matched_id": null,
       "title": "故障信息不足，需要补充设备工况",
       "model": "not-generated",
-      "percent": 14.0,
+      "percent": 45.1,
       "correct": true,
       "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。"
     },
@@ -777,7 +777,7 @@
       "matched_id": null,
       "title": "故障信息不足，需要补充设备工况",
       "model": "not-generated",
-      "percent": 13.3,
+      "percent": 32.4,
       "correct": true,
       "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。"
     }

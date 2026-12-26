@@ -11,6 +11,7 @@ dist/
 .codex-finalizer/
 .video/
 .chart-data-*/
+tools/neo4j_harness/target/
 MarineInsight.spec
 *.log
 .DS_Store
