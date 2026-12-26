@@ -41,7 +41,7 @@ EXCLUDE_PARTS = {
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for old in OUT_DIR.glob("*.zip"):
+    for old in OUT_DIR.glob("船擎智检_提交包*.zip"):
         if old != OUTPUT:
             old.unlink()
     with zipfile.ZipFile(OUTPUT, "w", zipfile.ZIP_DEFLATED) as archive:
