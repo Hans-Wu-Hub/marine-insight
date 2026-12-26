@@ -273,7 +273,7 @@ const pageMeta = {
   knowledge: { label: "故障知识库" },
   monitoring: { label: "设备监测" },
   reports: { label: "诊断报告" },
-  sources: { label: "数据与知识源" },
+  sources: { label: "数据源管理" },
   settings: { label: "系统设置" },
 };
 
@@ -302,11 +302,10 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function pageHead(eyebrow, title, subtitle, actions = "") {
+function pageHead(_eyebrow, title, subtitle, actions = "") {
   return `
     <div class="page-head">
       <div class="page-title-group">
-        <div class="eyebrow">${eyebrow}</div>
         <h1>${title}</h1>
         <p>${subtitle}</p>
       </div>
@@ -321,17 +320,17 @@ function renderDiagnosis() {
       <div class="diagnosis-main">
         <section class="welcome-card ${hasChat ? "hidden" : ""}" id="welcome-card">
           <div class="welcome-inner">
-            <div class="ai-label">${icon("spark")} 船机专业诊断助手 · V2.4</div>
-            <h1>今天，要排查哪台<span>设备？</span></h1>
+            <div class="ai-label">设备故障智能诊断</div>
+            <h1>请输入设备名称、故障现象或报警信息</h1>
             <p class="welcome-lead">
-              描述故障现象，我会结合故障知识图谱、设备手册与实时运行数据，
-              给出可追溯的诊断依据和处置建议。
+              系统将检索故障知识库并关联设备运行数据，返回可能原因和排查建议。
             </p>
             <div class="capability-row">
-              <span>${icon("database")} 1,286 条专业知识</span>
-              <span>实时设备数据</span>
-              <span>可追溯来源</span>
+              <span>知识库：1,286 条</span>
+              <span>实时数据：已接入</span>
+              <span>结果来源：可追溯</span>
             </div>
+            <div class="suggestion-title">常见问题</div>
             <div class="suggestion-grid">
               <button class="suggestion-card" data-suggest="主机滑油压力持续偏低，伴随滑油温度升高，可能是什么原因？">
                 <span class="suggestion-icon">${icon("activity")}</span>
@@ -363,8 +362,7 @@ function renderDiagnosis() {
               </button>
             </div>
             <div class="welcome-footnote">
-              ${icon("shield")}
-              回答仅作为辅助决策建议，涉及拆检和重要操作时请同步轮机长及安全负责人。
+              回答仅供辅助决策。涉及拆检和重要操作时，请同步轮机长及安全负责人。
             </div>
           </div>
         </section>
@@ -374,19 +372,19 @@ function renderDiagnosis() {
         </section>
 
         <form class="composer" id="composer-form">
-          <textarea id="composer-input" rows="1" aria-label="输入故障问题" placeholder="描述设备、现象或询问维修建议…">${escapeHtml(state.draft)}</textarea>
+          <textarea id="composer-input" rows="1" aria-label="输入故障问题" placeholder="请输入设备名称、故障现象或报警信息">${escapeHtml(state.draft)}</textarea>
           <div class="composer-bar">
             <div class="composer-tools">
               <button class="composer-tool" type="button" data-action="attach" aria-label="上传附件">${icon("paperclip")}</button>
               <button class="composer-tool" type="button" data-action="voice" aria-label="语音输入">${icon("mic")}</button>
               <button class="composer-tool deep-toggle ${state.deepSearch ? "active" : ""}" type="button" data-action="toggle-deep">
-                ${icon("spark")} 深度检索
+                ${icon("search")} 深度检索
               </button>
             </div>
             <div class="composer-submit">
-              <span class="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+              <span class="composer-hint">Enter 发送，Shift + Enter 换行</span>
               <button class="send-button" type="submit" aria-label="发送问题" ${!state.draft.trim() ? "disabled" : ""}>
-                ${icon("send")}
+                ${icon("send")}<span>发送问题</span>
               </button>
             </div>
           </div>
@@ -403,46 +401,12 @@ function renderContextPanel() {
     <aside class="context-panel">
       <section class="side-card">
         <div class="side-card-header">
-          <strong>当前船舶态势</strong>
-          <span class="live-tag">实时</span>
+          <strong>设备运行状态</strong>
+          <span class="live-tag">实时数据</span>
         </div>
-        <div class="ship-visual" aria-label="“远海”轮设备态势示意图">
-          <svg class="ship-lines" viewBox="0 0 300 105" aria-hidden="true">
-            <defs>
-              <linearGradient id="shipFill" x1="0" x2="1">
-                <stop offset="0" stop-color="#d7e8ec" />
-                <stop offset="0.55" stop-color="#eaf3f5" />
-                <stop offset="1" stop-color="#dcecef" />
-              </linearGradient>
-            </defs>
-            <path d="M19 79 49 68h226l17 11-24 14H48Z" fill="url(#shipFill)" stroke="#a9c6cc" stroke-width="1" />
-            <path d="M89 68V52h126v16M124 52V39h56v13M142 39l5-9h12l5 9" fill="#eef5f6" stroke="#9bbcC3" stroke-width="1.2" />
-            <path d="M102 55h38v10h-38zM158 55h47v10h-47z" fill="#f8fbfb" stroke="#b9d0d5" />
-            <path d="M33 91c17 6 34 6 51 0s34-6 51 0 34 6 51 0 34-6 51 0 34 6 51 0" fill="none" stroke="#57aab4" stroke-width="1.3" opacity=".5" />
-            <circle cx="106" cy="60" r="3" fill="#1baea2" />
-            <circle cx="177" cy="60" r="3" fill="#1baea2" />
-            <circle cx="236" cy="74" r="3" fill="#edb348" />
-            <path d="M106 60h-18v20M177 60h-10v20M236 74v9" stroke="#80a8af" stroke-width=".8" stroke-dasharray="2 3" />
-            <text x="65" y="88" fill="#a26721" font-size="6" font-family="sans-serif">主机#1</text>
-            <text x="150" y="88" fill="#4a7881" font-size="6" font-family="sans-serif">舵机</text>
-          </svg>
-          <span class="ship-badge">${icon("wifi")} AIS 已接入</span>
-        </div>
-        <div class="ship-meta">
-          <div class="ship-heading">
-            <div>
-              <strong>“远海”轮</strong>
-              <small>IMO 9831641 · 散货船 · 18 节</small>
-            </div>
-            <span class="health-badge">${icon("shield")} 安全运行</span>
-          </div>
-          <div class="ship-kpis">
-            <div class="ship-kpi"><strong>27</strong><small>在线设备</small></div>
-            <div class="ship-kpi"><strong>12.4%</strong><small>主机负荷</small></div>
-            <div class="ship-kpi"><strong>3</strong><small>关注事项</small></div>
-          </div>
-        </div>
+        <div class="panel-vessel"><strong>“远海”轮</strong><span>IMO 9831641</span></div>
         <div class="device-list">
+          <div class="device-list-head"><span>设备名称</span><span>状态</span><span>测量值</span></div>
           <div class="device-row warning">
             <span class="device-state"></span>
             <span class="device-copy"><strong>主机滑油系统</strong><span>供油压力偏低</span></span>
@@ -455,58 +419,22 @@ function renderContextPanel() {
           </div>
           <div class="device-row danger">
             <span class="device-state"></span>
-            <span class="device-copy"><strong>海水冷却系统</strong><span>流量较基线下降</span></span>
+            <span class="device-copy"><strong>海水冷却系统</strong><span>流量低于基线</span></span>
             <span class="device-reading">38.6<small>m³/h</small></span>
           </div>
         </div>
       </section>
-
       <section class="side-card">
-        <div class="side-card-header">
-          <strong>知识图谱</strong>
-          <span>1,286 实体 · 3,472 关系</span>
-        </div>
-        <div class="graph-card-body">
-          <div class="mini-graph" aria-label="故障知识关系图">
-            <svg viewBox="0 0 310 120">
-              <g stroke="#c8dde0" stroke-width=".8">
-                <path d="M154 60 76 30M154 60 239 30M154 60 65 91M154 60 244 92M76 30 38 58M239 30 277 58" />
-              </g>
-              <g fill="#0d958b">
-                <circle cx="154" cy="60" r="16" opacity=".13" />
-                <circle cx="154" cy="60" r="7" />
-                <circle cx="76" cy="30" r="4" />
-                <circle cx="239" cy="30" r="4" />
-                <circle cx="65" cy="91" r="4" />
-                <circle cx="244" cy="92" r="4" />
-              </g>
-              <g fill="#e8a637">
-                <circle cx="38" cy="58" r="3.5" />
-                <circle cx="277" cy="58" r="3.5" />
-              </g>
-              <g fill="#56758a" font-family="sans-serif" font-size="7" text-anchor="middle">
-                <text x="154" y="41">滑油压力</text>
-                <text x="67" y="21">滑油泵</text>
-                <text x="241" y="21">滤器</text>
-                <text x="58" y="105">轴瓦</text>
-                <text x="245" y="106">调压阀</text>
-              </g>
-            </svg>
-          </div>
-          <div class="graph-legend">
-            <span><i></i>故障现象</span>
-            <span><i></i>设备部件</span>
-            <span><i></i>处置知识</span>
-          </div>
+        <div class="side-card-header"><strong>知识库概况</strong><span>已同步</span></div>
+        <div class="overview-list">
+          <div><span>知识条目</span><strong>1,286 条</strong></div>
+          <div><span>图谱关系</span><strong>3,472 条</strong></div>
+          <div><span>最近同步</span><strong>2 分钟前</strong></div>
         </div>
       </section>
-
       <div class="safety-card">
-        ${icon("alert")}
-        <div>
-          <strong>安全操作提醒</strong>
-          <p>执行拆检前请完成风险评估，并确认备用设备处于可用状态。</p>
-        </div>
+        <strong>安全操作提醒</strong>
+        <p>执行拆检前请完成风险评估，并确认备用设备处于可用状态。</p>
       </div>
     </aside>`;
 }
@@ -524,7 +452,7 @@ function renderChatThread() {
     } else {
       html += `
         <div class="chat-message assistant">
-          <span class="message-avatar">${icon("spark")}</span>
+          <span class="message-avatar">${icon("ship")}</span>
           <div class="message-body">
             <div class="message-meta">
               <strong>船擎智检</strong>
@@ -539,7 +467,7 @@ function renderChatThread() {
   if (state.thinking) {
     html += `
       <div class="chat-message assistant" id="thinking-message">
-        <span class="message-avatar">${icon("spark")}</span>
+        <span class="message-avatar">${icon("ship")}</span>
         <div class="message-body">
           <div class="message-meta"><strong>船擎智检</strong><span>正在检索 1,286 条知识</span></div>
           <div class="message-text">
@@ -607,7 +535,7 @@ function renderAnswer(answer) {
     <div class="diagnosis-answer">
       <div class="answer-top">
         <div class="answer-title">
-          <span class="answer-icon">${icon("spark")}</span>
+          <span class="answer-icon">${icon("activity")}</span>
           <div>
             <strong>${escapeHtml(answer.title)}</strong>
             <span>${answer.retriever === "semantic" ? "语义向量检索" : answer.retriever ? `检索引擎：${escapeHtml(answer.retriever)}` : "知识图谱检索"}${answer.elapsed_ms ? ` · 响应 ${(answer.elapsed_ms / 1000).toFixed(1)}s` : ""}</span>
@@ -935,7 +863,7 @@ function renderMonitoring() {
         <strong>检测到 ${warnCount} 项参数偏离基线</strong>
         <span>数据源：${state.monitoringSource === "simulation" ? "船端模拟工况" : "外部实时接口"} · 最后更新 ${state.monitorRefreshedAt}。</span>
       </div>
-      <button class="button button-small" data-action="diagnose-alert">${icon("spark")} 智能诊断</button>
+      <button class="button button-small" data-action="diagnose-alert">${icon("activity")} 智能诊断</button>
     </div>
     <div class="equipment-grid">
       ${equipment.map(renderEquipmentCard).join("")}
@@ -1044,7 +972,7 @@ function renderReports() {
       </section>
       <aside class="report-preview">
         <div class="preview-cover">
-          <small>SHIP DIAGNOSIS REPORT</small>
+          <small>诊断报告预览</small>
           <strong>${escapeHtml(selected.title)}</strong>
           <span>${selected.id} · ${selected.date}</span>
         </div>
@@ -1072,8 +1000,8 @@ function renderSources() {
   pageContent.innerHTML = `
     ${pageHead(
       "DATA SOURCES",
-      "数据与知识源",
-      "统一管理设备手册、故障案例与实时传感器数据，保障知识时效与可追溯性。",
+      "数据源管理",
+      "管理设备手册、故障案例和实时传感器数据，查看接入与同步状态。",
       `<button class="button" data-action="sync-all">${icon("refresh")} 同步全部</button>
        <button class="button button-primary" data-action="add-source">${icon("plus")} 添加数据源</button>`,
     )}
@@ -1271,6 +1199,9 @@ function renderSettings() {
 function renderPage() {
   pageCrumb.textContent = pageMeta[state.page]?.label || "智能诊断";
   document.querySelectorAll(".nav-item").forEach((item) => {
+    item.classList.toggle("active", item.dataset.page === state.page);
+  });
+  document.querySelectorAll(".work-tab").forEach((item) => {
     item.classList.toggle("active", item.dataset.page === state.page);
   });
   document.body.classList.remove("sidebar-open");
@@ -1654,7 +1585,7 @@ function knowledgeDetail(entry) {
           <div class="drawer-tags">${entry.tags.map((tag) => `<span class="tag tag-gray">${escapeHtml(tag)}</span>`).join("")}</div>
         </div>
         <div class="drawer-section">
-          <button class="button button-primary" data-action="ask-knowledge" data-title="${escapeHtml(entry.title)}">${icon("spark")} 由此知识发起诊断</button>
+          <button class="button button-primary" data-action="ask-knowledge" data-title="${escapeHtml(entry.title)}">${icon("search")} 由此知识发起诊断</button>
         </div>
       </div>
     </aside>`;
@@ -1771,6 +1702,12 @@ document.addEventListener("click", (event) => {
   const nav = event.target.closest(".nav-item[data-page]");
   if (nav) {
     navigate(nav.dataset.page);
+    return;
+  }
+
+  const workTab = event.target.closest(".work-tab[data-page]");
+  if (workTab) {
+    navigate(workTab.dataset.page);
     return;
   }
 
@@ -1996,7 +1933,13 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.getElementById("notification-button").addEventListener("click", notificationModal);
-document.getElementById("menu-button").addEventListener("click", () => document.body.classList.add("sidebar-open"));
+document.getElementById("menu-button").addEventListener("click", () => {
+  if (window.matchMedia("(max-width: 1024px)").matches) {
+    document.body.classList.toggle("sidebar-open");
+  } else {
+    document.body.classList.toggle("sidebar-collapsed");
+  }
+});
 document.getElementById("sidebar-scrim").addEventListener("click", () => document.body.classList.remove("sidebar-open"));
 document.getElementById("file-input").addEventListener("change", (event) => {
   const file = event.target.files?.[0];
@@ -2017,6 +1960,16 @@ window.addEventListener("hashchange", () => {
 const initialPage = location.hash.slice(1);
 if (pageMeta[initialPage]) state.page = initialPage;
 renderPage();
+
+function updateTopbarClock() {
+  const now = new Date();
+  const date = document.getElementById("topbar-date");
+  const time = document.getElementById("topbar-time");
+  if (date) date.textContent = now.toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" });
+  if (time) time.textContent = now.toLocaleTimeString("zh-CN", { hour12: false });
+}
+updateTopbarClock();
+window.setInterval(updateTopbarClock, 1000);
 
 const sharedQuery = new URLSearchParams(location.search).get("query");
 if (sharedQuery) {

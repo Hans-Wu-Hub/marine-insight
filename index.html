@@ -7,7 +7,7 @@
       name="description"
       content="船擎智检——面向船舶装备故障诊断的智能问答与运维决策系统。"
     />
-    <title>船擎智检 · 船舶装备智能诊断</title>
+    <title>船擎智检 - 船舶装备智能诊断系统</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -144,21 +144,11 @@
           </span>
         </a>
 
-        <div class="workspace-name">
-          <span class="workspace-icon"><svg class="icon"><use href="#i-ship"></use></svg></span>
-          <span>
-            <small>当前船舶</small>
-            <strong>“远海”轮 · YM2024</strong>
-          </span>
-          <svg class="icon workspace-chevron"><use href="#i-chevron"></use></svg>
-        </div>
-
         <nav class="nav" aria-label="主导航">
-          <p class="nav-label">工作台</p>
+          <p class="nav-label">故障诊断</p>
           <button class="nav-item active" data-page="diagnosis">
-            <svg class="icon"><use href="#i-spark"></use></svg>
+            <svg class="icon"><use href="#i-activity"></use></svg>
             <span>智能诊断</span>
-            <span class="nav-pill">AI</span>
           </button>
           <button class="nav-item" data-page="knowledge">
             <svg class="icon"><use href="#i-database"></use></svg>
@@ -174,10 +164,10 @@
             <span>诊断报告</span>
           </button>
 
-          <p class="nav-label nav-label-second">系统</p>
+          <p class="nav-label nav-label-second">数据与系统</p>
           <button class="nav-item" data-page="sources">
             <svg class="icon"><use href="#i-book"></use></svg>
-            <span>数据与知识源</span>
+            <span>数据源管理</span>
           </button>
           <button class="nav-item" data-page="settings">
             <svg class="icon"><use href="#i-settings"></use></svg>
@@ -215,7 +205,7 @@
               <svg class="icon"><use href="#i-menu"></use></svg>
             </button>
             <div class="breadcrumbs">
-              <span>工作台</span>
+              <span>当前位置</span>
               <svg class="icon"><use href="#i-chevron"></use></svg>
               <strong id="page-crumb">智能诊断</strong>
             </div>
@@ -230,12 +220,21 @@
               <span></span>
             </button>
             <span class="topbar-divider"></span>
-            <div class="topbar-date">
-              <strong>2026年11月30日</strong>
-              <span>星期一 · 14:32</span>
+            <div class="topbar-date" aria-label="当前时间">
+              <strong id="topbar-date">2026年11月30日</strong>
+              <span id="topbar-time">14:32:00</span>
             </div>
           </div>
         </header>
+
+        <nav class="work-tabs" id="work-tabs" aria-label="已打开页面">
+          <button class="work-tab active" data-page="diagnosis"><svg class="icon"><use href="#i-activity"></use></svg><span>智能诊断</span></button>
+          <button class="work-tab" data-page="knowledge"><svg class="icon"><use href="#i-database"></use></svg><span>故障知识库</span></button>
+          <button class="work-tab" data-page="monitoring"><svg class="icon"><use href="#i-activity"></use></svg><span>设备监测</span></button>
+          <button class="work-tab" data-page="reports"><svg class="icon"><use href="#i-report"></use></svg><span>诊断报告</span></button>
+          <button class="work-tab" data-page="sources"><svg class="icon"><use href="#i-book"></use></svg><span>数据源管理</span></button>
+          <button class="work-tab" data-page="settings"><svg class="icon"><use href="#i-settings"></use></svg><span>系统设置</span></button>
+        </nav>
 
         <div class="page-content" id="page-content"></div>
       </main>
