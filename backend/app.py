@@ -10,7 +10,9 @@ from flask import Flask, jsonify, request, send_from_directory
 
 from .graph_store import graph_store
 from .knowledge_data import KNOWLEDGE
-from .qa_chain import answer_chain
+from .ontology import ontology_schema
+from .qa_chain import answer_chain, runtime_info
+from .local_llm import preload_local_llm
 from .sensors import sensor_store
 from .settings import settings_store
 from .vector_store import configured_mode, get_retriever, rebuild_index
@@ -37,9 +39,10 @@ def health():
             "knowledge_count": len(KNOWLEDGE),
             "retriever": configured_mode(),
             "graph": graph_store.stats(),
-            "llm_configured": bool(
+            "llm_configured": runtime_info()["available"] or bool(
                 settings_store.get("llm_base_url") and settings_store.get("llm_api_key")
             ),
+            "local_llm": runtime_info(),
             "timestamp": int(time.time()),
         }
     )
@@ -83,6 +86,11 @@ def query():
 @app.get("/api/graph/stats")
 def graph_stats():
     return jsonify(graph_store.stats())
+
+
+@app.get("/api/graph/ontology")
+def graph_ontology():
+    return jsonify(ontology_schema())
 
 
 @app.get("/api/graph/subgraph/<entry_id>")
@@ -233,4 +241,13 @@ def static_files(filename: str):
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "4173"))
+    if os.getenv("MARINE_PRELOAD_LOCAL_LLM", "1").strip().lower() not in {"0", "false", "off"}:
+        warmup_started = time.perf_counter()
+        preloaded = preload_local_llm()
+        print(f"local LLM preload: loaded={preloaded.get('loaded')} seconds={preloaded.get('seconds')}")
+        try:
+            get_retriever().rank("主机滑油压力", limit=1)
+            print(f"hybrid retriever preload: seconds={round(time.perf_counter() - warmup_started, 3)}")
+        except Exception as exc:
+            print(f"hybrid retriever preload skipped: {exc}")
     app.run(host="127.0.0.1", port=port, debug=False)

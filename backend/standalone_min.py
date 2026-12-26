@@ -12,6 +12,8 @@ from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
 
 from backend.knowledge_data import KNOWLEDGE
+from backend.ontology import statistics as graph_statistics
+from backend.ontology import subgraph_for_entry
 from backend.retrieval import _score, retrieve as keyword_retrieve
 
 if getattr(sys, "frozen", False):
@@ -37,19 +39,30 @@ def _build_answer(question: str) -> dict:
             "matched_id": None,
             "live_metrics": [],
             "retriever": "keyword",
+            "model": "structured-template-fallback",
+            "model_provider": "template",
+            "retrieved": [],
         }
+    ranked = sorted(
+        ((item, _score(question, item)) for item in KNOWLEDGE),
+        key=lambda pair: pair[1],
+        reverse=True,
+    )[:10]
     return {
         "title": entry["title"],
-        "confidence": 92 if entry["id"] == "KB-00184" else 87,
+        "confidence": 80,
         "intro": f"已检索到 {entry['id']} 等高相关知识。",
         "assessment": entry["summary"],
         "causes": entry["causes"],
         "reason": "、".join(entry["symptoms"]) + "。",
         "actions": entry["actions"],
-        "sources": [f"{entry['equipment']}维护手册", f"故障案例 {entry['id']}"],
+        "sources": [f"知识条目 {entry['id']}", entry.get("source", "船舶维修知识库")],
         "matched_id": entry["id"],
         "live_metrics": [],
         "retriever": "keyword",
+        "model": "structured-template-fallback",
+        "model_provider": "template",
+        "retrieved": [{"id": item["id"], "title": item["title"], "score": float(score), "semantic_score": 0.0, "keyword_score": float(score)} for item, score in ranked if score > 0],
     }
 
 
@@ -69,7 +82,7 @@ def health():
             "service": "marine-insight-standalone",
             "knowledge_count": len(KNOWLEDGE),
             "retriever": "keyword",
-            "graph": {"backend": "networkx", "entity_count": 693, "relation_count": 1695},
+            "graph": {"backend": "ontology", **graph_statistics()},
         }
     )
 
@@ -111,6 +124,16 @@ def settings():
     if settings_file.exists():
         return jsonify(json.loads(settings_file.read_text(encoding="utf-8")))
     return jsonify({"retriever": "keyword"})
+
+
+@app.get("/api/graph/stats")
+def graph_stats():
+    return jsonify({"backend": "ontology", **graph_statistics()})
+
+
+@app.get("/api/graph/subgraph/<entry_id>")
+def graph_subgraph(entry_id: str):
+    return jsonify(subgraph_for_entry(entry_id))
 
 
 @app.route("/")

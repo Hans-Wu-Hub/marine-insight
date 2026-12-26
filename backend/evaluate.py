@@ -75,6 +75,15 @@ CASES = [
     ("废气旁通阀异常引起喘振", "KB-00538"),
     ("增压器压气机喘振", "KB-00538"),
     ("增压器振动超限报警", "KB-00538"),
+    # 电气系统：与主机、液压类问题分开评测
+    ("发电机定子绕组绝缘电阻偏低是什么原因", "KB-200010"),
+    ("主配电板母线对地绝缘下降如何处理", "KB-200050"),
+    ("框架式空气断路器接触不良怎么检查", "KB-200062"),
+    ("热过载继电器温度异常偏高", "KB-200081"),
+    ("不间断电源UPS功能失效", "KB-200133"),
+    ("逆变器功率模块温升异常", "KB-200141"),
+    ("全船绝缘监测仪报警怎么办", "KB-200160"),
+    ("岸电接入柜功能失效排查", "KB-200183"),
     # 应拒绝回答的非领域问题
     ("船舶外部油漆起皮如何处理", None),
     ("厨房冰箱不制冷是什么原因", None),
@@ -96,43 +105,48 @@ def _percentile(values: list[float], percent: float) -> float:
     return ordered[lower] * (1 - weight) + ordered[upper] * weight
 
 
-def run() -> dict:
-    client = app.test_client()
-    client.post("/api/query", json={"question": "预热模型", "deep": False})
+def run(prewarm: bool = True) -> dict:
+    from .knowledge_data import KNOWLEDGE
 
+    expected_entries = {entry["id"]: entry for entry in KNOWLEDGE}
+    client = app.test_client()
+    if prewarm:
+        client.post("/api/query", json={"question": "预热模型", "deep": False})
+
+    positive_cases = sum(1 for _, expected in CASES if expected is not None)
+    negative_cases = len(CASES) - positive_cases
     top1_hits = 0
-    positive_cases = 0
-    negative_cases = 0
     rejected = 0
+    final_correct = 0
+    local_generated = 0
     latencies = []
+    generation_latencies = []
     ranks = []
+    answers = []
     hits_at_k = {k: 0 for k in (1, 3, 5, 10)}
     ndcg_at_k = {k: 0.0 for k in (1, 3, 5, 10)}
 
     for question, expected in CASES:
-        if expected is not None:
-            positive_cases += 1
-        else:
-            negative_cases += 1
-
         started = time.perf_counter()
         response = client.post("/api/query", json={"question": question, "deep": False})
         elapsed_ms = (time.perf_counter() - started) * 1000
         latencies.append(elapsed_ms)
-        matched = response.get_json().get("matched_id")
+        answer = response.get_json() or {}
+        matched = answer.get("matched_id")
+        if answer.get("generation_ms"):
+            generation_latencies.append(float(answer["generation_ms"]))
 
         if expected is None:
-            if matched is None:
-                top1_hits += 1
+            correct = matched is None
+            if correct:
                 rejected += 1
+                final_correct += 1
+            rank = None
         else:
             if matched == expected:
                 top1_hits += 1
-            ranked_ids = [entry["id"] for entry in get_retriever().search(question, "全部")]
-            if expected in ranked_ids:
-                rank = ranked_ids.index(expected) + 1
-            else:
-                rank = None
+            retrieved_ids = [item.get("id") for item in answer.get("retrieved", [])]
+            rank = retrieved_ids.index(expected) + 1 if expected in retrieved_ids else None
             ranks.append(rank)
             if rank:
                 for k in hits_at_k:
@@ -141,53 +155,74 @@ def run() -> dict:
                 for k in ndcg_at_k:
                     if rank <= k:
                         ndcg_at_k[k] += 1 / log2(rank + 1)
+            reference = expected_entries[expected]
+            cause_match = [item.get("label") for item in answer.get("causes", [])] == [item["label"] for item in reference["causes"]]
+            action_match = answer.get("actions", []) == reference["actions"]
+            source_match = any(expected in str(source) for source in answer.get("sources", []))
+            assessment_present = len(str(answer.get("assessment", "")).strip()) >= 4
+            correct = bool(matched == expected and cause_match and action_match and source_match and assessment_present)
+            if correct:
+                final_correct += 1
+            if answer.get("model_provider") == "local":
+                local_generated += 1
+        answers.append({
+            "question": question,
+            "expected_id": expected,
+            "matched_id": matched,
+            "title": answer.get("title", ""),
+            "model": answer.get("model", ""),
+            "percent": round(elapsed_ms, 1),
+            "correct": correct,
+            "assessment": answer.get("assessment", ""),
+        })
 
-    precision_at_k = {
-        k: round(hits_at_k[k] / positive_cases / k, 4) if positive_cases else 0
-        for k in hits_at_k
-    }
+    recall_at_k = {k: round(hits_at_k[k] / positive_cases, 4) for k in hits_at_k}
+    precision_at_k = {k: round(hits_at_k[k] / positive_cases / k, 4) for k in hits_at_k}
     reciprocal_ranks = [1 / rank for rank in ranks if rank]
-    mrr = round(sum(reciprocal_ranks) / positive_cases, 4) if positive_cases else 0
-    ndcg = {
-        k: round(ndcg_at_k[k] / positive_cases, 4) if positive_cases else 0
-        for k in ndcg_at_k
-    }
-
+    mrr = round(sum(reciprocal_ranks) / positive_cases, 4)
+    ndcg = {k: round(ndcg_at_k[k] / positive_cases, 4) for k in ndcg_at_k}
+    top1_accuracy = round(top1_hits / positive_cases, 4)
+    answer_accuracy = round(final_correct / len(CASES), 4)
+    retrieval_recall = recall_at_k[5]
     return {
         "cases": len(CASES),
         "positive_cases": positive_cases,
         "negative_cases": negative_cases,
         "top1_hits": top1_hits,
-        "top1_accuracy": round(top1_hits / len(CASES), 4),
-        "rejection_rate": round(rejected / negative_cases, 4) if negative_cases else 0,
+        "top1_accuracy": top1_accuracy,
+        "rejection_rate": round(rejected / negative_cases, 4),
+        "recall_at_k": recall_at_k,
         "precision_at_k": precision_at_k,
         "mrr": mrr,
         "ndcg_at_k": ndcg,
+        "final_correct": final_correct,
+        "answer_accuracy": answer_accuracy,
+        "local_generation_rate": round(local_generated / positive_cases, 4),
         "avg_response_ms": round(statistics.fmean(latencies), 1),
         "p95_response_ms": round(_percentile(latencies, 0.95), 1),
+        "max_response_ms": round(max(latencies), 1),
+        "avg_generation_ms": round(statistics.fmean(generation_latencies), 1) if generation_latencies else 0,
+        "targets": {
+            "recall_at_5": retrieval_recall >= 0.90,
+            "answer_accuracy": answer_accuracy >= 0.80,
+            "top1_exact": top1_accuracy >= 0.75,
+            "response_time": max(latencies) <= 3000,
+        },
+        "answers": answers,
     }
 
 
 if __name__ == "__main__":
     result = run()
-    print(
-        f"Top-1 准确率: {result['top1_accuracy'] * 100:.1f}% "
-        f"({result['top1_hits']}/{result['cases']})"
-    )
-    print(
-        f"精确匹配 Top-1 准确率: {result['top1_accuracy'] * 100:.1f}%"
-    )
-    print(
-        "Precision@k: "
-        + ", ".join(f"P@{k}={value * 100:.1f}%" for k, value in result["precision_at_k"].items())
-    )
+    print(f"测试问题: {result['cases']}（正例 {result['positive_cases']}，负例 {result['negative_cases']}）")
+    print(f"召回率 Recall@5: {result['recall_at_k'][5] * 100:.1f}%")
+    print(f"最终解答准确率: {result['answer_accuracy'] * 100:.1f}% ({result['final_correct']}/{result['cases']})")
+    print(f"精确匹配 Top-1 准确率: {result['top1_accuracy'] * 100:.1f}% ({result['top1_hits']}/{result['positive_cases']})")
+    print("Recall@k: " + ", ".join(f"R@{k}={value * 100:.1f}%" for k, value in result["recall_at_k"].items()))
+    print("Precision@k: " + ", ".join(f"P@{k}={value * 100:.1f}%" for k, value in result["precision_at_k"].items()))
     print(f"MRR: {result['mrr'] * 100:.1f}%")
-    print(
-        "NDCG@k: "
-        + ", ".join(f"NDCG@{k}={value * 100:.1f}%" for k, value in result["ndcg_at_k"].items())
-    )
+    print("NDCG@k: " + ", ".join(f"NDCG@{k}={value * 100:.1f}%" for k, value in result["ndcg_at_k"].items()))
     print(f"非领域问题拒绝率: {result['rejection_rate'] * 100:.1f}%")
-    print(
-        f"响应时间: 平均 {result['avg_response_ms']} ms, "
-        f"P95 {result['p95_response_ms']} ms"
-    )
+    print(f"本地模型生成占比: {result['local_generation_rate'] * 100:.1f}%")
+    print(f"响应时间: 平均 {result['avg_response_ms']} ms, P95 {result['p95_response_ms']} ms, 最大 {result['max_response_ms']} ms")
+    print("目标核验: " + str(result["targets"]))

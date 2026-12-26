@@ -2,7 +2,7 @@ const icon = (name, className = "") =>
   `<svg class="icon ${className}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 
 const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:4173" : "";
-const backend = { online: false, knowledgeCount: 0 };
+const backend = { online: false, knowledgeCount: 0, graph: null };
 let knowledgeDebounceTimer = null;
 let monitoringPollTimer = null;
 
@@ -245,9 +245,30 @@ const equipmentData = [
 ];
 
 const initialChat = [];
+const CONVERSATION_STORAGE_KEY = "marine_insight_conversations_v1";
+
+function loadConversationHistory() {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(CONVERSATION_STORAGE_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed.filter((item) => item && Array.isArray(item.messages)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveConversationHistory() {
+  try {
+    window.localStorage.setItem(CONVERSATION_STORAGE_KEY, JSON.stringify(state.conversations));
+  } catch {
+    showToast("浏览器存储不可用，历史对话未能保存", "error");
+  }
+}
+
 const state = {
   page: "diagnosis",
   chat: [...initialChat],
+  conversations: loadConversationHistory(),
+  activeConversationId: null,
   thinking: false,
   draft: "",
   deepSearch: true,
@@ -266,11 +287,17 @@ const state = {
   monitoringData: null,
   monitoringAlerts: null,
   monitoringSource: "simulation",
+  graphEntry: "KB-00184",
+  graphData: null,
+  graphStats: null,
+  graphLoading: false,
+  graphError: "",
 };
 
 const pageMeta = {
   diagnosis: { label: "智能诊断", cta: "" },
   knowledge: { label: "故障知识库" },
+  graph: { label: "知识图谱" },
   monitoring: { label: "设备监测" },
   reports: { label: "诊断报告" },
   sources: { label: "数据源管理" },
@@ -318,6 +345,14 @@ function renderDiagnosis() {
   pageContent.innerHTML = `
     <div class="diagnosis-layout">
       <div class="diagnosis-main">
+        <div class="diagnosis-toolbar">
+          <div class="diagnosis-toolbar-title"><strong>故障诊断</strong><span>${hasChat ? "当前对话 " + state.chat.length + " 条消息" : "输入故障现象，检索知识库并生成处置建议"}</span></div>
+          <div class="diagnosis-toolbar-actions">
+            <button class="button button-primary" type="button" data-action="new-conversation">${icon("plus")} 新建对话</button>
+            <button class="button" type="button" data-action="history-conversations">${icon("clock")} 历史对话<span class="button-count">${state.conversations.length}</span></button>
+            ${hasChat ? `<button class="button" type="button" data-action="export-answer">${icon("download")} 导出答案</button>` : ""}
+          </div>
+        </div>
         <section class="welcome-card ${hasChat ? "hidden" : ""}" id="welcome-card">
           <div class="welcome-inner">
             <div class="ai-label">设备故障智能诊断</div>
@@ -326,7 +361,7 @@ function renderDiagnosis() {
               系统将检索故障知识库并关联设备运行数据，返回可能原因和排查建议。
             </p>
             <div class="capability-row">
-              <span>知识库：1,286 条</span>
+              <span>知识库：${(backend.knowledgeCount || 645).toLocaleString()} 条</span>
               <span>实时数据：已接入</span>
               <span>结果来源：可追溯</span>
             </div>
@@ -427,8 +462,9 @@ function renderContextPanel() {
       <section class="side-card">
         <div class="side-card-header"><strong>知识库概况</strong><span>已同步</span></div>
         <div class="overview-list">
-          <div><span>知识条目</span><strong>1,286 条</strong></div>
-          <div><span>图谱关系</span><strong>3,472 条</strong></div>
+          <div><span>知识条目</span><strong>${(backend.knowledgeCount || 645).toLocaleString()} 条</strong></div>
+          <div><span>图谱实体</span><strong>${(backend.graph?.entity_count || 1096).toLocaleString()} 个</strong></div>
+          <div><span>图谱关系</span><strong>${(backend.graph?.relation_count || 7248).toLocaleString()} 条</strong></div>
           <div><span>最近同步</span><strong>2 分钟前</strong></div>
         </div>
       </section>
@@ -469,7 +505,7 @@ function renderChatThread() {
       <div class="chat-message assistant" id="thinking-message">
         <span class="message-avatar">${icon("ship")}</span>
         <div class="message-body">
-          <div class="message-meta"><strong>船擎智检</strong><span>正在检索 1,286 条知识</span></div>
+          <div class="message-meta"><strong>船擎智检</strong><span>正在检索 ${(backend.knowledgeCount || 645).toLocaleString()} 条知识</span></div>
           <div class="message-text">
             <p style="margin-bottom:5px">正在匹配故障现象与设备关系…</p>
             <span class="typing-indicator"><span></span><span></span><span></span></span>
@@ -538,7 +574,7 @@ function renderAnswer(answer) {
           <span class="answer-icon">${icon("activity")}</span>
           <div>
             <strong>${escapeHtml(answer.title)}</strong>
-            <span>${answer.retriever === "semantic" ? "语义向量检索" : answer.retriever ? `检索引擎：${escapeHtml(answer.retriever)}` : "知识图谱检索"}${answer.elapsed_ms ? ` · 响应 ${(answer.elapsed_ms / 1000).toFixed(1)}s` : ""}</span>
+            <span>${answer.retriever === "hybrid" ? "关键词 + 语义混合检索" : answer.retriever ? `检索引擎：${escapeHtml(answer.retriever)}` : "知识库检索"}${answer.model_provider === "local" ? " · 本地 Qwen2.5-0.5B" : answer.model ? ` · ${escapeHtml(answer.model)}` : ""}${answer.elapsed_ms ? ` · 响应 ${(answer.elapsed_ms / 1000).toFixed(1)}s` : ""}</span>
           </div>
         </div>
         <div class="confidence"><span>诊断置信度</span><strong>${answer.confidence}%</strong></div>
@@ -1085,7 +1121,7 @@ function renderSettings() {
         <div class="settings-section">
           <div class="settings-section-head">
             <strong>生成式大模型</strong>
-            <p>配置 OpenAI 兼容接口后，诊断结论由模型生成；留空则使用内置模板。</p>
+            <p>默认使用本地 Qwen2.5-0.5B-Instruct 离线生成；填写兼容接口后优先使用远端模型。</p>
           </div>
           <div class="form-grid">
             <div class="form-group">
@@ -1196,6 +1232,153 @@ function renderSettings() {
     </div>`;
 }
 
+const GRAPH_ENTRIES = [
+  { id: "KB-00184", title: "主机滑油压力持续偏低", equipment: "主机系统" },
+  { id: "KB-00217", title: "主机排气温度异常升高", equipment: "主机系统" },
+  { id: "KB-00306", title: "舵机液压压力波动", equipment: "舵机系统" },
+  { id: "KB-00412", title: "海水冷却系统流量不足", equipment: "辅助系统" },
+  { id: "KB-00538", title: "增压器异常振动与喘振", equipment: "增压系统" },
+  { id: "KB-200010", title: "发电机定子绕组绝缘降低", equipment: "电气系统" },
+];
+
+const GRAPH_TYPE_META = {
+  Equipment: { label: "设备系统", fill: "#f0f2f5", stroke: "#667085", text: "#333" },
+  Component: { label: "零部件", fill: "#eef6ff", stroke: "#1e88e5", text: "#245b96" },
+  FaultPhenomenon: { label: "故障现象", fill: "#eaf7f5", stroke: "#009688", text: "#006f65" },
+  FaultCause: { label: "故障原因", fill: "#fff1ef", stroke: "#e65245", text: "#a83226" },
+  RepairStep: { label: "维修步骤", fill: "#edf9f2", stroke: "#2e9d6b", text: "#1e754d" },
+  Precaution: { label: "注意事项", fill: "#fff7e8", stroke: "#d98200", text: "#946000" },
+};
+
+const GRAPH_LINK_META = {
+  CAUSES: { label: "导致", color: "#e65245", dash: "" },
+  SOLUTION_FOR: { label: "解决方案", color: "#009688", dash: "" },
+  OCCURS_ON: { label: "发生于", color: "#1e88e5", dash: "5 4" },
+  HAS_COMPONENT: { label: "包含部件", color: "#98a2b3", dash: "3 4" },
+  HAS_PRECAUTION: { label: "安全注意", color: "#d98200", dash: "2 4" },
+};
+
+function truncateGraphText(value, limit) {
+  const text = String(value || "");
+  return text.length > limit ? text.slice(0, limit) + "…" : text;
+}
+
+function buildGraphSvg(data) {
+  const positions = {};
+  const W = 920;
+  const place = (node, x, y, w, h) => { positions[node.id] = { node, x, y, w, h }; };
+  const byType = (type) => data.nodes.filter((node) => node.type === type);
+  const causes = byType("FaultCause");
+  const steps = byType("RepairStep");
+  const components = byType("Component");
+  const precautions = byType("Precaution");
+  const equipment = byType("Equipment")[0];
+  const phenomenon = byType("FaultPhenomenon")[0] || data.nodes.find((node) => node.id === data.focus);
+  if (phenomenon) place(phenomenon, 350, 272, 220, 58);
+  if (equipment) place(equipment, 375, 18, 170, 38);
+  components.forEach((node, index) => {
+    const w = 160; const gap = 55; const total = components.length * w + (components.length - 1) * gap;
+    place(node, (W - total) / 2 + index * (w + gap), 92, w, 38);
+  });
+  causes.forEach((node, index) => { const offset = (causes.length - 1) * 93 / 2; place(node, 12, 272 - offset + index * 93, 210, 46); });
+  steps.forEach((node, index) => { const offset = (steps.length - 1) * 102 / 2; place(node, 698, 301 - offset + index * 102, 210, 48); });
+  precautions.forEach((node, index) => { const w = 250; const gap = 22; const total = precautions.length * w + (precautions.length - 1) * gap; place(node, (W - total) / 2 + index * (w + gap), 515, w, 46); });
+  const edgeMarkup = data.links.map((link) => {
+    const from = positions[link.source]; const to = positions[link.target]; if (!from || !to) return "";
+    const fromCenter = { x: from.x + from.w / 2, y: from.y + from.h / 2 };
+    const toCenter = { x: to.x + to.w / 2, y: to.y + to.h / 2 };
+    const dx = to.x + to.w / 2 - fromCenter.x; const dy = to.y + to.h / 2 - fromCenter.y;
+    const startX = fromCenter.x + dx * Math.min(from.w / 2 / Math.max(Math.abs(dx), 1), from.h / 2 / Math.max(Math.abs(dy), 1));
+    const startY = fromCenter.y + dy * Math.min(from.w / 2 / Math.max(Math.abs(dx), 1), from.h / 2 / Math.max(Math.abs(dy), 1));
+    const endX = toCenter.x - dx * Math.min(to.w / 2 / Math.max(Math.abs(dx), 1), to.h / 2 / Math.max(Math.abs(dy), 1));
+    const endY = toCenter.y - dy * Math.min(to.w / 2 / Math.max(Math.abs(dx), 1), to.h / 2 / Math.max(Math.abs(dy), 1));
+    const meta = GRAPH_LINK_META[link.relation] || { color: "#999", dash: "" };
+    return `<line x1="${startX}" y1="${startY}" x2="${endX}" y2="${endY}" stroke="${meta.color}" stroke-width="1.5" stroke-dasharray="${meta.dash}" marker-end="url(#arrow-${link.relation})"><title>${escapeHtml(link.relation_name || meta.label)}</title></line>`;
+  }).join("");
+  const markers = Object.entries(GRAPH_LINK_META).map(([key, meta]) => `<marker id="arrow-${key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${meta.color}" /></marker>`).join("");
+  const nodeMarkup = Object.values(positions).map(({ node, x, y, w, h }) => {
+    const meta = GRAPH_TYPE_META[node.type] || GRAPH_TYPE_META.Component;
+    const limit = node.type === "FaultPhenomenon" ? 15 : node.type === "Precaution" ? 19 : node.type === "RepairStep" ? 15 : 16;
+    return `<g class="graph-node ${node.id === data.focus ? "focus" : ""}"><title>${escapeHtml(node.name)}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${meta.fill}" stroke="${meta.stroke}" stroke-width="${node.id === data.focus ? 2.2 : 1.2}" /><text x="${x + w / 2}" y="${y + h / 2 + 4.5}" text-anchor="middle" fill="${meta.text}" font-size="${node.type === "FaultPhenomenon" ? 13.5 : 12.5}" font-weight="${node.type === "FaultPhenomenon" ? 700 : 400}">${escapeHtml(truncateGraphText(node.name, limit))}</text></g>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} 580" role="img" aria-label="故障原因、故障现象与维修步骤关系图"><defs>${markers}</defs><g class="graph-edges">${edgeMarkup}</g><g class="graph-nodes">${nodeMarkup}</g></svg>`;
+}
+
+async function loadGraphData() {
+  const requestedEntry = state.graphEntry;
+  state.graphLoading = true;
+  state.graphError = "";
+  try {
+    const [statsResponse, graphResponse] = await Promise.all([
+      fetch(`${API_BASE}/api/graph/stats`),
+      fetch(`${API_BASE}/api/graph/subgraph/${encodeURIComponent(requestedEntry)}`),
+    ]);
+    if (!statsResponse.ok || !graphResponse.ok) throw new Error("graph service unavailable");
+    const stats = await statsResponse.json(); const graph = await graphResponse.json();
+    if (state.graphEntry !== requestedEntry) return;
+    state.graphStats = stats; state.graphData = graph; state.graphError = "";
+  } catch {
+    if (state.graphEntry === requestedEntry) state.graphError = "图谱服务未连接，请确认完整版后端已启动。";
+  } finally {
+    state.graphLoading = false;
+    if (state.page === "graph" && state.graphEntry === requestedEntry) renderGraph();
+  }
+}
+
+function renderGraph() {
+  if (state.page !== "graph") return;
+  const entry = GRAPH_ENTRIES.find((item) => item.id === state.graphEntry) || GRAPH_ENTRIES[0];
+  const stats = state.graphStats;
+  const actions = `<button class="button" data-action="refresh-graph">${icon("refresh")} 刷新图谱</button>`;
+  const options = GRAPH_ENTRIES.map((item) => `<option value="${item.id}" ${item.id === entry.id ? "selected" : ""}>${escapeHtml(item.equipment)} · ${escapeHtml(item.title)}</option>`).join("");
+  const summary = `
+    <div class="graph-summary">
+      <div><span>实体总数</span><strong>${stats ? stats.entity_count.toLocaleString() : "--"}</strong><em>指标 ≥ 500</em></div>
+      <div><span>关系总数</span><strong>${stats ? stats.relation_count.toLocaleString() : "--"}</strong><em>指标 ≥ 80</em></div>
+      <div><span>故障现象</span><strong>${stats?.entity_types?.FaultPhenomenon ?? "--"}</strong><em>645 条知识对应现象</em></div>
+      <div><span>关键装备</span><strong>${stats?.entity_types?.Equipment ?? "--"}</strong><em>含主机、液压、电气</em></div>
+    </div>`;
+  const selector = `
+    <div class="graph-selector-bar">
+      <label for="graph-entry-select">故障知识条目</label>
+      <select id="graph-entry-select">${options}</select>
+      <span>箭头方向表示：故障原因导致故障现象，维修步骤解决该故障现象。</span>
+    </div>`;
+  let workspace = "";
+  if (state.graphError) {
+    workspace = `<div class="graph-message graph-error"><strong>${escapeHtml(state.graphError)}</strong><button class="button button-primary" data-action="refresh-graph">${icon("refresh")} 重新加载</button></div>`;
+  } else if (state.graphLoading || !state.graphData) {
+    workspace = `<div class="graph-message"><strong>正在加载知识图谱…</strong><span>读取本体节点与关系数据</span></div>`;
+  } else {
+    const data = state.graphData;
+    const nodesOf = (type) => data.nodes.filter((node) => node.type === type);
+    const causes = nodesOf("FaultCause"); const steps = nodesOf("RepairStep"); const precautions = nodesOf("Precaution");
+    const phenomenon = nodesOf("FaultPhenomenon")[0] || { name: entry.title };
+    const legend = Object.entries(GRAPH_TYPE_META).map(([type, meta]) => `<span><i style="--node-color:${meta.stroke};--node-fill:${meta.fill}"></i>${meta.label}</span>`).join("");
+    workspace = `
+      <div class="graph-layout">
+        <section class="graph-canvas-panel">
+          <div class="graph-panel-head"><strong>${escapeHtml(phenomenon.name)}</strong><span>${data.nodes.length} 个实体 · ${data.links.length} 条关系</span></div>
+          <div class="graph-svg-wrap">${buildGraphSvg(data)}</div>
+          <div class="graph-legend">${legend}</div>
+        </section>
+        <aside class="graph-detail-panel">
+          <div class="graph-panel-head"><strong>故障原因—解决方案</strong><span>${escapeHtml(entry.equipment)}</span></div>
+          <div class="graph-detail-body">
+            <div class="graph-detail-title"><span>当前故障现象</span><h3>${escapeHtml(phenomenon.name)}</h3><p>${escapeHtml(phenomenon.knowledge_id || "")} · ${escapeHtml(phenomenon.summary || "")}</p></div>
+            <div class="graph-detail-section cause"><h4>可能原因</h4><ol>${causes.map((node) => `<li>${escapeHtml(node.name)}</li>`).join("")}</ol></div>
+            <div class="graph-detail-section solution"><h4>对应维修步骤</h4><ol>${steps.map((node) => `<li>${escapeHtml(node.name)}</li>`).join("")}</ol></div>
+            <div class="graph-detail-section caution"><h4>注意事项</h4><ul>${precautions.map((node) => `<li>${escapeHtml(node.name)}</li>`).join("")}</ul></div>
+          </div>
+        </aside>
+      </div>`;
+  }
+  pageContent.innerHTML = `
+    ${pageHead("KNOWLEDGE GRAPH", "知识图谱", "展示船舶故障知识中的设备、部件、故障原因、维修步骤与安全注意事项。", actions)}
+    ${summary}${selector}${workspace}`;
+  if (!state.graphLoading && !state.graphData && !state.graphError) loadGraphData();
+}
+
 function renderPage() {
   pageCrumb.textContent = pageMeta[state.page]?.label || "智能诊断";
   document.querySelectorAll(".nav-item").forEach((item) => {
@@ -1209,6 +1392,9 @@ function renderPage() {
     case "knowledge":
       renderKnowledge();
       loadKnowledge();
+      break;
+    case "graph":
+      renderGraph();
       break;
     case "monitoring":
       renderMonitoring();
@@ -1310,16 +1496,18 @@ function buildAnswer(entry, query) {
       sources: ["知识检索说明", "系统使用指南"],
     };
   }
-  const contextualText = query.includes("滑油") ? "实时趋势显示 60 分钟内供油压力总体下行，且期间主机负荷变化不大，暂不支持负荷波动导致的正常性下降。" : `该现象与此前验证过的“${entry.title}”案例相似，并且当前设备运行状态与故障初期特征一致。`;
   return {
     title: entry.title,
-    confidence: entry.id === "KB-00184" ? 92 : 87,
-    intro: `已检索到 ${entry.id} 等高相关知识，并将故障现象与${entry.equipment}实时数据进行了比对。`,
-    assessment: `${entry.summary} ${contextualText}`,
+    confidence: 80,
+    intro: `离线浏览器模式已匹配到知识条目 ${entry.id}。`,
+    assessment: entry.summary,
     causes: entry.causes,
-    reason: `${entry.symptoms.join("、")}；知识条目在设备型号和工况上与当前船舶匹配，历史相似案例处置结果支持该判断。`,
+    reason: `典型表现：${entry.symptoms.join("、")}。当前为浏览器内置知识回退，未关联服务端实时工况。`,
     actions: entry.actions,
-    sources: [`${entry.equipment}维护手册`, `故障案例 ${entry.id}`, "实时传感器数据", "历史处置记录"],
+    sources: [`知识条目 ${entry.id}`, entry.source],
+    model: "browser-fallback",
+    model_provider: "template",
+    retriever: "keyword",
   };
 }
 
@@ -1335,7 +1523,7 @@ async function submitQuery(text) {
   let answer = null;
   let answerSource = "local";
   const controller = new AbortController();
-  const abortTimer = window.setTimeout(() => controller.abort(), 4500);
+  const abortTimer = window.setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(`${API_BASE}/api/query`, {
       method: "POST",
@@ -1361,6 +1549,7 @@ async function submitQuery(text) {
   const finish = () => {
     state.thinking = false;
     state.chat.push({ role: "assistant", answer, time: "刚刚", source: answerSource });
+    persistCurrentConversation();
     if (!document.getElementById("conversation")) {
       renderPage();
     } else {
@@ -1369,7 +1558,7 @@ async function submitQuery(text) {
       renderChatThread();
     }
   };
-  window.setTimeout(finish, answerSource === "api" ? 420 : 950);
+  window.setTimeout(finish, answerSource === "api" ? 0 : 80);
 }
 
 async function pingBackend() {
@@ -1383,6 +1572,7 @@ async function pingBackend() {
     const data = await response.json();
     backend.online = true;
     backend.knowledgeCount = data.knowledge_count || 0;
+    backend.graph = data.graph || null;
     if (status) {
       status.classList.add("online");
       status.querySelector("span").textContent = "诊断服务已连接";
@@ -1684,6 +1874,116 @@ function createWorkOrder() {
   showToast("维修工单已生成，可在诊断报告中继续跟进");
 }
 
+
+function persistCurrentConversation() {
+  if (!state.chat.length) return;
+  const now = new Date().toISOString();
+  const firstQuestion = state.chat.find((message) => message.role === "user")?.text || "未命名对话";
+  const title = firstQuestion.length > 26 ? firstQuestion.slice(0, 26) + "…" : firstQuestion;
+  const messages = JSON.parse(JSON.stringify(state.chat));
+  const existing = state.conversations.find((item) => item.id === state.activeConversationId);
+  if (existing) { existing.title = title; existing.messages = messages; existing.updatedAt = now; }
+  else {
+    state.activeConversationId = `conv-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`;
+    state.conversations.unshift({ id: state.activeConversationId, title, createdAt: now, updatedAt: now, messages });
+  }
+  state.conversations.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  state.conversations = state.conversations.slice(0, 50);
+  saveConversationHistory();
+}
+
+function startNewConversation() {
+  if (state.thinking) { showToast("当前问题正在处理中，请稍候", "error"); return; }
+  state.chat = []; state.activeConversationId = null; state.draft = ""; state.thinking = false;
+  renderDiagnosis();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function loadConversation(id) {
+  const conversation = state.conversations.find((item) => item.id === id);
+  if (!conversation) return;
+  state.chat = JSON.parse(JSON.stringify(conversation.messages));
+  state.activeConversationId = conversation.id; state.draft = ""; state.thinking = false;
+  closeModal(); renderDiagnosis();
+  window.setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "auto" }), 0);
+}
+
+function deleteConversation(id) {
+  state.conversations = state.conversations.filter((item) => item.id !== id);
+  if (state.activeConversationId === id) { state.chat = []; state.activeConversationId = null; renderDiagnosis(); }
+  saveConversationHistory();
+  if (state.conversations.length) historyConversationsModal(); else closeModal();
+  showToast("历史对话已删除");
+}
+
+function formatConversationTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const pad = (number) => String(number).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function historyConversationsModal() {
+  const items = [...state.conversations].sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))).map((conversation) => {
+    const assistantCount = conversation.messages.filter((message) => message.role === "assistant").length;
+    const lastAnswer = [...conversation.messages].reverse().find((message) => message.role === "assistant")?.answer;
+    return `
+      <div class="history-item ${conversation.id === state.activeConversationId ? "active" : ""}">
+        <button class="history-open" type="button" data-action="load-conversation" data-conversation-id="${escapeHtml(conversation.id)}">
+          <strong>${escapeHtml(conversation.title)}</strong>
+          <span>${formatConversationTime(conversation.updatedAt)} · ${assistantCount} 轮问答${lastAnswer?.title ? ` · ${escapeHtml(lastAnswer.title)}` : ""}</span>
+        </button>
+        <button class="table-action history-delete" type="button" data-action="delete-conversation" data-conversation-id="${escapeHtml(conversation.id)}" aria-label="删除历史对话">${icon("close")}</button>
+      </div>`;
+  }).join("");
+  openModal(`
+    <div class="modal-header">
+      <div><h2>历史对话</h2><p>对话保存在当前浏览器中，最多保留最近 50 组。</p></div>
+      <button class="modal-close" type="button" data-action="close-modal">${icon("close")}</button>
+    </div>
+    <div class="modal-body">${items ? `<div class="history-list">${items}</div>` : `<div class="history-empty">暂无历史对话。提交一次故障问题后，会自动保存在这里。</div>`}</div>
+    <div class="modal-footer"><button class="button" type="button" data-action="close-modal">关闭</button><button class="button button-primary" type="button" data-action="new-conversation">新建对话</button></div>`);
+}
+
+function exportLatestAnswer() {
+  let answerIndex = -1;
+  for (let index = state.chat.length - 1; index >= 0; index -= 1) {
+    if (state.chat[index].role === "assistant") { answerIndex = index; break; }
+  }
+  if (answerIndex < 0) { showToast("当前对话还没有可导出的诊断答案", "error"); return; }
+  const answer = state.chat[answerIndex].answer || {};
+  const question = [...state.chat.slice(0, answerIndex)].reverse().find((message) => message.role === "user")?.text || "";
+  const lines = [
+    "# 船擎智检诊断答案", "",
+    `- 导出时间：${new Date().toLocaleString("zh-CN", { hour12: false })}`,
+    `- 诊断条目：${answer.matched_id || "未匹配"}`,
+    `- 检索方式：${answer.retriever || "知识库检索"}`,
+    `- 生成模型：${answer.model || "模板回退"}`, "",
+    "## 问题", "", question, "",
+    "## 诊断结论", "", `**${answer.title || "诊断结果"}**`, "", answer.assessment || "", "",
+    "## 可能原因", "",
+    ...(answer.causes || []).map((cause, index) => `${index + 1}. ${cause.label}${cause.percent != null ? `（参考权重 ${cause.percent}%）` : ""}`), "",
+    "## 建议处置步骤", "",
+    ...(answer.actions || []).map((action, index) => `${index + 1}. ${action}`), "",
+    "## 判断依据", "", answer.reason || "", "",
+    "## 参考来源", "",
+    ...(answer.sources || []).map((source) => `- ${source}`), "",
+    "## 检索证据", "",
+    ...(answer.retrieved || []).map((item, index) => `${index + 1}. ${item.id} ${item.title}（融合分 ${item.score}）`), "",
+    "> 本答案由检索知识生成，仅用于辅助诊断。涉及拆检、带电作业和重要操作时，请由具备资质的船员按规程确认。", "",
+  ];
+  const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const now = new Date();
+  const pad = (number) => String(number).padStart(2, "0");
+  link.href = url;
+  link.download = `船擎智检_诊断答案_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}.md`;
+  document.body.appendChild(link); link.click(); link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("诊断答案已导出为 Markdown 文档");
+}
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -1775,6 +2075,26 @@ document.addEventListener("click", (event) => {
       break;
     case "voice":
       showToast("语音输入已就绪，请直接说出故障现象");
+      break;
+    case "new-conversation":
+      closeModal();
+      startNewConversation();
+      break;
+    case "history-conversations":
+      historyConversationsModal();
+      break;
+    case "export-answer":
+      exportLatestAnswer();
+      break;
+    case "load-conversation":
+      loadConversation(actionEl.dataset.conversationId);
+      break;
+    case "delete-conversation":
+      deleteConversation(actionEl.dataset.conversationId);
+      break;
+    case "refresh-graph":
+      state.graphData = null;
+      renderGraph();
       break;
     case "generate-order":
       createWorkOrder();
@@ -1921,6 +2241,16 @@ document.addEventListener("input", (event) => {
     state.knowledgePage = 1;
     window.clearTimeout(knowledgeDebounceTimer);
     knowledgeDebounceTimer = window.setTimeout(() => loadKnowledge(), 180);
+  }
+});
+
+document.addEventListener("change", (event) => {
+  if (event.target.id === "graph-entry-select") {
+    state.graphEntry = event.target.value;
+    state.graphData = null;
+    state.graphStats = null;
+    state.graphError = "";
+    renderGraph();
   }
 });
 

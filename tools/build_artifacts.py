@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from backend.knowledge_data import KNOWLEDGE
+from backend.ontology import export_graph, ontology_schema, statistics
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -122,7 +123,7 @@ def _graph_export() -> dict:
 def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     annotations = _core_annotations()
-    graph = _graph_export()
+    graph = export_graph()
     (DATA_DIR / "fault_cases_annotated.json").write_text(
         json.dumps(
             {"schema": "实体关系标注", "cases": annotations},
@@ -135,8 +136,17 @@ def main() -> None:
         json.dumps(graph, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    (DATA_DIR / "ontology_schema.json").write_text(
+        json.dumps(ontology_schema(), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (DATA_DIR / "knowledge_units.jsonl").write_text(
+        "\n".join(json.dumps(item, ensure_ascii=False) for item in KNOWLEDGE),
+        encoding="utf-8",
+    )
     print(f"annotated_cases={len(annotations)}")
     print(f"graph_nodes={len(graph['nodes'])} graph_links={len(graph['links'])}")
+    print(json.dumps(statistics(), ensure_ascii=False))
 
 
 if __name__ == "__main__":

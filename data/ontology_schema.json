@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "namespace": "https://marine-insight.local/ontology#",
+  "entities": {
+    "Equipment": {
+      "name": "设备系统",
+      "description": "发生故障的船舶关键装备或系统"
+    },
+    "Component": {
+      "name": "零部件",
+      "description": "设备系统的组成部件或监测元件"
+    },
+    "FaultPhenomenon": {
+      "name": "故障现象",
+      "description": "可观察的参数偏差、报警或异常状态"
+    },
+    "FaultCause": {
+      "name": "故障原因",
+      "description": "可能导致故障现象的失效模式或诱因"
+    },
+    "RepairStep": {
+      "name": "维修步骤",
+      "description": "经过整理的检查、隔离、修理或验证步骤"
+    },
+    "Precaution": {
+      "name": "注意事项",
+      "description": "作业前、作业中和恢复运行时的安全要求"
+    }
+  },
+  "relations": {
+    "HAS_COMPONENT": {
+      "name": "包含部件",
+      "domain": "Equipment",
+      "range": "Component"
+    },
+    "OCCURS_ON": {
+      "name": "发生于",
+      "domain": "FaultPhenomenon",
+      "range": "Component"
+    },
+    "CAUSES": {
+      "name": "导致",
+      "domain": "FaultCause",
+      "range": "FaultPhenomenon"
+    },
+    "SOLUTION_FOR": {
+      "name": "解决方案",
+      "domain": "RepairStep",
+      "range": "FaultPhenomenon"
+    },
+    "HAS_PRECAUTION": {
+      "name": "安全注意",
+      "domain": "FaultPhenomenon",
+      "range": "Precaution"
+    }
+  },
+  "naming_rules": {
+    "equipment": "使用船级社和设备手册中的通用系统名称，如“主机系统”“电气系统”。",
+    "component": "采用“上级设备＋零部件”的完整名称，避免使用简称和同义词。",
+    "fault_phenomenon": "采用“对象＋可观测异常”的表述，不把推测原因写入现象名称。",
+    "fault_cause": "采用“部件或因素＋失效方式”的短语，一个原因只描述一种失效机制。",
+    "repair_step": "使用可执行的动宾结构，必要时写明阈值、确认条件和复验要求。",
+    "precaution": "使用“条件＋禁止行为/必需防护”的句式，说明作业风险与防护措施。"
+  }
+}

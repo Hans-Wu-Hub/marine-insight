@@ -14,6 +14,13 @@ def run() -> dict:
 
     knowledge = client.get("/api/knowledge?limit=5&offset=0").get_json()
     checks.append(("GET /api/knowledge 分页", knowledge["total"] >= 500 and len(knowledge["items"]) == 5))
+    checks.append(("知识库包含电气系统", knowledge["total"] >= 645))
+
+    graph = client.get("/api/graph/stats").get_json()
+    checks.append(("图谱规模达标", graph.get("entity_count", 0) >= 500 and graph.get("relation_count", 0) >= 80))
+    checks.append(("六类本体实体完整", len(graph.get("entity_types", {})) == 6))
+    subgraph = client.get("/api/graph/subgraph/KB-200010").get_json()
+    checks.append(("电气故障子图", len(subgraph.get("nodes", [])) >= 10 and any(link["relation"] == "SOLUTION_FOR" for link in subgraph.get("links", []))))
 
     query = client.post("/api/query", json={"question": "海水冷却泵流量下降"}).get_json()
     checks.append(("POST /api/query 命中", query.get("matched_id") == "KB-00412"))

@@ -297,7 +297,112 @@ def _build_extended_knowledge():
     return entries
 
 
+def _build_electrical_knowledge():
+    """船舶电气设备专用故障模式，避免把压力、流量模板套到电气部件上。"""
+    components = [
+        "发电机定子绕组", "发电机转子绕组", "发电机励磁装置", "发电机自动电压调节器",
+        "主配电板母线", "框架式空气断路器", "交流接触器", "热过载继电器",
+        "电流互感器", "电压互感器", "电机变频器", "轴带发电机整流器",
+        "不间断电源UPS", "逆变器功率模块", "电动机启动器", "全船绝缘监测仪",
+        "应急配电板", "岸电接入柜", "电力推进变频模块", "电气控制箱接线端子",
+    ]
+    fault_types = [
+        {
+            "suffix": "绝缘降低",
+            "tag": "绝缘",
+            "summary": "{component}对地或相间绝缘电阻低于规程要求，可能由受潮、灰尘污染、绕组老化或电缆外皮损伤引起，应结合绝缘监测报警和停电后的测量结果判断。",
+            "causes": [
+                {"label": "{component}受潮或表面凝露污染", "percent": 38},
+                {"label": "{component}绝缘材料老化或过热碳化", "percent": 34},
+                {"label": "连接电缆外皮破损或接地屏蔽异常", "percent": 28},
+            ],
+            "symptoms": ["{component}绝缘电阻低于限值", "泄漏电流或绝缘监测报警升高", "潮湿环境下故障加剧"],
+            "actions": [
+                "报告值班轮机员并隔离故障回路，执行上锁挂牌和停电验电。",
+                "断电放电后清洁并干燥{component}，使用经校验的兆欧表测绝缘。",
+                "检查电缆端头、接地屏蔽和接线盒是否受潮、积尘或破损。",
+                "绝缘仍未恢复时安排更换受损绕组或电缆，并复测相间及对地绝缘。",
+            ],
+        },
+        {
+            "suffix": "温度异常",
+            "tag": "温度",
+            "summary": "{component}温升超过允许范围或明显高于同类回路，可能由过载、冷却不良、接触电阻增大或内部损耗增加引起。",
+            "causes": [
+                {"label": "{component}长期过载或三相电流不平衡", "percent": 36},
+                {"label": "接线端子氧化松动导致接触电阻增大", "percent": 34},
+                {"label": "冷却风道堵塞或环境散热条件恶化", "percent": 30},
+            ],
+            "symptoms": ["{component}温升超过限值", "红外测温显示局部热点", "过载保护或温度报警动作"],
+            "actions": [
+                "在不接触带电部位的前提下核对三相电流、负荷率和温度趋势。",
+                "降低负荷并检查冷却风道、风扇和散热器是否堵塞。",
+                "停电验电后复紧接线端子，检查触头有无氧化、烧蚀或变色。",
+                "测量绝缘和直流电阻，确认过载或内部损耗原因后恢复运行并复测温升。",
+            ],
+        },
+        {
+            "suffix": "接触不良",
+            "tag": "连接",
+            "summary": "{component}出现回路电阻增大、连接处过热或动作不稳定，可能由端子松动、触头氧化烧蚀或机械联锁不到位引起。",
+            "causes": [
+                {"label": "接线端子或插接件松动", "percent": 38},
+                {"label": "触头氧化、烧蚀或压力不足", "percent": 34},
+                {"label": "机构卡涩导致触头行程不到位", "percent": 28},
+            ],
+            "symptoms": ["{component}所在回路间歇失电", "连接处温升或打火痕迹", "设备动作时参数异常跳变"],
+            "actions": [
+                "识别受影响回路并切换至备用供电或停止设备运行。",
+                "停电验电后检查端子紧固力矩、插接件和触头烧蚀情况。",
+                "清理或更换烧蚀触头，调整机构行程并确认辅助触点同步。",
+                "恢复送电后测量接触电阻和回路电流，观察运行是否稳定。",
+            ],
+        },
+        {
+            "suffix": "功能失效",
+            "tag": "电气",
+            "summary": "{component}无法正常执行调节、保护或供电功能，可能由控制电源异常、检测反馈失真、电子元件老化或参数整定不当引起。",
+            "causes": [
+                {"label": "控制电源或熔断器异常", "percent": 32},
+                {"label": "检测反馈通道断线或信号漂移", "percent": 34},
+                {"label": "功率或控制电子元件老化失效", "percent": 34},
+            ],
+            "symptoms": ["{component}输出或动作异常", "就地与远程状态不一致", "保护误动或功能无法投入"],
+            "actions": [
+                "确认故障现象和报警代码，必要时切换至备用电源或旁路运行。",
+                "核对控制电源、熔断器、端子接线和传感器反馈信号。",
+                "按设备手册检查参数整定值、电子模块状态及自诊断记录。",
+                "更换失效元件后执行功能试验、保护联动试验并记录结果。",
+            ],
+        },
+    ]
+    entries = []
+    for index, component in enumerate(components, start=20001):
+        for number, fault in enumerate(fault_types):
+            entries.append({
+                "id": f"KB-{index * 10 + number}",
+                "title": f"{component}{fault['suffix']}",
+                "equipment": "电气系统",
+                "category": "电气系统",
+                "version": "v1.0",
+                "updated": "2026-12-26",
+                "source": "电气设备手册 + 故障案例（结构化）",
+                "summary": fault["summary"].format(component=component),
+                "causes": [
+                    {"label": item["label"].format(component=component), "percent": item["percent"]}
+                    for item in fault["causes"]
+                ],
+                "symptoms": [item.format(component=component) for item in fault["symptoms"]],
+                "actions": [item.format(component=component) for item in fault["actions"]],
+                "tags": [component, fault["tag"], "电气故障"],
+                "relation": ["电气系统", component, fault["tag"], "电气检修预案"],
+                "keywords": [component, fault["tag"], fault["suffix"], "电气"],
+            })
+    return entries
+
+
 KNOWLEDGE.extend(_build_extended_knowledge())
+KNOWLEDGE.extend(_build_electrical_knowledge())
 
 
 MONITORING = {

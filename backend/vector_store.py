@@ -35,8 +35,18 @@ def _document_text(entry: dict) -> str:
 class KeywordRetriever:
     name = "keyword"
 
+    def rank(self, query: str, limit: int = 5) -> list[dict]:
+        scored = [
+            {"entry": entry, "score": float(_score(query, entry)), "keyword_score": float(_score(query, entry)), "semantic_score": 0.0, "matched": _score(query, entry) > 0 or (bool(query.strip()) and query.strip() in entry["title"])}
+            for entry in KNOWLEDGE
+        ]
+        scored = [item for item in scored if item["score"] > 0 or (query.strip() and query.strip() in item["entry"]["title"])]
+        scored.sort(key=lambda item: item["score"], reverse=True)
+        return scored[:limit]
+
     def retrieve(self, query: str) -> dict | None:
-        return keyword_retrieve(query)
+        ranked = self.rank(query, limit=1)
+        return ranked[0]["entry"] if ranked else None
 
     def search(self, query: str = "", category: str = "") -> list[dict]:
         results = []
@@ -70,12 +80,20 @@ class TfidfRetriever:
     def retrieve(self, query: str) -> dict | None:
         if not query.strip():
             return None
+        ranked = self.rank(query, limit=1)
+        return ranked[0]["entry"] if ranked and ranked[0]["score"] >= 0.12 else None
+
+    def rank(self, query: str, limit: int = 5) -> list[dict]:
+        if not query.strip():
+            return []
         query_vec = self._vectorizer.transform([query])
         scores = self._cosine(query_vec, self._matrix)[0]
-        best_index = int(scores.argmax())
-        if scores[best_index] < 0.12:
-            return None
-        return KNOWLEDGE[best_index]
+        ranked = [
+            {"entry": entry, "score": float(score), "keyword_score": float(_score(query, entry)), "semantic_score": float(score), "matched": float(score) >= 0.12}
+            for entry, score in zip(KNOWLEDGE, scores)
+        ]
+        ranked.sort(key=lambda item: item["score"], reverse=True)
+        return ranked[:limit]
 
     def search(self, query: str = "", category: str = "") -> list[dict]:
         scored = []
@@ -185,8 +203,23 @@ class QdrantRetriever:
     def retrieve(self, query: str) -> dict | None:
         if not query.strip():
             return None
-        scored = self._search_points(query, limit=30)
-        return scored[0][0] if scored and scored[0][1] >= 0.32 else None
+        ranked = self.rank(query, limit=1)
+        return ranked[0]["entry"] if ranked and ranked[0]["score"] >= 0.32 else None
+
+    def rank(self, query: str, limit: int = 5) -> list[dict]:
+        if not query.strip():
+            return []
+        scored = self._search_points(query, limit=max(30, limit))
+        return [
+            {
+                "entry": entry,
+                "score": float(score),
+                "semantic_score": float(score) - float(_score(query, entry)) * 0.025,
+                "keyword_score": float(_score(query, entry)),
+                "matched": float(score) >= 0.32,
+            }
+            for entry, score in scored[:limit]
+        ]
 
     def search(self, query: str = "", category: str = "") -> list[dict]:
         if query.strip():
@@ -203,7 +236,7 @@ class QdrantRetriever:
 class SemanticRetriever:
     """使用本地中文语义模型计算稠密向量并做余弦检索。"""
 
-    name = "semantic"
+    name = "hybrid"
 
     def __init__(self) -> None:
         from sentence_transformers import SentenceTransformer
@@ -319,6 +352,25 @@ class SemanticRetriever:
         if scores[best_index] < 0.32:
             return None
         return KNOWLEDGE[best_index]
+
+    def rank(self, query: str, limit: int = 5) -> list[dict]:
+        """返回融合排序：语义余弦分 + 规范化关键词命中加权。"""
+        if not query.strip():
+            return []
+        semantic, keyword_boost = self._raw_scores(query)
+        fused = semantic + keyword_boost * 0.025
+        order = fused.argsort()[::-1][:limit]
+        allowed = not (float(keyword_boost.max()) == 0 and float(semantic.max()) < 0.62)
+        return [
+            {
+                "entry": KNOWLEDGE[int(index)],
+                "score": float(fused[index]),
+                "semantic_score": float(semantic[index]),
+                "keyword_score": float(keyword_boost[index]),
+                "matched": allowed and float(fused[index]) >= 0.32,
+            }
+            for index in order
+        ]
 
     def search(self, query: str = "", category: str = "") -> list[dict]:
         if query.strip():
