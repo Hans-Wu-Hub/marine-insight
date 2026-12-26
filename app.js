@@ -189,6 +189,44 @@ const reportsSeed = [
   },
 ];
 
+const REPORTS_STORAGE_KEY = "marine_insight_reports_v1";
+const REPORT_STATUS_LABELS = { draft: "草稿", process: "跟进中", done: "已完成" };
+
+function loadStoredReports() {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(REPORTS_STORAGE_KEY) || "null");
+    if (Array.isArray(stored) && stored.length) {
+      return stored.filter((report) => report && report.id && REPORT_STATUS_LABELS[report.status]).map((report) => ({
+        ...report,
+        statusText: REPORT_STATUS_LABELS[report.status],
+      }));
+    }
+  } catch {
+    /* 本地存储不可用时使用内置报告 */
+  }
+  return reportsSeed.map((report) => ({ ...report }));
+}
+
+function saveReports() {
+  try {
+    window.localStorage.setItem(REPORTS_STORAGE_KEY, JSON.stringify(state.reports));
+  } catch {
+    showToast("浏览器存储不可用，报告状态未能保存", "error");
+  }
+}
+
+function updateReportStatus(reportId, status) {
+  if (!REPORT_STATUS_LABELS[status]) return;
+  const report = state.reports.find((item) => item.id === reportId);
+  if (!report) return;
+  report.status = status;
+  report.statusText = REPORT_STATUS_LABELS[status];
+  state.selectedReport = reportId;
+  saveReports();
+  renderReports();
+  showToast(`报告状态已更新为“${report.statusText}”`);
+}
+
 const equipmentData = [
   {
     id: "main-engine",
@@ -281,8 +319,8 @@ const state = {
   knowledgeLoading: false,
   selectedEquipment: "main-engine",
   chartMetric: "pressure",
-  reports: [...reportsSeed],
-  selectedReport: reportsSeed[0].id,
+  reports: loadStoredReports(),
+  selectedReport: loadStoredReports()[0]?.id || reportsSeed[0].id,
   monitorRefreshedAt: "14:31:52",
   monitoringData: null,
   monitoringAlerts: null,
@@ -943,6 +981,8 @@ function statusClass(status) {
 function renderReports() {
   let selected = state.reports.find((report) => report.id === state.selectedReport) || state.reports[0];
   state.selectedReport = selected.id;
+  const closedCount = state.reports.filter((report) => report.status === "done").length;
+  const closureRate = state.reports.length ? Math.round((closedCount / state.reports.length) * 1000) / 10 : 0;
   const rows = state.reports
     .map(
       (report) => `
@@ -954,7 +994,11 @@ function renderReports() {
             </div>
           </td>
           <td>${escapeHtml(report.equipment)}</td>
-          <td><span class="status-badge ${statusClass(report.status)}">${report.statusText}</span></td>
+          <td>
+            <select class="report-status-select ${statusClass(report.status)}" data-report-status="${escapeHtml(report.id)}" aria-label="修改“${escapeHtml(report.title)}”的状态">
+              ${Object.entries(REPORT_STATUS_LABELS).map(([value, label]) => `<option value="${value}" ${report.status === value ? "selected" : ""}>${label}</option>`).join("")}
+            </select>
+          </td>
           <td>${report.date}</td>
           <td>${escapeHtml(report.owner)}</td>
           <td><button class="table-action" aria-label="更多操作">${icon("more")}</button></td>
@@ -972,13 +1016,13 @@ function renderReports() {
     <div class="stats-grid">
       <div class="stat-card" style="--stat-accent:#dff7f2;--stat-color:#087f78;--stat-bg:#eefcf9">
         <div class="stat-top"><span>本月报告</span><span class="stat-icon">${icon("report")}</span></div>
-        <div class="stat-value"><strong>38</strong><span>份</span></div>
-        <div class="stat-foot"><em>+16.7%</em> 环比上月</div>
+        <div class="stat-value"><strong>${state.reports.length}</strong><span>份</span></div>
+        <div class="stat-foot"><em>实时</em> 当前登记报告</div>
       </div>
       <div class="stat-card" style="--stat-accent:#e3efff;--stat-color:#3576c8;--stat-bg:#eff6ff">
         <div class="stat-top"><span>已闭环</span><span class="stat-icon">${icon("check")}</span></div>
-        <div class="stat-value"><strong>31</strong><span>份</span></div>
-        <div class="stat-foot"><em>81.6%</em> 闭环率</div>
+        <div class="stat-value"><strong>${closedCount}</strong><span>份</span></div>
+        <div class="stat-foot"><em>${closureRate}%</em> 闭环率</div>
       </div>
       <div class="stat-card" style="--stat-accent:#fff1d8;--stat-color:#b56f09;--stat-bg:#fff8eb">
         <div class="stat-top"><span>平均诊断耗时</span><span class="stat-icon">${icon("clock")}</span></div>
@@ -1871,6 +1915,7 @@ function createWorkOrder() {
       "依据智能诊断建议创建。优先切换备用滑油泵并检查吸油滤器压差，随后核验调压阀与轴瓦间隙，完成后记录滑油压力恢复情况。",
   });
   state.selectedReport = id;
+  saveReports();
   showToast("维修工单已生成，可在诊断报告中继续跟进");
 }
 
@@ -2053,6 +2098,8 @@ document.addEventListener("click", (event) => {
     return;
   }
 
+  if (event.target.closest("[data-report-status]")) return;
+
   const reportRow = event.target.closest("[data-report-id]");
   if (reportRow) {
     state.selectedReport = reportRow.dataset.reportId;
@@ -2222,6 +2269,7 @@ document.addEventListener("submit", (event) => {
       summary,
     });
     state.selectedReport = id;
+    saveReports();
     closeModal();
     renderReports();
     showToast("诊断报告已创建");
@@ -2245,6 +2293,10 @@ document.addEventListener("input", (event) => {
 });
 
 document.addEventListener("change", (event) => {
+  if (event.target.matches("[data-report-status]")) {
+    updateReportStatus(event.target.dataset.reportStatus, event.target.value);
+    return;
+  }
   if (event.target.id === "graph-entry-select") {
     state.graphEntry = event.target.value;
     state.graphData = null;
