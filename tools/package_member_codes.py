@@ -196,6 +196,10 @@ SPECS = [
 
 EXCLUDE_PARTS = {"__pycache__", ".pytest_cache", "target"}
 EXCLUDE_SUFFIXES = {".pyc", ".pyo", ".npz"}
+COMMON_FILES = [
+    "团队分工/07_代码归属清单.csv",
+    "团队分工/快照/代码归属清单_快照.png",
+]
 
 
 def _version() -> str:
@@ -224,7 +228,7 @@ def main() -> None:
         output = OUT_DIR / spec["filename"]
         files: list[tuple[Path, str]] = []
         seen = set()
-        for relative in spec["owned"]:
+        for relative in spec["owned"] + COMMON_FILES:
             path = ROOT / relative
             if not path.is_file():
                 raise FileNotFoundError(f"{spec['member']} 缺少归属文件: {relative}")
