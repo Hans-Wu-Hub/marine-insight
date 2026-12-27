@@ -1,5 +1,6 @@
-"""生成《船擎智检演示讲解文稿》DOCX 与 Markdown。
+"""生成《船擎智检网页演示讲解文稿》DOCX 与 Markdown。
 
+这是不插入 PPT 的纯网页实操版，原《船擎智检演示讲解文稿》已改为 PPT 逐页配合版。
 内容口径与当前 Java 后端交付材料保持一致：
 Java 17 + Spring Boot、ONNX Runtime Java bge、llama.cpp Java 绑定 Qwen2.5-0.5B-Instruct、
 内部 74 题自动回归（非专家盲评）。
@@ -19,8 +20,8 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "deliverables"
-DOCX_PATH = OUT_DIR / "船擎智检演示讲解文稿.docx"
-MD_PATH = OUT_DIR / "船擎智检演示讲解文稿.md"
+DOCX_PATH = OUT_DIR / "船擎智检_网页演示讲解文稿.docx"
+MD_PATH = OUT_DIR / "船擎智检_网页演示讲解文稿.md"
 
 TITLE = "船擎智检系统演示讲解文稿"
 SUBTITLE = "面向船舶装备故障诊断的智能问答系统 · 答辩现场与三分钟演示视频通用"

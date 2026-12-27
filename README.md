@@ -105,9 +105,13 @@ python -m tools.evaluate_java_backend --base-url http://127.0.0.1:4173
 - 成员独立包：deliverables/团队成员代码包/
 - 完整提交包：deliverables/船擎智检_提交包_full.zip
 - 团队说明：团队分工/00_先看这里.md
-- 七位？实际为五位成员的角色、使用说明、学习与操作文档：团队分工/
+- 五位成员的角色、使用说明、学习与操作文档：团队分工/
+- 项目简介PPT（Java版）：deliverables/船擎智检_项目简介_Java版.pptx
+- PPT逐页演示讲解文稿：deliverables/船擎智检演示讲解文稿.docx（已插入9页幻灯片，同名.md为Markdown版，页面预览在deliverables/PPT页面预览/）
+- 纯网页演示讲解文稿（3分钟/6分钟/60秒版）：deliverables/船擎智检_网页演示讲解文稿.docx
+- 答辩问答准备：deliverables/船擎智检答辩问答准备.docx
 
-成员包和提交包已按Java后端更新；旧Python版只保留为legacy对照，不计入当前Java后端主责代码。
+成员包和提交包已按Java后端更新；旧Python版（含旧版项目简介PPT）只保留在deliverables/legacy-python作legacy对照，不计入当前Java后端主责代码。
 
 ## Docker
 
