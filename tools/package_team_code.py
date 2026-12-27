@@ -17,6 +17,7 @@ ARCHIVE_ROOT = "船擎智检_五人分工代码包"
 INCLUDE = [
     "团队分工",
     "backend",
+    "java-backend",
     "data",
     "docs",
     "tools",

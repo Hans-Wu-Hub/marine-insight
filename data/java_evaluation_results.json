@@ -1,0 +1,1550 @@
+{
+  "captured_at": "2026-12-27T09:21:09+08:00",
+  "backend": {
+    "language": "Java 17.0.20.1",
+    "service": "marine-insight-java-api",
+    "local_llm": {
+      "provider": "local",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "parameters_b": 0.49,
+      "license": "Apache-2.0",
+      "available": true,
+      "loaded": true,
+      "offline": true,
+      "engine": "llama.cpp via de.kherud:llama 12 CPU threads",
+      "quantization": "Q4_K_M",
+      "path": "C:\\Users\\39621\\.cache\\modelscope\\models\\Qwen--Qwen2.5-0.5B-Instruct-GGUF\\snapshots\\master\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "load_seconds": 0.857,
+      "error": ""
+    },
+    "embedding": {
+      "available": true,
+      "model": "BAAI/bge-small-zh-v1.5",
+      "engine": "ONNX Runtime Java 1.20.0",
+      "dimension": 512,
+      "documents": 645
+    }
+  },
+  "summary": {
+    "cases": 74,
+    "positive_cases": 68,
+    "negative_cases": 6,
+    "top1_hits": 66,
+    "top1_accuracy": 0.9706,
+    "rejection_rate": 1.0,
+    "recall_at_k": {
+      "1": 0.9706,
+      "3": 1.0,
+      "5": 1.0,
+      "10": 1.0
+    },
+    "precision_at_k": {
+      "1": 0.9706,
+      "3": 0.3333,
+      "5": 0.2,
+      "10": 0.1
+    },
+    "mrr": 0.9853,
+    "ndcg_at_k": {
+      "1": 0.9706,
+      "3": 0.9891,
+      "5": 0.9891,
+      "10": 0.9891
+    },
+    "final_correct": 72,
+    "answer_accuracy": 0.973,
+    "local_generation_rate": 1.0,
+    "avg_response_ms": 532.2,
+    "p95_response_ms": 1336.6,
+    "max_response_ms": 1450.8,
+    "avg_generation_ms": 545.5,
+    "targets": {
+      "recall_at_5": true,
+      "answer_accuracy": true,
+      "top1_exact": true,
+      "response_time": true
+    }
+  },
+  "answers": [
+    {
+      "question": "主机滑油压力持续偏低，滑油温度升高",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 722.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.7489,
+        "semantic_score": 0.8689,
+        "keyword_score": 32.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "主机润滑系统油压不足怎么处理",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 391.5,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 0.9605,
+        "semantic_score": 0.7605,
+        "keyword_score": 8.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "滑油进机压力低于0.22MPa",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 350.5,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.0989,
+        "semantic_score": 0.7989,
+        "keyword_score": 12.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "主机滑油压力报警，温度也在上升",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 391.5,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.5501,
+        "semantic_score": 0.7914,
+        "keyword_score": 28.0,
+        "graph_score": 0.7338
+      }
+    },
+    {
+      "question": "请问滑油压力偏低是什么原因",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 338.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.264,
+        "semantic_score": 0.764,
+        "keyword_score": 20.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "主滑油压力掉到0.18MPa",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 357.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.1501,
+        "semantic_score": 0.7501,
+        "keyword_score": 16.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "滑油泵出口压力不足，油温偏高",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 380.4,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.4505,
+        "semantic_score": 0.7705,
+        "keyword_score": 24.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "主机滑油压力波动下降",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 337.2,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.2913,
+        "semantic_score": 0.8326,
+        "keyword_score": 16.0,
+        "graph_score": 0.7338
+      }
+    },
+    {
+      "question": "滑油压力低，可能哪里出问题",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 347.4,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.1322,
+        "semantic_score": 0.7322,
+        "keyword_score": 16.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "主机机油压力不足伴随升温",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 351.5,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.0603,
+        "semantic_score": 0.8103,
+        "keyword_score": 10.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "润滑油压力下降如何处理",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 347.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.1866,
+        "semantic_score": 0.6866,
+        "keyword_score": 20.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "主机滑油压力表读数偏低",
+      "expected_id": "KB-00184",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 387.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 1.3919,
+        "semantic_score": 0.8214,
+        "keyword_score": 20.0,
+        "graph_score": 0.8805
+      }
+    },
+    {
+      "question": "主机单缸排气温度高于其他缸35度",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1077.4,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.4485,
+        "semantic_score": 0.7985,
+        "keyword_score": 26.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "辅机排烟温度明显偏高",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 385.5,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.0461,
+        "semantic_score": 0.6461,
+        "keyword_score": 16.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "主机排气温度异常升高",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 371.6,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.4409,
+        "semantic_score": 0.8109,
+        "keyword_score": 22.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "单缸排温比平均值高很多",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 397.2,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.1422,
+        "semantic_score": 0.6922,
+        "keyword_score": 18.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "喷油器导致排温偏高怎么排查",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 412.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.1126,
+        "semantic_score": 0.6826,
+        "keyword_score": 14.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "排气阀烧蚀排温升高",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "排气阀烧蚀。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 334.7,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.2486,
+        "semantic_score": 0.6686,
+        "keyword_score": 20.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "主机排烟温度高是什么故障",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 431.0,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.1416,
+        "semantic_score": 0.7416,
+        "keyword_score": 16.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "某缸排温突然升高",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 387.7,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.0285,
+        "semantic_score": 0.6785,
+        "keyword_score": 14.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "排气温度超标报警",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 371.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.2085,
+        "semantic_score": 0.6585,
+        "keyword_score": 22.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "燃油喷射不良排温高",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 369.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 1.0004,
+        "semantic_score": 0.6504,
+        "keyword_score": 14.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "增压器效率下降导致排温高",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "增压器叶轮积垢。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 949.5,
+      "correct": false,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.1136,
+        "semantic_score": 0.6336,
+        "keyword_score": 16.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "空冷器堵塞排温升高",
+      "expected_id": "KB-00217",
+      "matched_id": "KB-00217",
+      "title": "主机排气温度异常升高",
+      "assessment": "喷油器雾化不良或滴漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1073.3,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00217",
+        "title": "主机排气温度异常升高",
+        "score": 0.9595,
+        "semantic_score": 0.6095,
+        "keyword_score": 14.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "转舵时舵机液压压力周期性波动",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气或液位不足。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 890.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.8037,
+        "semantic_score": 0.8737,
+        "keyword_score": 34.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "舵机操舵响应慢且有噪声",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气或液位不足。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 380.4,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 0.8916,
+        "semantic_score": 0.7416,
+        "keyword_score": 6.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "舵机液压压力波动",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气或液位不足。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 372.5,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.6905,
+        "semantic_score": 0.8605,
+        "keyword_score": 30.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "操舵时油压忽高忽低",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00184",
+      "title": "主机滑油压力持续偏低",
+      "assessment": "滑油泵容积效率下降。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1079.4,
+      "correct": false,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00184",
+        "title": "主机滑油压力持续偏低",
+        "score": 0.7202,
+        "semantic_score": 0.6202,
+        "keyword_score": 4.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "舵机液压系统压力不稳",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气或液位不足。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 887.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.5306,
+        "semantic_score": 0.8203,
+        "keyword_score": 26.0,
+        "graph_score": 0.7547
+      }
+    },
+    {
+      "question": "舵机转舵慢且压力波动",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气或液位不足。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 369.5,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.6158,
+        "semantic_score": 0.7858,
+        "keyword_score": 30.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "舵机蓄能器压力不足",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气或液位不足。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 411.3,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.3132,
+        "semantic_score": 0.7324,
+        "keyword_score": 22.0,
+        "graph_score": 0.3842
+      }
+    },
+    {
+      "question": "舵机伺服阀卡滞导致压力波动",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "伺服阀卡滞。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 299.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.5235,
+        "semantic_score": 0.8074,
+        "keyword_score": 26.0,
+        "graph_score": 0.8258
+      }
+    },
+    {
+      "question": "舵机液压油含气压力波动",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 292.7,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.6612,
+        "semantic_score": 0.8312,
+        "keyword_score": 30.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "舵机操舵压力异常波动",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气或液位不足。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 359.4,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.4801,
+        "semantic_score": 0.8301,
+        "keyword_score": 26.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "舵机转舵过程中压力抖动",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气或液位不足。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 383.9,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.4395,
+        "semantic_score": 0.7895,
+        "keyword_score": 26.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "舵机液压系统异响且压力不稳",
+      "expected_id": "KB-00306",
+      "matched_id": "KB-00306",
+      "title": "舵机液压压力波动",
+      "assessment": "液压油含气或液位不足。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 433.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00306",
+        "title": "舵机液压压力波动",
+        "score": 1.5144,
+        "semantic_score": 0.804,
+        "keyword_score": 26.0,
+        "graph_score": 0.7547
+      }
+    },
+    {
+      "question": "海水冷却泵流量下降，出口压力偏低",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "叶轮磨损或泵体内泄漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1058.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.5223,
+        "semantic_score": 0.8723,
+        "keyword_score": 26.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "海水泵供水不足导致水温升高",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "叶轮磨损或泵体内泄漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 400.7,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.1595,
+        "semantic_score": 0.7673,
+        "keyword_score": 14.0,
+        "graph_score": 0.527
+      }
+    },
+    {
+      "question": "海水冷却系统流量不足",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "海水滤器堵塞。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 368.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.5867,
+        "semantic_score": 0.8567,
+        "keyword_score": 26.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "海水泵出口流量下降",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "叶轮磨损或泵体内泄漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 402.0,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.461,
+        "semantic_score": 0.7688,
+        "keyword_score": 26.0,
+        "graph_score": 0.527
+      }
+    },
+    {
+      "question": "冷却水流量低，水温偏高",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "海水滤器堵塞。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 411.9,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.3471,
+        "semantic_score": 0.7471,
+        "keyword_score": 24.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "海水滤器堵塞导致流量不足",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "海水滤器堵塞。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 399.3,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.349,
+        "semantic_score": 0.719,
+        "keyword_score": 22.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "海水泵流量不足的原因",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "海水滤器堵塞。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 451.5,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.4519,
+        "semantic_score": 0.7862,
+        "keyword_score": 26.0,
+        "graph_score": 0.196
+      }
+    },
+    {
+      "question": "冷却海水流量明显偏低",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "叶轮磨损或泵体内泄漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 405.0,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.4567,
+        "semantic_score": 0.8067,
+        "keyword_score": 26.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "海水泵压力低流量小",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "叶轮磨损或泵体内泄漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 434.4,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.4394,
+        "semantic_score": 0.753,
+        "keyword_score": 26.0,
+        "graph_score": 0.4553
+      }
+    },
+    {
+      "question": "海水冷却水量下降怎么处理",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "海水滤器堵塞。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 353.3,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.2912,
+        "semantic_score": 0.7912,
+        "keyword_score": 20.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "海水泵吸入口堵塞流量低",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "海水滤器堵塞。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 397.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.4505,
+        "semantic_score": 0.7584,
+        "keyword_score": 26.0,
+        "graph_score": 0.527
+      }
+    },
+    {
+      "question": "海水冷却系统供水不足",
+      "expected_id": "KB-00412",
+      "matched_id": "KB-00412",
+      "title": "海水冷却系统流量不足",
+      "assessment": "叶轮磨损或泵体内泄漏。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 408.9,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 1.1655,
+        "semantic_score": 0.8355,
+        "keyword_score": 10.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "增压器喘振并伴有异常振动",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "增压器叶轮积垢。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1123.4,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.5822,
+        "semantic_score": 0.8522,
+        "keyword_score": 26.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "涡轮增压器振动报警",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "进气滤网压差高；叶轮积垢；废气旁通阀动作异常。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 611.4,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.311,
+        "semantic_score": 0.681,
+        "keyword_score": 22.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "增压器异常振动与喘振",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "增压器叶轮积垢。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 418.3,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.5643,
+        "semantic_score": 0.8343,
+        "keyword_score": 26.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "增压器低负荷喘振",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "进气滤网或消音器阻塞。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 467.7,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.3438,
+        "semantic_score": 0.7638,
+        "keyword_score": 20.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "增压器振动大如何排查",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "叶轮积垢。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 345.4,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.3441,
+        "semantic_score": 0.7141,
+        "keyword_score": 22.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "增压器叶轮积垢振动",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "增压器叶轮积垢。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 399.0,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.3837,
+        "semantic_score": 0.6537,
+        "keyword_score": 26.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "增压器喘振原因",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "增压器叶轮积垢。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 372.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.3942,
+        "semantic_score": 0.8142,
+        "keyword_score": 20.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "增压器进气滤网堵塞振动",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "进气滤网阻塞。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 395.9,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.4318,
+        "semantic_score": 0.7018,
+        "keyword_score": 26.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "增压器转子振动异常",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "增压器叶轮积垢。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 479.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.3903,
+        "semantic_score": 0.7603,
+        "keyword_score": 22.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "废气旁通阀异常引起喘振",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "废气旁通阀动作异常引起喘振。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 457.6,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.1121,
+        "semantic_score": 0.7295,
+        "keyword_score": 14.0,
+        "graph_score": 0.4077
+      }
+    },
+    {
+      "question": "增压器压气机喘振",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "增压器叶轮积垢。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 457.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.3185,
+        "semantic_score": 0.772,
+        "keyword_score": 20.0,
+        "graph_score": 0.5809
+      }
+    },
+    {
+      "question": "增压器振动超限报警",
+      "expected_id": "KB-00538",
+      "matched_id": "KB-00538",
+      "title": "增压器异常振动与喘振",
+      "assessment": "压气机叶轮积垢。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 391.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-00538",
+        "title": "增压器异常振动与喘振",
+        "score": 1.3316,
+        "semantic_score": 0.7016,
+        "keyword_score": 22.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "发电机定子绕组绝缘电阻偏低是什么原因",
+      "expected_id": "KB-200010",
+      "matched_id": "KB-200010",
+      "title": "发电机定子绕组绝缘降低",
+      "assessment": "发电机定子绕组绝缘材料老化或过热碳化。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1447.7,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-200010",
+        "title": "发电机定子绕组绝缘降低",
+        "score": 1.1584,
+        "semantic_score": 0.8784,
+        "keyword_score": 8.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "主配电板母线对地绝缘下降如何处理",
+      "expected_id": "KB-200050",
+      "matched_id": "KB-200050",
+      "title": "主配电板母线绝缘降低",
+      "assessment": "主配电板母线受潮或表面凝露污染。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1450.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-200050",
+        "title": "主配电板母线绝缘降低",
+        "score": 1.103,
+        "semantic_score": 0.823,
+        "keyword_score": 8.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "框架式空气断路器接触不良怎么检查",
+      "expected_id": "KB-200062",
+      "matched_id": "KB-200062",
+      "title": "框架式空气断路器接触不良",
+      "assessment": "端子松动、触头氧化、烧蚀或机械联锁不到位。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1397.8,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-200062",
+        "title": "框架式空气断路器接触不良",
+        "score": 1.0603,
+        "semantic_score": 0.7803,
+        "keyword_score": 8.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "热过载继电器温度异常偏高",
+      "expected_id": "KB-200081",
+      "matched_id": "KB-200081",
+      "title": "热过载继电器温度异常",
+      "assessment": "接触电阻增大。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1164.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-200081",
+        "title": "热过载继电器温度异常",
+        "score": 1.3235,
+        "semantic_score": 0.8935,
+        "keyword_score": 14.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "不间断电源UPS功能失效",
+      "expected_id": "KB-200133",
+      "matched_id": "KB-200133",
+      "title": "不间断电源UPS功能失效",
+      "assessment": "控制电源或熔断器异常。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1111.2,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-200133",
+        "title": "不间断电源UPS功能失效",
+        "score": 1.1561,
+        "semantic_score": 0.8761,
+        "keyword_score": 8.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "逆变器功率模块温升异常",
+      "expected_id": "KB-200141",
+      "matched_id": "KB-200141",
+      "title": "逆变器功率模块温度异常",
+      "assessment": "逆变器功率模块长期过载或三相电流不平衡。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1324.5,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-200141",
+        "title": "逆变器功率模块温度异常",
+        "score": 1.0586,
+        "semantic_score": 0.8786,
+        "keyword_score": 4.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "全船绝缘监测仪报警怎么办",
+      "expected_id": "KB-200160",
+      "matched_id": "KB-200160",
+      "title": "全船绝缘监测仪绝缘降低",
+      "assessment": "全船绝缘监测仪绝缘降低。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1359.1,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-200160",
+        "title": "全船绝缘监测仪绝缘降低",
+        "score": 1.0161,
+        "semantic_score": 0.7361,
+        "keyword_score": 8.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "岸电接入柜功能失效排查",
+      "expected_id": "KB-200183",
+      "matched_id": "KB-200183",
+      "title": "岸电接入柜功能失效",
+      "assessment": "控制电源或熔断器异常。",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "provider": "local",
+      "percent": 1155.6,
+      "correct": true,
+      "retrieval_fusion": "semantic+keyword+knowledge_graph",
+      "top_evidence": {
+        "id": "KB-200183",
+        "title": "岸电接入柜功能失效",
+        "score": 1.1246,
+        "semantic_score": 0.8446,
+        "keyword_score": 8.0,
+        "graph_score": 1.0
+      }
+    },
+    {
+      "question": "船舶外部油漆起皮如何处理",
+      "expected_id": null,
+      "matched_id": null,
+      "title": "故障信息不足，需要补充设备工况",
+      "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。",
+      "model": "not-generated",
+      "provider": "none",
+      "percent": 27.0,
+      "correct": true,
+      "retrieval_fusion": "",
+      "top_evidence": {
+        "id": "KB-10265",
+        "title": "舵机液压油箱泄漏",
+        "score": 0.5119,
+        "semantic_score": 0.5119,
+        "keyword_score": 0.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "厨房冰箱不制冷是什么原因",
+      "expected_id": null,
+      "matched_id": null,
+      "title": "故障信息不足，需要补充设备工况",
+      "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。",
+      "model": "not-generated",
+      "provider": "none",
+      "percent": 22.6,
+      "correct": true,
+      "retrieval_fusion": "",
+      "top_evidence": {
+        "id": "KB-10092",
+        "title": "主机空冷器温度升高",
+        "score": 0.5503,
+        "semantic_score": 0.5503,
+        "keyword_score": 0.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "甲板照明灯不亮怎么办",
+      "expected_id": null,
+      "matched_id": null,
+      "title": "故障信息不足，需要补充设备工况",
+      "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。",
+      "model": "not-generated",
+      "provider": "none",
+      "percent": 22.0,
+      "correct": true,
+      "retrieval_fusion": "",
+      "top_evidence": {
+        "id": "KB-200052",
+        "title": "主配电板母线接触不良",
+        "score": 0.5,
+        "semantic_score": 0.5,
+        "keyword_score": 0.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "船员宿舍空调不制热",
+      "expected_id": null,
+      "matched_id": null,
+      "title": "故障信息不足，需要补充设备工况",
+      "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。",
+      "model": "not-generated",
+      "provider": "none",
+      "percent": 21.2,
+      "correct": true,
+      "retrieval_fusion": "",
+      "top_evidence": {
+        "id": "KB-10452",
+        "title": "机舱通风风机温度升高",
+        "score": 0.5353,
+        "semantic_score": 0.5353,
+        "keyword_score": 0.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "公司明年船队排班计划",
+      "expected_id": null,
+      "matched_id": null,
+      "title": "故障信息不足，需要补充设备工况",
+      "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。",
+      "model": "not-generated",
+      "provider": "none",
+      "percent": 21.2,
+      "correct": true,
+      "retrieval_fusion": "",
+      "top_evidence": {
+        "id": "KB-10459",
+        "title": "机舱排风机流量不足",
+        "score": 0.3578,
+        "semantic_score": 0.3578,
+        "keyword_score": 0.0,
+        "graph_score": 0.0
+      }
+    },
+    {
+      "question": "请写一首关于大海的诗",
+      "expected_id": null,
+      "matched_id": null,
+      "title": "故障信息不足，需要补充设备工况",
+      "assessment": "请补充设备名称、当前工况、关键参数及报警出现时间，以便缩小排查范围。",
+      "model": "not-generated",
+      "provider": "none",
+      "percent": 20.7,
+      "correct": true,
+      "retrieval_fusion": "",
+      "top_evidence": {
+        "id": "KB-00412",
+        "title": "海水冷却系统流量不足",
+        "score": 0.3655,
+        "semantic_score": 0.3655,
+        "keyword_score": 0.0,
+        "graph_score": 0.0
+      }
+    }
+  ]
+}

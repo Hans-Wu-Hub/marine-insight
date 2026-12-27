@@ -1,133 +1,118 @@
 # 船擎智检
 
-面向船舶装备故障诊断的离线检索增强问答系统。系统覆盖主机、舵机液压、辅助设备、增压和电气系统，提供知识图谱、混合检索、本地生成、对话管理和测试报告。
+面向船舶装备故障诊断的离线RAG系统。当前默认后端已经用Java重写，前端页面、接口路径、知识数据和功能保持不变。
 
-## 快速运行
+## 当前架构
 
-推荐 Python 3.11 至 3.13。首次部署时执行：
+| 层级 | 当前实现 |
+| --- | --- |
+| 前端 | 原有原生HTML、CSS、JavaScript，未重写 |
+| 后端 | Java 17、Spring Boot 3.4.5、Maven |
+| 语义向量 | ONNX Runtime Java加载bge-small-zh-v1.5 ONNX |
+| 本地生成 | llama.cpp Java绑定加载Qwen2.5-0.5B-Instruct-GGUF Q4_K_M |
+| 图谱 | Java六类本体、三路结构检索评分、Neo4j Java Driver |
+| 遥测 | Java HttpClient定时拉取、UCI适配、模拟与推送 |
+| 测试 | JUnit 5与Spring Boot Test；74题HTTP回归数据 |
+
+Java运行时不会导入Python，也不会调用Python问答服务。backend目录是旧Python原型，只作对照和模型准备参考，不再是默认启动后端。
+
+## 快速启动Java后端
+
+当前开发机已安装Java17、Maven和模型缓存，可直接运行：
 
 ~~~powershell
-python -m pip install -r backend/requirements.txt
-python -m tools.download_models
-python -m backend.app
+cd E:\Project
+.\start.ps1
 ~~~
 
-服务启动后访问 http://127.0.0.1:4173 。也可以运行 .\start.ps1。
+脚本在JAR不存在时自动执行Maven构建，然后启动Java后端。也可以手动：
 
-首次部署需要联网下载一次模型，之后模型从本机缓存加载。默认加载两个本地模型：
+~~~powershell
+cd E:\Project\java-backend
+mvn -q -DskipTests package
+$env:PORT="4173"
+java "-Dfile.encoding=UTF-8" -jar target\marine-insight-java.jar
+~~~
 
-| 用途 | 模型 | 规模 | 许可 |
+浏览器访问 http://127.0.0.1:4173 。启动日志应出现Spring Boot、Local Qwen GGUF ready和ONNX bge ready。实测启动约6秒。
+
+## 离线模型准备
+
+Java后端使用两个本地模型：
+
+| 用途 | 模型 | 大小或规模 | 许可 |
 | --- | --- | --- | --- |
-| 语义向量 | BAAI/bge-small-zh-v1.5 | 24M | MIT |
-| 诊断生成 | Qwen/Qwen2.5-0.5B-Instruct | 0.49B | Apache-2.0 |
+| 向量 | BAAI/bge-small-zh-v1.5 ONNX | 约24M | MIT |
+| 生成 | Qwen/Qwen2.5-0.5B-Instruct-GGUF Q4_K_M | 0.49B | Apache-2.0 |
 
-服务主进程启动时预热混合检索和本地生成模型，含长上下文预热推理实测约 18.1 秒后开始监听端口。可用环境变量调整：
+联网环境首次准备：
 
 ~~~powershell
-$env:MARINE_LOCAL_LLM_PATH = "D:\models\Qwen2.5-0.5B-Instruct"
-$env:MARINE_EMBEDDING_MODEL_PATH = "D:\models\bge-small-zh-v1.5"
-$env:MARINE_LLM_THREADS = "16"
-$env:MARINE_LLM_DTYPE = "float32"
-$env:MARINE_PRELOAD_LOCAL_LLM = "1"
+python -m tools.download_models
+python -m tools.build_model_manifest
 ~~~
 
-权重目录不存在或模型加载失败时，问答会回退到结构化知识模板。若填写了 OpenAI 兼容接口，系统优先使用远端模型，否则默认使用本地 Qwen。
+这里的Python只负责下载模型并将bge导出为ONNX，不参与后端运行。模型缓存约743MB，不写入Git。可用环境变量：
+
+~~~powershell
+$env:MARINE_EMBEDDING_MODEL_PATH="D:\models\bge-small-zh-v1.5"
+$env:MARINE_EMBEDDING_ONNX_PATH="D:\models\bge-small-zh-v1.5\onnx\model.onnx"
+$env:MARINE_LOCAL_LLM_GGUF_PATH="D:\models\qwen2.5-0.5b-instruct-q4_k_m.gguf"
+$env:MARINE_LLM_THREADS="12"
+~~~
+
+模型不可用时Java后端仍可回退到关键词与结构化模板，/api/health与回答中的model_provider会标明降级状态。
 
 ## 知识与图谱
 
-知识库共 645 条，包含 5 条高可信核心案例、560 条通用船机故障知识和 80 条电气专用故障知识。数据文件：
+645条知识与data/knowledge_units.jsonl保持不变。Java的OntologyService在内存中构建六类实体和五类关系：设备系统、零部件、故障现象、故障原因、维修步骤、注意事项；包含部件、发生于、导致、解决方案、安全注意。统计为1,096个实体、7,248条关系。
 
-- data/knowledge_units.jsonl：统一表示的知识单元，每行一条。
-- data/knowledge_graph.json：本体实例快照。
-- data/ontology_schema.json：六类实体和五类关系的机器可读定义。
-- docs/知识体系与术语规范.md：本体、术语、抽取、清洗和标注规范。
+配置NEO4J_URI、NEO4J_USER、NEO4J_PASSWORD后，Java Driver自动建立六个唯一约束并分批同步节点与关系。未配置或不可用时使用Java内存本体，/api/graph/stats的backend会如实显示java-memory或neo4j。
 
-本体包含 Equipment、Component、FaultPhenomenon、FaultCause、RepairStep、Precaution 六类实体。当前图谱有 1,096 个实体、7,248 条关系，覆盖主机、舵机液压、辅助设备、增压、电气五类装备。
+## RAG流程
 
-默认使用与 Neo4j 相同的本体构建 NetworkX 内存图。接入 Neo4j 时设置：
+1. Java读取问题并计算关键词规则分。
+2. ONNX Runtime Java计算32位浮点bge语义余弦分。
+3. Java本体计算现象、设备、部件、原因、步骤和注意事项的名称结构分。
+4. 融合公式为semantic + 0.025×keyword + 0.08×graph，返回Top-10及三路分项。
+5. 排名第一通过阈值时，只把该知识条目交给本地Qwen GGUF生成简短结论。
+6. Java后端回填结构化原因、步骤、注意事项、来源编号、传感器工况与模型/耗时。
 
-~~~powershell
-$env:NEO4J_URI = "bolt://localhost:7687"
-$env:NEO4J_USER = "neo4j"
-$env:NEO4J_PASSWORD = "password"
-python -m backend.graph_test
-~~~
+## 前端功能
 
-后端会自动创建六类节点的唯一约束，并批量同步全部节点和关系。未配置 NEO4J_URI 时不需要数据库服务。已使用 Neo4j Community 5.26.2 实际内核完成 Bolt 导入验证，数据库内为 1,096 个节点、7,248 条关系并创建六个唯一约束，证据见 docs/Neo4j验证报告.md 与 data/neo4j_verification.json。
+原有交互不变：七个后台页面、智能诊断、历史对话本地保存最近50组、最近答案Markdown导出、知识库搜索、主机/液压/电气图谱、设备监测、报告状态下拉编辑与本地保存、数据源和系统设置。
 
-## 混合检索与生成
+## 测试
 
-默认检索器把 bge-small-zh-v1.5 语义余弦分、规范化关键词命中分和故障图谱结构分融合，一次查询返回 Top-10 证据、三路分项得分和是否达到匹配阈值。图谱结构分由本体中的现象、设备、零部件、原因、步骤和注意事项名称计算，实际参与问答排序。生成流程只把排名第一且通过阈值的知识交给 Qwen，结构化原因、维修步骤和注意事项直接取自命中的知识条目，来源包含知识编号和手册或案例类别，避免模型脱离证据自由发挥。
-
-可通过环境变量切换降级模式：
+Java集成测试：
 
 ~~~powershell
-$env:MARINE_RETRIEVER = "semantic" # 语义向量 + 关键词 + 图谱结构融合
-$env:MARINE_RETRIEVER = "tfidf"    # 字符 n-gram 向量
-$env:MARINE_RETRIEVER = "keyword"  # 纯关键词
-$env:MARINE_RETRIEVER = "qdrant"   # Qdrant 向量 + 关键词
+cd E:\Project\java-backend
+mvn -q test
 ~~~
 
-重建索引：POST /api/rebuild-index。
-
-## 界面功能
-
-- 智能诊断：自然语言输入、快捷故障问题、本地模型结论、原因排序、处置步骤、参考来源和检索证据。
-- 历史对话：保存在浏览器本地存储，最多 50 组，可重新打开、新建和删除。
-- 答案导出：将最近一轮答案、依据、检索证据和模型信息导出为 Markdown 文档。
-- 知识图谱：选择主机、液压或电气条目，查看原因、维修步骤、零部件和注意事项之间的关系。
-- 故障知识库、设备监测、诊断报告、数据源管理、系统设置：保留筛选、预览、监测曲线、报告新建和配置功能；报告状态可直接在列表中切换为草稿、跟进中或已完成，并保存在浏览器本地。
-
-## 接口
-
-| 接口 | 说明 |
-| --- | --- |
-| GET /api/health | 服务、检索器、图谱和本地模型状态 |
-| POST /api/query | 混合检索、本地生成和证据回传 |
-| GET /api/knowledge | 知识列表与筛选 |
-| GET /api/graph/stats | 本体规模和类型统计 |
-| GET /api/graph/ontology | 实体、关系定义 |
-| GET /api/graph/subgraph/<id> | 某条故障知识的可视化子图 |
-| GET /api/monitoring、/api/sensors | 工况与告警 |
-| POST /api/sensors/refresh、/api/sensors/ingest | 刷新或推送船端数据 |
-| GET、PUT /api/settings | 读取或保存运行时配置 |
-
-## 测试与复现
+启动Java服务后的74题HTTP回归：
 
 ~~~powershell
-python -m backend.evaluate
-python -m tools.export_test_report
-python -m backend.smoke_test
-python -m backend.integration_test
-python -m backend.load_test
+python -m tools.evaluate_java_backend --base-url http://127.0.0.1:4173
 ~~~
 
-python -m tools.export_test_report 会重新运行完整问答链路，生成 deliverables/测试报告.md 和 data/evaluation_results.json。当前 74 条评测问题含 68 条正例与 6 条非领域负例，覆盖主机、液压、冷却、增压和电气；报告保留边界案例的失败记录。评测指标定义见 backend/evaluate.py，实测结果见交付目录中的测试报告。
+最新Java后端内部结果保存于data/java_evaluation_results.json：Recall@5 100.0%，自动口径最终解答准确率97.3%（72/74），Top-1 97.1%（66/68），拒绝率100%；响应平均约532毫秒、最大约1451毫秒；进程工作集约921MB、私有提交约1357MB，启动约6秒。自动结果不是官方或专家评分。
 
-## 数据与设置
+## 交付材料与分工
 
-工况默认读取 data/sensor_snapshot.json。外部遥测设置 MARINE_SENSOR_URL、MARINE_SENSOR_TOKEN、MARINE_SENSOR_INTERVAL，响应格式为包含 vessel 和 metrics 的 JSON。设置 MARINE_SENSOR_URL=uci://naval-propulsion 可读取 UCI 船用推进装置公开数据。
+- 团队总包：deliverables/船擎智检_五人分工代码包.zip
+- 成员独立包：deliverables/团队成员代码包/
+- 完整提交包：deliverables/船擎智检_提交包_full.zip
+- 团队说明：团队分工/00_先看这里.md
+- 七位？实际为五位成员的角色、使用说明、学习与操作文档：团队分工/
 
-设置持久化到 data/settings.json，敏感字段通过 API 返回时会掩码。
+成员包和提交包已按Java后端更新；旧Python版只保留为legacy对照，不计入当前Java后端主责代码。
 
-## 交付物
+## Docker
 
-- 项目概要：docs/项目概要介绍.md
-- 项目详细方案：docs/项目详细方案.md
-- 知识体系与术语规范：docs/知识体系与术语规范.md
-- 数据来源与标注审计：docs/数据来源与标注审计说明.md、docs/03-实体抽取与关系标注.md
-- Neo4j 实际运行验证：docs/Neo4j验证报告.md
-- 离线部署与模型清单：docs/离线部署与模型清单.md、data/model_manifest.json
-- 专家评测工具：docs/专家评测说明.md、deliverables/专家评测记录表.csv
-- 源代码调用关系图与关键代码截图：docs/源代码调用关系图.png、docs/code_*.png
-- 测试报告：deliverables/测试报告.md
-- 项目 PPT：deliverables/船擎智检_项目简介.pptx
-- 演示视频：deliverables/船擎智检_项目演示视频.mp4
-- Windows 可执行程序：deliverables/MarineInsight.exe
-- 完整压缩包：deliverables/船擎智检_提交包_full.zip
+Dockerfile已改为Maven构建Spring Boot JAR、JRE17运行的多阶段镜像。容器离线生成时需将宿主机模型缓存挂载到/root/.cache/modelscope。
 
-MarineInsight.exe 是轻量演示包，内置全部 645 条知识和图谱页面，使用关键词检索与结构化模板，便于在未安装 Python 的 Windows 电脑上双击运行。完整混合检索、本地开源生成模型及对话存储位于 Python 完整版中。模型权重约 1 GB，不写入 Git 仓库和源码压缩包，按上面的模型下载命令缓存到本机即可离线使用。
+## 旧Python版
 
-## 容器运行
-
-docker compose up --build -d 可启动服务。容器内使用本地模型时，把宿主机的 ModelScope 缓存目录挂载到 /root/.cache/modelscope；未挂载时使用 TF-IDF/模板回退。Qdrant 可通过 docker compose --profile qdrant 启动。
+旧版仍在backend、tools/export_test_report.py等文件中，可用于对照历史测试报告或复现早期PyTorch结果，但不得用它启动当前演示。旧版和Java版的内部回归准确率一致，Java版生成引擎为Q4_K_M，因此模型生成的自然语言句子可能与旧版略有不同，结构化原因、步骤与来源相同。

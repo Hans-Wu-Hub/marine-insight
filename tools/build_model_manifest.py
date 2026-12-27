@@ -16,18 +16,19 @@ SPECS = [
     {
         "id": "BAAI/bge-small-zh-v1.5",
         "cache_dir": "BAAI--bge-small-zh-v1.5",
-        "role": "中文语义向量嵌入",
+        "role": "Java ONNX Runtime中文语义向量嵌入",
         "parameters": "约 24M",
         "license": "MIT",
         "source": "https://modelscope.cn/models/BAAI/bge-small-zh-v1.5",
     },
     {
-        "id": "Qwen/Qwen2.5-0.5B-Instruct",
-        "cache_dir": "Qwen--Qwen2.5-0.5B-Instruct",
-        "role": "离线诊断结论生成",
+        "id": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "cache_dir": "Qwen--Qwen2.5-0.5B-Instruct-GGUF",
+        "role": "Java llama.cpp离线诊断结论生成",
         "parameters": "0.49B",
         "license": "Apache-2.0",
-        "source": "https://modelscope.cn/models/Qwen/Qwen2.5-0.5B-Instruct",
+        "quantization": "Q4_K_M",
+        "source": "https://modelscope.cn/models/Qwen/Qwen2.5-0.5B-Instruct-GGUF",
     },
 ]
 

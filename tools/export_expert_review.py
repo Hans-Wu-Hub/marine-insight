@@ -8,15 +8,20 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "data" / "evaluation_results.json"
+SOURCE = ROOT / "data" / "java_evaluation_results.json"
 OUTPUT = ROOT / "deliverables" / "专家评测记录表.csv"
 
 
 def main() -> None:
-    from backend.knowledge_data import KNOWLEDGE
-
     saved = json.loads(SOURCE.read_text(encoding="utf-8"))
-    by_id = {entry["id"]: entry for entry in KNOWLEDGE}
+    by_id = {
+        entry["id"]: entry
+        for entry in (
+            json.loads(line)
+            for line in (ROOT / "data" / "knowledge_units.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        )
+    }
     columns = [
         "序号", "测试问题", "系统标题", "系统结论摘要", "系统匹配编号",
         "系统建议原因", "系统建议步骤", "系统参考来源", "生成模型", "耗时ms",

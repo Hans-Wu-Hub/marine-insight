@@ -1,26 +1,29 @@
-# 05 RAG系统开发
+# 05 RAG系统开发（Java后端）
 
-## 检索
+## 处理流程
 
-`backend/vector_store.py` 提供四类检索后端：
+Java 17 Spring Boot接收POST /api/query，QaService调用RetrieverService一次完成三路检索：
 
-- semantic：bge-small-zh 语义余弦分 + 规范化关键词命中分 + 故障图谱结构分三路融合
-- tfidf：字符 n-gram TF-IDF 回退
-- keyword：纯关键词匹配
-- qdrant：本地持久化或外部 Qdrant 服务
+1. KeywordRetriever计算规范关键词与关键故障组合分。
+2. OnnxEmbeddingService用BertTokenizer编码，ONNX Runtime Java运行bge-small-zh-v1.5，取CLS向量并L2归一，与645条文档向量点积。
+3. OntologyService.retrievalScores根据本体中的现象、设备、部件、原因、步骤、注意事项名称计算结构分并归一。
+4. 融合分 = semantic + 0.025×keyword + 0.08×graph，排序返回Top-10。
+5. 仅排名第一且通过阈值时进入LocalLlamaService；否则返回信息不足、不调用生成模型。
+6. llama.cpp Java绑定用Qwen2.5-0.5B-Instruct GGUF Q4_K_M和Qwen聊天模板生成一句简短结论，温度0、TopK1、最大28 token。
+7. QaService回填原始知识的原因、步骤、症状、来源、传感器工况和三路证据，计算elapsed_ms。
 
-## 生成
+## Java类
 
-默认融合公式为 semantic_score + 0.025 × keyword_score + 0.08 × graph_score。图谱结构分由 backend/ontology.py 的 retrieval_scores() 根据现象标题、设备、零部件、故障原因和维修步骤等本体实体名称计算并归一化，不读取语义向量；因此图谱关系实际参与 Top-10 候选排序，不只是可视化。每条检索证据同时返回三个分项。
+- web/ApiController：REST接口。
+- rag/QaService：RAG编排。
+- retrieval/RetrieverService、KeywordRetriever：三路融合。
+- ml/BertTokenizer、OnnxEmbeddingService：ONNX语义向量。
+- ml/LocalLlamaService：GGUF加载、提示词、推理锁、LRU缓存与预热。
+- graph/OntologyService：结构检索与图谱。
+- sensor/SensorService：实时工况。
 
-`backend/qa_chain.py` 使用 LangChain Runnable 编排：
+## 离线与证据
 
-1. 一次融合检索得到排序、三路分项、Top-10 证据和匹配阈值
-2. 读取关联传感器实时工况
-3. 以命中知识为唯一事实上下文，调用本地 Qwen2.5-0.5B-Instruct 生成简短结论
-4. 从知识条目回填结构化原因、维修步骤、注意事项、来源编号与 Top-10 检索证据
-5. 将完整答案保存到浏览器对话历史，支持重新打开和 Markdown 导出
+bge ONNX与Qwen GGUF均本地读取。生成模型只接收命中知识，禁止补充知识外事实；原因和步骤直接来自结构化知识条目。Python旧版只作对照，不参与Java运行。
 
-## 离线能力
-
-bge-small-zh-v1.5 与 Qwen2.5-0.5B-Instruct 均从本机缓存通过 local_files_only 加载，不调用外部服务。未使用公网 API，模型权重来源分别为 BAAI 与 Qwen，Qwen 许可为 Apache-2.0。模型文件大小、SHA-256 与迁移方法见 离线部署与模型清单.md。仅当模型文件或推理依赖不可用时回退到结构化模板并明确标注 provider。
+Java实测74题Recall@5 100%、自动解答准确率97.3%、Top-1 97.1%，平均532ms、最大1451ms。报告中的自动口径不是专家评分。

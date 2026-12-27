@@ -1,24 +1,16 @@
-FROM python:3.11-slim
+FROM maven:3.9-eclipse-temurin-17 AS builder
+WORKDIR /build
+COPY java-backend/pom.xml ./pom.xml
+RUN mvn -q -DskipTests dependency:go-offline
+COPY java-backend/src ./src
+RUN mvn -q -DskipTests package
 
-ARG PIP_INDEX_URL=https://pypi.org/simple
-ENV PIP_INDEX_URL=$PIP_INDEX_URL
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-
+FROM eclipse-temurin:17-jre
 WORKDIR /app
-
-COPY backend/requirements.txt backend/requirements.txt
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
-RUN pip install --no-cache-dir -r backend/requirements.txt gunicorn
-
-COPY backend ./backend
-COPY app.js index.html styles.css README.md ./
-COPY data ./data
-
+COPY --from=builder /build/target/marine-insight-java.jar /app/marine-insight-java.jar
+COPY index.html app.js styles.css /app/
+COPY data /app/data
 ENV PORT=4173
+ENV MARINE_PROJECT_ROOT=/app
 EXPOSE 4173
-
-HEALTHCHECK --interval=20s --timeout=8s --start-period=45s --retries=5 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4173/api/health')" || exit 1
-
-CMD ["gunicorn", "-w", "2", "-b", "0.0.0.0:4173", "--timeout", "120", "backend.app:app"]
+CMD ["java", "-Dfile.encoding=UTF-8", "-jar", "/app/marine-insight-java.jar"]

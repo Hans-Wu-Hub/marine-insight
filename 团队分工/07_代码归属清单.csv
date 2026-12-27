@@ -1,51 +1,59 @@
 成员,角色,主责路径,职责说明,主要协作人
-成员一,项目负责人与RAG,backend/app.py,Flask接口与模块集成,成员二/成员三
-成员一,项目负责人与RAG,backend/qa_chain.py,三路检索与生成编排,成员二/成员四
-成员一,项目负责人与RAG,backend/vector_store.py,语义关键词图谱分数融合,成员二/成员四
-成员一,项目负责人与RAG,backend/local_llm.py,本地Qwen提示词加载预热推理,成员四/成员五
-成员一,项目负责人与RAG,backend/retrieval.py,纯关键词检索回退,成员四
-成员一,项目负责人与RAG,backend/settings.py,模型检索与传感器配置,成员五
-成员二,知识图谱与数据工程,backend/knowledge_data.py,645条规范知识维护,成员一/成员四
-成员二,知识图谱与数据工程,backend/ontology.py,六类实体五类关系与结构检索分,成员一/成员三
-成员二,知识图谱与数据工程,backend/graph_store.py,Neo4j同步与NetworkX回退,成员一/成员五
-成员二,知识图谱与数据工程,backend/graph_test.py,Neo4j基础连通检查,成员四
-成员二,知识图谱与数据工程,backend/sensors.py,遥测快照与问答工况关联,成员一
-成员二,知识图谱与数据工程,backend/uci_naval.py,UCI推进装置公开数据适配,成员一
-成员二,知识图谱与数据工程,backend/standalone.py,完整版独立入口维护,成员五
-成员二,知识图谱与数据工程,tools/build_artifacts.py,知识单元图谱本体与标注导出,成员四
-成员二,知识图谱与数据工程,tools/verify_neo4j.py,Bolt同步与Cypher验证报告,成员五
-成员二,知识图谱与数据工程,tools/neo4j_harness/,Neo4j5.26.2真实验证环境,成员五
-成员二,知识图谱与数据工程,data/knowledge_graph.json,图谱实例快照,成员四
-成员二,知识图谱与数据工程,data/knowledge_units.jsonl,规范化逐行知识,成员四
-成员二,知识图谱与数据工程,data/ontology_schema.json,机器可读本体定义,成员三
-成员二,知识图谱与数据工程,data/fault_cases_annotated.json,五条核心案例人工标注,成员四
-成员二,知识图谱与数据工程,data/neo4j_verification.json,实际数据库验证结果,成员五
+成员一,负责人与Java RAG,java-backend/pom.xml,Maven依赖与Java17构建,成员五
+成员一,负责人与Java RAG,java-backend/src/main/resources/application.properties,Spring Boot端口与配置,成员五
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/MarineInsightApplication.java,Spring Boot启动入口,成员五
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/web/ApiController.java,全部REST API与JSON契约,成员二/成员三
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/web/StaticController.java,原前端静态文件服务,成员三
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/rag/QaService.java,Java问答编排与证据回填,成员二/成员四
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/retrieval/RetrieverService.java,三路分数融合Top10顺序,成员二/成员四
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/retrieval/KeywordRetriever.java,Java关键词评分规则,成员四
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/ml/BertTokenizer.java,BERT中文分词与WordPiece,成员四
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/ml/OnnxEmbeddingService.java,ONNX Runtime Java语义向量,成员四/成员五
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/ml/LocalLlamaService.java,llama.cpp Java绑定Qwen GGUF推理,成员四/成员五
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/config/SettingsService.java,设置读写与密钥掩码,成员五
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/config/AppPaths.java,项目根与模型数据路径定位,成员二/成员五
+成员一,负责人与Java RAG,java-backend/src/main/java/com/marineinsight/config/WebConfig.java,Java CORS配置,成员三
+成员二,Java知识图谱与数据工程,java-backend/src/main/java/com/marineinsight/data/KnowledgeRepository.java,645条JSONL知识Java加载,成员一/成员四
+成员二,Java知识图谱与数据工程,java-backend/src/main/java/com/marineinsight/graph/OntologyService.java,六类实体五类关系与结构检索分,成员一/成员三
+成员二,Java知识图谱与数据工程,java-backend/src/main/java/com/marineinsight/graph/GraphDatabaseService.java,Neo4j Java Driver同步与内存回退,成员一/成员五
+成员二,Java知识图谱与数据工程,java-backend/src/main/java/com/marineinsight/sensor/SensorService.java,Java遥测快照刷新推送轮询,成员一
+成员二,Java知识图谱与数据工程,java-backend/src/main/java/com/marineinsight/sensor/UciNavalService.java,UCI公开数据Java适配,成员一
+成员二,Java知识图谱与数据工程,data/knowledge_units.jsonl,645条规范化知识,成员一/成员四
+成员二,Java知识图谱与数据工程,data/knowledge_graph.json,图谱实例快照,成员四
+成员二,Java知识图谱与数据工程,data/ontology_schema.json,机器可读本体定义,成员三
+成员二,Java知识图谱与数据工程,data/fault_cases_annotated.json,五条核心案例人工标注,成员四
+成员二,Java知识图谱与数据工程,data/neo4j_verification.json,Neo4j实际验证结果,成员五
+成员二,Java知识图谱与数据工程,data/sensor_snapshot.json,遥测初始快照,成员一
+成员二,Java知识图谱与数据工程,data/uci_naval_propulsion.txt,UCI推进装置公开数据,成员一
+成员二,Java知识图谱与数据工程,tools/verify_neo4j.py,Neo4j实际运行验证,成员五
+成员二,Java知识图谱与数据工程,tools/neo4j_harness/,Neo4j5.26.2内核验证环境,成员五
 成员三,前端与交互设计,index.html,后台外壳导航页签与图标,成员一/成员五
 成员三,前端与交互设计,styles.css,后台视觉响应式及控件命中区,成员五
 成员三,前端与交互设计,app.js,页面渲染接口交互历史导出图谱SVG报告状态,成员一/成员二
+成员三,前端与交互设计,团队分工/网站快照/,各成员负责板块最终网站快照,成员一/成员二/成员四/成员五
 成员三,前端与交互设计,docs/06-交互界面说明.md,界面功能与交互说明,成员五
-成员三,前端与交互设计,docs/code_app.png,前端关键代码截图,成员五
-成员四,算法评测与质量保障,backend/evaluate.py,74题回归和指标计算,成员一/成员二
-成员四,算法评测与质量保障,backend/smoke_test.py,13项冒烟与三路证据检查,成员一
-成员四,算法评测与质量保障,backend/integration_test.py,遥测到问答端到端联调,成员二
-成员四,算法评测与质量保障,backend/load_test.py,并发与延迟压测,成员一/成员五
-成员四,算法评测与质量保障,tools/export_test_report.py,内部回归报告生成,成员五
-成员四,算法评测与质量保障,tools/export_expert_review.py,空白专家盲评表生成,成员五
-成员四,算法评测与质量保障,deliverables/测试报告.md,逐题系统响应与指标报告,成员五
-成员四,算法评测与质量保障,deliverables/专家评测记录表.csv,待专家填写的盲评记录,成员五
-成员四,算法评测与质量保障,data/evaluation_results.json,机器可读逐题评测结果,成员一
-成员四,算法评测与质量保障,data/runtime_measurement.json,启动内存与推理资源记录,成员五
-成员四,算法评测与质量保障,docs/07-系统测试与优化.md,测试方法与结果边界,成员五
-成员五,部署文档与展示,backend/standalone_min.py,免依赖轻量EXE入口,成员三
-成员五,部署文档与展示,tools/package_deliverable.py,提交压缩包生成,成员四
-成员五,部署文档与展示,tools/package_team_code.py,五人分工代码包生成,成员一
-成员五,部署文档与展示,tools/download_models.py,离线模型下载,成员一
-成员五,部署文档与展示,tools/build_model_manifest.py,模型文件大小与哈希清单,成员一
-成员五,部署文档与展示,tools/make_code_screenshots.py,关键代码截图生成,成员三
-成员五,部署文档与展示,tools/draw_call_graph.py,源代码调用关系图生成,成员一
-成员五,部署文档与展示,tools/make_video.py,演示素材合成,成员三
-成员五,部署文档与展示,Dockerfile与docker-compose.yml,容器与图谱服务配置,成员一/成员二
-成员五,部署文档与展示,start.ps1与run_checks.ps1,启动与检查脚本,成员一/成员四
-成员五,部署文档与展示,README.md与PROJECT_STATUS.md,总说明与赛题对照,全体
-成员五,部署文档与展示,docs/01至08与补充说明,项目文档版本维护,各模块负责人
-成员五,部署文档与展示,deliverables下PPT视频EXE和压缩包,展示与最终封装,全体
+成员四,Java后端评测与质量保障,java-backend/src/test/java/com/marineinsight/JavaBackendIntegrationTest.java,JUnit5与Spring Boot Test,成员一/成员二
+成员四,Java后端评测与质量保障,tools/evaluate_java_backend.py,对Java JAR执行74题HTTP回归,成员一
+成员四,Java后端评测与质量保障,tools/export_java_test_report.py,Java后端内部测试报告生成,成员五
+成员四,Java后端评测与质量保障,tools/export_expert_review.py,空白专家盲评表生成,成员五
+成员四,Java后端评测与质量保障,data/java_evaluation_cases.json,74题问题与期望编号,成员一/成员二
+成员四,Java后端评测与质量保障,data/java_evaluation_results.json,Java后端逐题结果与性能,成员一
+成员四,Java后端评测与质量保障,deliverables/测试报告.md,Java后端内部回归测试报告,成员五
+成员四,Java后端评测与质量保障,deliverables/专家评测记录表.csv,待专家填写的空白记录,成员五
+成员四,Java后端评测与质量保障,data/runtime_measurement.json,Java启动与资源记录,成员五
+成员五,Java部署文档与展示,start.ps1,Java JAR启动与按需Maven构建,成员一
+成员五,Java部署文档与展示,run_checks.ps1,Java Maven测试入口,成员四
+成员五,Java部署文档与展示,Dockerfile,Java17 Maven多阶段镜像,成员一
+成员五,Java部署文档与展示,docker-compose.yml,Java服务与Qdrant/Neo4j编排,成员二
+成员五,Java部署文档与展示,java-backend/README.md,Java后端运行架构说明,成员一
+成员五,Java部署文档与展示,tools/download_models.py,下载bge与Qwen GGUF并导出ONNX,成员一
+成员五,Java部署文档与展示,tools/export_bge_onnx.py,导出ONNX Runtime Java向量模型,成员一
+成员五,Java部署文档与展示,tools/build_model_manifest.py,模型大小哈希清单,成员一
+成员五,Java部署文档与展示,tools/draw_call_graph.py,Java与前端调用关系图生成,成员一
+成员五,Java部署文档与展示,tools/make_code_screenshots.py,Java关键代码截图生成,成员一/成员二
+成员五,Java部署文档与展示,tools/capture_team_snapshots.py,最终网站快照采集,成员三
+成员五,Java部署文档与展示,tools/package_deliverable.py,提交包生成,成员四
+成员五,Java部署文档与展示,tools/package_team_code.py,含Java后端团队包生成,成员一
+成员五,Java部署文档与展示,tools/package_member_codes.py,五个Java成员包生成,全体
+成员五,Java部署文档与展示,团队分工/快照/,分工清单冻结CSV与高清PNG,全体
+成员五,Java部署文档与展示,README.md与PROJECT_STATUS.md,Java版总说明与赛题对照,全体

@@ -1,10 +1,10 @@
 {
-  "llm_base_url": "",
-  "llm_api_key": "",
-  "llm_model": "gpt-4o-mini",
-  "sensor_url": "",
-  "sensor_token": "",
-  "sensor_interval": 10,
-  "retriever": "semantic",
-  "deep_search": true
+  "llm_base_url" : "",
+  "llm_api_key" : "",
+  "llm_model" : "gpt-4o-mini",
+  "sensor_url" : "",
+  "sensor_token" : "",
+  "sensor_interval" : 10,
+  "retriever" : "semantic",
+  "deep_search" : true
 }

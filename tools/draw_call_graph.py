@@ -1,4 +1,4 @@
-"""根据当前模块依赖生成源代码调用关系图。"""
+"""生成Java后端与原前端之间的源代码调用关系图。"""
 
 from __future__ import annotations
 
@@ -16,126 +16,78 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "docs" / "源代码调用关系图.png"
 
 GROUPS = {
-    "前端": "#dbeafe",
-    "入口与工具": "#e5e7eb",
-    "问答编排": "#d1fae5",
-    "检索与模型": "#fef3c7",
-    "图谱与知识": "#ede9fe",
+    "原前端": "#dbeafe",
+    "Spring Web": "#ccfbf1",
+    "Java RAG流程": "#d1fae5",
+    "Java推理引擎": "#fef3c7",
+    "Java图谱数据": "#ede9fe",
+    "Java测试": "#fee2e2",
 }
 
 POSITIONS = {
-    "app.js": (0.0, 4.5),
-    "app.py": (1.6, 4.8),
-    "standalone_min.py": (0.0, 3.2),
-    "qa_chain.py": (3.3, 4.8),
-    "graph_store.py": (3.3, 2.9),
-    "ontology.py": (3.3, 1.4),
-    "knowledge_data.py": (6.0, 2.0),
-    "local_llm.py": (5.0, 5.4),
-    "vector_store.py": (5.0, 4.2),
-    "sensors.py": (5.0, 3.0),
-    "settings.py": (5.0, 1.7),
-    "retrieval.py": (6.0, 3.4),
-    "evaluate.py": (0.0, 1.4),
-    "build_artifacts.py": (0.0, 0.1),
+    "app.js": (0.0, 5.2),
+    "StaticController": (1.4, 5.7),
+    "ApiController": (1.5, 4.5),
+    "SettingsService": (3.0, 5.1),
+    "QaService": (3.1, 3.9),
+    "RetrieverService": (4.8, 4.5),
+    "KeywordRetriever": (4.8, 5.6),
+    "LocalLlamaService": (4.8, 3.1),
+    "OnnxEmbeddingService": (6.3, 4.5),
+    "BertTokenizer": (7.8, 5.1),
+    "SensorService": (4.9, 1.8),
+    "UciNavalService": (6.3, 1.3),
+    "OntologyService": (4.8, 0.2),
+    "GraphDatabaseService": (3.1, 0.6),
+    "KnowledgeRepository": (6.5, 0.0),
+    "JavaBackendIntegrationTest": (1.5, 2.2),
 }
 
 EDGES = [
-    ("app.js", "app.py"),
-    ("app.js", "standalone_min.py"),
-    ("app.py", "qa_chain.py"),
-    ("app.py", "graph_store.py"),
-    ("app.py", "ontology.py"),
-    ("app.py", "local_llm.py"),
-    ("standalone_min.py", "knowledge_data.py"),
-    ("standalone_min.py", "ontology.py"),
-    ("standalone_min.py", "retrieval.py"),
-    ("qa_chain.py", "vector_store.py"),
-    ("qa_chain.py", "sensors.py"),
-    ("qa_chain.py", "settings.py"),
-    ("qa_chain.py", "local_llm.py"),
-    ("vector_store.py", "knowledge_data.py"),
-    ("vector_store.py", "retrieval.py"),
-    ("vector_store.py", "settings.py"),
-    ("vector_store.py", "ontology.py"),
-    ("graph_store.py", "ontology.py"),
-    ("ontology.py", "knowledge_data.py"),
-    ("sensors.py", "settings.py"),
-    ("evaluate.py", "app.py"),
-    ("evaluate.py", "vector_store.py"),
-    ("build_artifacts.py", "ontology.py"),
-    ("build_artifacts.py", "knowledge_data.py"),
+    ("app.js", "StaticController"), ("app.js", "ApiController"),
+    ("ApiController", "QaService"), ("ApiController", "OntologyService"),
+    ("ApiController", "GraphDatabaseService"), ("ApiController", "SensorService"),
+    ("ApiController", "SettingsService"), ("ApiController", "LocalLlamaService"),
+    ("ApiController", "OnnxEmbeddingService"),
+    ("QaService", "RetrieverService"), ("QaService", "SensorService"),
+    ("QaService", "LocalLlamaService"),
+    ("RetrieverService", "KeywordRetriever"), ("RetrieverService", "OnnxEmbeddingService"),
+    ("RetrieverService", "OntologyService"), ("OnnxEmbeddingService", "BertTokenizer"),
+    ("OntologyService", "KnowledgeRepository"), ("OnnxEmbeddingService", "KnowledgeRepository"),
+    ("LocalLlamaService", "KnowledgeRepository"), ("SensorService", "UciNavalService"),
+    ("GraphDatabaseService", "OntologyService"), ("JavaBackendIntegrationTest", "ApiController"),
 ]
 
 
-def _color(node: str) -> str:
-    if node == "app.js":
-        return GROUPS["前端"]
-    if node in {"app.py", "standalone_min.py", "evaluate.py", "build_artifacts.py"}:
-        return GROUPS["入口与工具"]
-    if node == "qa_chain.py":
-        return GROUPS["问答编排"]
-    if node in {"local_llm.py", "vector_store.py", "retrieval.py", "sensors.py", "settings.py"}:
-        return GROUPS["检索与模型"]
-    return GROUPS["图谱与知识"]
+def color(node: str) -> str:
+    if node == "app.js": return GROUPS["原前端"]
+    if node in {"StaticController", "ApiController", "SettingsService"}: return GROUPS["Spring Web"]
+    if node in {"QaService", "RetrieverService", "KeywordRetriever"}: return GROUPS["Java RAG流程"]
+    if node in {"LocalLlamaService", "OnnxEmbeddingService", "BertTokenizer"}: return GROUPS["Java推理引擎"]
+    if node in {"SensorService", "UciNavalService", "OntologyService", "GraphDatabaseService", "KnowledgeRepository"}: return GROUPS["Java图谱数据"]
+    return GROUPS["Java测试"]
 
 
 def main() -> None:
     graph = nx.DiGraph()
     graph.add_nodes_from(POSITIONS)
     graph.add_edges_from(EDGES)
-    colors = [_color(node) for node in graph.nodes]
-    fig, ax = plt.subplots(figsize=(16, 10))
+    fig, ax = plt.subplots(figsize=(17, 10))
     fig.patch.set_facecolor("white")
-    nx.draw_networkx_edges(
-        graph,
-        POSITIONS,
-        ax=ax,
-        edge_color="#64748b",
-        arrows=True,
-        arrowsize=17,
-        width=1.35,
-        connectionstyle="arc3,rad=0.055",
-        node_size=6400,
-    )
-    nx.draw_networkx_nodes(
-        graph,
-        POSITIONS,
-        ax=ax,
-        node_color=colors,
-        edgecolors="#334155",
-        linewidths=1.0,
-        node_size=6400,
-    )
-    nx.draw_networkx_labels(
-        graph,
-        POSITIONS,
-        ax=ax,
-        font_size=9.0,
-        font_family="Microsoft YaHei",
-        font_color="#0f172a",
-    )
-    ax.set_title("船擎智检源代码调用关系图", fontfamily="Microsoft YaHei", fontsize=22, pad=20, color="#111827")
-    ax.text(
-        0.5,
-        -0.06,
-        "箭头 A → B 表示 A 导入、调用或编排 B；图谱与检索模块共同参与完整版问答链路",
-        transform=ax.transAxes,
-        ha="center",
-        va="top",
-        fontsize=11,
-        fontfamily="Microsoft YaHei",
-        color="#64748b",
-    )
-    ax.legend(
-        handles=[Patch(facecolor=color, edgecolor="#334155", label=label) for label, color in GROUPS.items()],
-        loc="lower right",
-        ncol=3,
-        frameon=False,
-        prop={"family": "Microsoft YaHei", "size": 10},
-    )
-    ax.set_xlim(-0.8, 6.9)
-    ax.set_ylim(-0.45, 5.95)
+    nx.draw_networkx_edges(graph, POSITIONS, ax=ax, edge_color="#64748b", arrows=True, arrowsize=17,
+                           width=1.4, connectionstyle="arc3,rad=0.055", node_size=8800)
+    nx.draw_networkx_nodes(graph, POSITIONS, ax=ax, node_color=[color(n) for n in graph.nodes],
+                           edgecolors="#334155", linewidths=1.0, node_size=8800)
+    nx.draw_networkx_labels(graph, POSITIONS, ax=ax, font_size=7.6,
+                            font_family="Arial", font_color="#0f172a")
+    ax.set_title("船擎智检Java后端与前端调用关系图", fontfamily="Microsoft YaHei", fontsize=22, pad=18, color="#111827")
+    ax.text(0.5, -0.055,
+            "原前端保持不变 → Spring Boot REST → Java三路RAG（ONNX向量 + llama.cpp GGUF + 图谱结构）→ 证据回填",
+            transform=ax.transAxes, ha="center", va="top", fontsize=11, fontfamily="Microsoft YaHei", color="#64748b")
+    ax.legend(handles=[Patch(facecolor=v, edgecolor="#334155", label=k) for k, v in GROUPS.items()],
+              loc="lower left", ncol=3, frameon=False, prop={"family": "Microsoft YaHei", "size": 9})
+    ax.set_xlim(-0.8, 8.8)
+    ax.set_ylim(-0.75, 6.15)
     ax.axis("off")
     plt.tight_layout()
     fig.savefig(OUTPUT, dpi=180, bbox_inches="tight", facecolor="white")

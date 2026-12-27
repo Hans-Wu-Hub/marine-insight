@@ -1,42 +1,29 @@
-# 成员一：项目负责人、RAG与后端架构
+# 成员一：项目负责人、Java RAG与后端架构
 
 ## 负责目标
 
-保证原型整体可集成，负责从用户问题到检索、证据、生成和接口返回的完整后端主链路，同时承担进度协调和接口变更裁决。
+统筹项目并把原Python问答后端完整重写为Java，保持现有前端和API行为不变。你负责Spring Boot入口、三路检索、ONNX向量、llama.cpp本地生成、问答编排和接口契约。
 
-## 主责文件
+## 主责Java文件
 
-- backend/app.py：Flask路由、静态页面、问答与图谱接口。
-- backend/qa_chain.py：LangChain编排、Top-10证据、原因步骤回填。
-- backend/vector_store.py：语义、关键词、图谱结构三路融合。
-- backend/local_llm.py：Qwen2.5-0.5B-Instruct本地加载、提示词和推理。
-- backend/retrieval.py：纯关键词匹配。
-- backend/settings.py：检索、模型和传感器设置。
+- java-backend/pom.xml、application.properties、MarineInsightApplication.java。
+- config/AppPaths.java、SettingsService.java、WebConfig.java。
+- web/ApiController.java、StaticController.java。
+- retrieval/KeywordRetriever.java、RetrieverService.java。
+- ml/BertTokenizer.java、OnnxEmbeddingService.java、LocalLlamaService.java。
+- rag/QaService.java。
 
-## 具体工作
+## 具体职责
 
-1. 维护 /api/health、/api/query、/api/knowledge、/api/settings 等接口返回格式。
-2. 融合 semantic_score、keyword_score、graph_score，输出 Top-10 证据和分项得分。
-3. 保证本地模型只接收排名第一且通过阈值的知识，不让模型自由补充知识外事实。
-4. 结构化原因、步骤、来源从知识条目回填，返回 model_provider、retriever、elapsed_ms、retrieval_fusion。
-5. 检查启动预热、单轮延迟、内存和离线状态，与成员四共同分析失败题。
-6. 负责成员的接口协调和代码合并，成员五发布前确认版本号。
+1. 保持 /api/query 等接口字段与前端兼容。
+2. 使用ONNX Runtime Java运行bge-small-zh-v1.5，CLS池化并L2归一。
+3. 使用llama.cpp Java绑定运行Qwen2.5-0.5B-Instruct GGUF Q4_K_M，只依据命中知识生成。
+4. 融合semantic、keyword、graph三路分数，返回Top-10及各分项。
+5. 处理本地模型缓存、启动预热、并发推理锁、超时和模板回退。
+6. 确认Java运行时不导入Python、不调用Python服务；Python仅作模型准备和旧版对照。
 
-## 与其他人接口
+## 验收
 
-- 接收成员二提供的 KNOWLEDGE、ontology.retrieval_scores 与 sensor_store。
-- 向成员三提供 /api/query、/api/graph、/api/monitoring 的JSON结构。
-- 向成员四提供可重复运行的问答流程与接口状态。
-- 向成员五提供模型环境变量、依赖版本与启动说明。
-
-## 验收命令与标准
-
-~~~powershell
-python -m backend.smoke_test
-python -m backend.evaluate
-~~~
-
-- /api/query 返回 matched_id、model_provider=local、retriever=hybrid。
-- retrieved 证据同时含 semantic_score、keyword_score、graph_score。
-- 当前内部回归：Recall@5 100%、自动口径解答准确率97.3%、最大响应约2.11秒。
-- 以上是内部自动回归，不将成员四生成的结果改写成官方或专家结论。
+- mvn -q test通过；/api/query返回model_provider=local、retriever=hybrid、retrieval_fusion=semantic+keyword+knowledge_graph。
+- Java后端74题内部回归：Recall@5 100%、自动解答准确率97.3%、Top-1 97.1%、最大1450.8ms。
+- 任意接口变更同步成员二、三、四、五。

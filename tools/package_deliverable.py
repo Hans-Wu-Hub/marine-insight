@@ -11,6 +11,7 @@ OUTPUT = OUT_DIR / "船擎智检_提交包_full.zip"
 
 INCLUDE = [
     "backend",
+    "java-backend",
     "data",
     "deliverables",
     "docs",
@@ -59,6 +60,8 @@ def main() -> None:
                     if file.suffix == ".npz":
                         continue
                     if file.suffix == ".zip" and relative.startswith("deliverables/"):
+                        continue
+                    if relative.startswith("deliverables/legacy-python/"):
                         continue
                     archive.write(file, relative)
     size_mb = OUTPUT.stat().st_size / 1048576

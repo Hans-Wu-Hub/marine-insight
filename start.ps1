@@ -1,20 +1,24 @@
 param(
-    [int]$Port = 4173
+    [int]$Port = 4173,
+    [switch]$Rebuild
 )
 
 $ErrorActionPreference = "Stop"
-Set-Location $PSScriptRoot
+$root = $PSScriptRoot
+$javaDir = Join-Path $root "java-backend"
+$jar = Join-Path $javaDir "target\marine-insight-java.jar"
 
-$venvDir = Join-Path $PSScriptRoot ".venv"
-if (-not (Test-Path $venvDir)) {
-    python -m venv $venvDir
+if ($Rebuild -or -not (Test-Path -LiteralPath $jar)) {
+    Push-Location $javaDir
+    try {
+        mvn -q -DskipTests package
+        if ($LASTEXITCODE -ne 0) { throw "Java后端构建失败" }
+    } finally {
+        Pop-Location
+    }
 }
 
-$python = Join-Path $venvDir "Scripts\python.exe"
-if (-not (Test-Path $python)) {
-    $python = "python"
-}
-
-& $python -m pip install -q -r backend\requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 $env:PORT = [string]$Port
-& $python -m backend.app
+$env:MARINE_PROJECT_ROOT = $root
+Set-Location $root
+java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -jar $jar

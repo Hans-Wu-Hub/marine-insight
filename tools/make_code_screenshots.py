@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from pygments import lex
-from pygments.lexers import JavascriptLexer, PythonLexer
+from pygments.lexers import JavaLexer, JavascriptLexer
 from pygments.token import Comment, Keyword, Name, Number, Operator, String, Token
 
 
@@ -15,11 +15,11 @@ OUT_DIR = ROOT / "docs"
 FONT_DIR = Path("C:/Windows/Fonts")
 
 SHOTS = [
-    ("code_ontology.png", "backend/ontology.py", "船擎智检 · 六类故障本体与安全规则", [(17, 65)], PythonLexer()),
-    ("code_graph_store.png", "backend/graph_store.py", "船擎智检 · Neo4j 约束、批量同步与规模统计", [(35, 104)], PythonLexer()),
-    ("code_local_llm.png", "backend/local_llm.py", "船擎智检 · 本地 Qwen 证据约束生成", [(148, 217)], PythonLexer()),
-    ("code_retrieval_fusion.png", "backend/ontology.py", "船擎智检 · 故障图谱结构检索评分", [(236, 313)], PythonLexer()),
-    ("code_qa_chain.png", "backend/qa_chain.py", "船擎智检 · 三路检索、工况关联、生成与证据回填", [(92, 167)], PythonLexer()),
+    ("code_ontology.png", "java-backend/src/main/java/com/marineinsight/graph/OntologyService.java", "船擎智检 Java · 六类实体、五类关系与安全规则", [(17, 84)], JavaLexer()),
+    ("code_graph_store.png", "java-backend/src/main/java/com/marineinsight/graph/GraphDatabaseService.java", "船擎智检 Java · Neo4j Driver 约束、同步与规模统计", [(35, 109)], JavaLexer()),
+    ("code_local_llm.png", "java-backend/src/main/java/com/marineinsight/ml/LocalLlamaService.java", "船擎智检 Java · llama.cpp Qwen GGUF 证据约束生成", [(107, 177)], JavaLexer()),
+    ("code_retrieval_fusion.png", "java-backend/src/main/java/com/marineinsight/retrieval/RetrieverService.java", "船擎智检 Java · 语义、关键词、图谱三路融合", [(46, 116)], JavaLexer()),
+    ("code_qa_chain.png", "java-backend/src/main/java/com/marineinsight/rag/QaService.java", "船擎智检 Java · RAG 编排、工况与证据回填", [(36, 110)], JavaLexer()),
     ("code_app.png", "app.js", "船擎智检 · 图谱加载、历史对话保存与报告状态更新", [(218, 230), (1351, 1370), (1923, 1938)], JavascriptLexer()),
 ]
 
