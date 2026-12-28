@@ -113,7 +113,7 @@ def docs_entries() -> list[tuple[Path, str]]:
     entries: list[tuple[Path, str]] = []
     for p in iter_files(ROOT / "docs"):
         entries.append((p, p.relative_to(ROOT).as_posix()))
-    for name in ("测试报告.md", "专家评测记录表.csv", "船擎智检答辩问答准备.docx", "船擎智检演示讲解文稿.docx", "船擎智检演示讲解文稿.md", "船擎智检演示口播稿.md", "船擎智检_非SpringBoot技术教程.docx", "船擎智检_非SpringBoot技术教程.md"):
+    for name in ("测试报告.md", "专家评测记录表.csv", "船擎智检答辩问答准备.docx", "船擎智检演示讲解文稿.docx", "船擎智检演示讲解文稿.md", "船擎智检演示口播稿.md"):
         p = ROOT / "deliverables" / name
         if p.exists():
             entries.append((p, f"deliverables/{name}"))
@@ -190,7 +190,7 @@ def submission_note(source_zip: bool = False) -> str:
         "",
         "1. 答辩 PPT（pptx）：01_答辩PPT/船擎智检_答辩PPT.pptx；首页已注明小组成员姓名、班级、学号。",
         "2. 带 README 的源代码（zip）：02_源代码/船擎智检_源代码.zip；README.md 含小组成员分工，压缩包内含 Java 后端、前端、数据、文档与核心工具。",
-        "3. 服务外包赛题相关文档材料（选交）：03_项目文档材料_选交/船擎智检_项目文档材料.zip；包含项目概要、详细方案、知识体系规范、图谱设计、实体标注、RAG 开发、界面说明、测试报告、专家评测表、答辩问答、演示讲解文稿与非SpringBoot技术教程。",
+        "3. 服务外包赛题相关文档材料（选交）：03_项目文档材料_选交/船擎智检_项目文档材料.zip；包含项目概要、详细方案、知识体系规范、图谱设计、实体标注、RAG 开发、界面说明、测试报告、专家评测表、答辩问答与演示讲解文稿。",
         "4. 管理后端开发小组心得及课程改进建议（doc）：04_心得报告/船擎智检_管理小组心得与课程改进建议.doc。",
         "5. 纯代码文件：05_纯代码文件/，为前端、Java 后端源码/测试、核心 tools 与启动脚本的未压缩副本，并附带运行数据与已构建的可执行 JAR，可直接运行 start.ps1 演示。",
         "",
@@ -217,7 +217,6 @@ def docs_note() -> str:
 - deliverables/测试报告.md、专家评测记录表.csv
 - deliverables/船擎智检答辩问答准备.docx
 - deliverables/船擎智检演示讲解文稿.docx / .md、船擎智检演示口播稿.md
-- deliverables/船擎智检_非SpringBoot技术教程.docx / .md（ONNX、bge、WordPiece、混合检索、llama.cpp、GGUF、遥测与离线运行教程）
 - README.md（含班级与成员分工）
 
 注意：测试报告中的 97.3% / 97.1% 等为团队内部自动回归指标，不是领域专家盲评；专家评测记录表判定栏留空，待真实专家填写。
@@ -254,8 +253,6 @@ def main() -> None:
     shutil.copy2(ROOT / "deliverables" / "船擎智检_管理小组心得与课程改进建议.doc", DEST / "04_心得报告" / "船擎智检_管理小组心得与课程改进建议.doc")
     make_source_zip(DEST / "02_源代码" / "船擎智检_源代码.zip")
     make_docs_zip(DEST / "03_项目文档材料_选交" / "船擎智检_项目文档材料.zip")
-    for name in ("船擎智检_非SpringBoot技术教程.docx", "船擎智检_非SpringBoot技术教程.md"):
-        shutil.copy2(ROOT / "deliverables" / name, DEST / "03_项目文档材料_选交" / name)
     copy_pure_code(DEST / "05_纯代码文件")
     (DEST / "00_提交清单与说明.md").write_text(submission_note(), encoding="utf-8")
     print(f"destination: {DEST}")
