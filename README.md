@@ -119,8 +119,8 @@ python -m tools.evaluate_java_backend --base-url http://127.0.0.1:4173
 - 完整提交包：deliverables/船擎智检_提交包_full.zip
 - 团队说明：团队分工/00_先看这里.md
 - 五位成员的角色、使用说明、学习与操作文档：团队分工/
-- 项目简介PPT（Java版，13页后端开发技术课设答辩版，含真实网站运行截图）：deliverables/船擎智检_项目简介_Java版.pptx
-- PPT逐页演示讲解文稿：deliverables/船擎智检演示讲解文稿.docx（已插入13页幻灯片与真实页面截图，同名.md为Markdown版，页面预览在deliverables/PPT页面预览/）
+- 项目简介PPT（Java版，15页后端开发技术课设答辩版，含 Spring Boot / Neo4j 学习专题与真实网站运行截图）：deliverables/船擎智检_项目简介_Java版.pptx
+- PPT逐页演示讲解文稿：deliverables/船擎智检演示讲解文稿.docx（已插入15页幻灯片与真实页面截图，同名.md为Markdown版，页面预览在deliverables/PPT页面预览/）
 - 纯网页演示讲解文稿（3分钟/6分钟/60秒版）：deliverables/船擎智检_网页演示讲解文稿.docx
 - 答辩问答准备：deliverables/船擎智检答辩问答准备.docx
 
