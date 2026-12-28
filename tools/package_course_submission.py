@@ -141,6 +141,20 @@ def copy_pure_code(dest: Path) -> None:
     for name in ("pom.xml", "README.md"):
         shutil.copy2(ROOT / "java-backend" / name, jb_dst / name)
     shutil.copytree(ROOT / "java-backend" / "src", jb_dst / "src", dirs_exist_ok=True)
+    # The uncompressed copy is also a directly runnable folder. Include the
+    # runtime data and the already-built executable JAR so start.ps1 does not
+    # depend on E:\Project or on rebuilding with Maven.
+    data_dst = dest / "data"
+    data_dst.mkdir(exist_ok=True)
+    for name in DATA_FILES:
+        p = ROOT / "data" / name
+        if p.exists():
+            shutil.copy2(p, data_dst / name)
+    jar = ROOT / "java-backend" / "target" / "marine-insight-java.jar"
+    if jar.exists():
+        target_dst = jb_dst / "target"
+        target_dst.mkdir(exist_ok=True)
+        shutil.copy2(jar, target_dst / jar.name)
     t_dst = dest / "tools"
     t_dst.mkdir(exist_ok=True)
     for name in CORE_TOOLS:
@@ -148,9 +162,13 @@ def copy_pure_code(dest: Path) -> None:
         if p.exists():
             shutil.copy2(p, t_dst / name)
     (dest / "README_纯代码目录.txt").write_text(
-        "本目录是从“船擎智检”项目中提取的纯代码与构建脚本：前端 index.html / styles.css / app.js，"
+        "本目录是“船擎智检”项目未压缩的代码副本：前端 index.html / styles.css / app.js，"
         "Java 后端 java-backend/src 与 pom.xml，模型/评测工具 tools/，以及启动脚本。\n"
-        "完整可运行的数据、文档、模型说明和团队分工见 02_源代码/船擎智检_源代码.zip 与 README.md。\n",
+        "为便于直接演示，目录同时附带运行所需的 data 数据文件和已构建的 java-backend/target/marine-insight-java.jar。\n"
+        "在 PowerShell 进入本目录运行 .\\start.ps1，然后访问 http://127.0.0.1:4173 。\n"
+        "本地模型权重约743 MB，使用当前用户的 ~/.cache/modelscope 缓存，不在本目录内；"
+        "缺少模型时后端会给出降级提示，完整离线部署方法见 02_源代码 压缩包内的 README.md。\n"
+        "完整文档、模型说明和团队分工见 02_源代码/船擎智检_源代码.zip 与 README.md。\n",
         encoding="utf-8",
     )
 
@@ -174,7 +192,7 @@ def submission_note(source_zip: bool = False) -> str:
         "2. 带 README 的源代码（zip）：02_源代码/船擎智检_源代码.zip；README.md 含小组成员分工，压缩包内含 Java 后端、前端、数据、文档与核心工具。",
         "3. 服务外包赛题相关文档材料（选交）：03_项目文档材料_选交/船擎智检_项目文档材料.zip；包含项目概要、详细方案、知识体系规范、图谱设计、实体标注、RAG 开发、界面说明、测试报告、专家评测表、答辩问答与演示讲解文稿。",
         "4. 管理后端开发小组心得及课程改进建议（doc）：04_心得报告/船擎智检_管理小组心得与课程改进建议.doc。",
-        "5. 纯代码文件：05_纯代码文件/，为前端、Java 后端源码/测试、核心 tools 与启动脚本的未压缩副本，便于直接查看。",
+        "5. 纯代码文件：05_纯代码文件/，为前端、Java 后端源码/测试、核心 tools 与启动脚本的未压缩副本，并附带运行数据与已构建的可执行 JAR，可直接运行 start.ps1 演示。",
         "",
         "说明：模型权重文件（bge ONNX、Qwen GGUF，缓存约 742 MB）不随源代码压缩包提交，下载与离线部署方法见源代码包 README.md 和 docs/离线部署与模型清单.md。",
     ]
@@ -206,11 +224,26 @@ def docs_note() -> str:
 
 
 def main() -> None:
+    DEST.mkdir(parents=True, exist_ok=True)
     if DEST.exists():
         resolved = DEST.resolve()
         if resolved != Path(r"D:\船擎智检_课程答辩提交材料").resolve():
             raise RuntimeError(f"unexpected destination: {resolved}")
-        shutil.rmtree(DEST)
+        # Keep the root and the pure-code directory itself. The user's
+        # PowerShell may currently be inside 05_纯代码文件, which prevents
+        # Windows from removing that directory even though its contents can
+        # be replaced in place.
+        for child in DEST.iterdir():
+            if child.name == "05_纯代码文件" and child.is_dir():
+                for nested in child.iterdir():
+                    if nested.is_dir():
+                        shutil.rmtree(nested)
+                    else:
+                        nested.unlink()
+            elif child.is_dir():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
     (DEST / "01_答辩PPT").mkdir(parents=True)
     (DEST / "02_源代码").mkdir(parents=True)
     (DEST / "03_项目文档材料_选交").mkdir(parents=True)
