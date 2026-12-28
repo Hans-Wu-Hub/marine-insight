@@ -123,6 +123,7 @@ python -m tools.evaluate_java_backend --base-url http://127.0.0.1:4173
 - PPT逐页演示讲解文稿：deliverables/船擎智检演示讲解文稿.docx（已插入16页幻灯片与真实页面截图，同名.md为Markdown版，页面预览在deliverables/PPT页面预览/）
 - 纯网页演示讲解文稿（3分钟/6分钟/60秒版）：deliverables/船擎智检_网页演示讲解文稿.docx
 - 答辩问答准备：deliverables/船擎智检答辩问答准备.docx
+- 非 Spring Boot 技术教程：deliverables/船擎智检_非SpringBoot技术教程.docx（33页，含 ONNX、bge、WordPiece、混合检索、GGUF、llama.cpp、遥测、离线部署与自测题；同名 .md 为 Markdown 版）
 
 成员包和提交包已按Java后端更新；旧Python版（含旧版项目简介PPT）只保留在deliverables/legacy-python作legacy对照，不计入当前Java后端主责代码。
 
