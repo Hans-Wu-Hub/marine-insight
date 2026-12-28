@@ -2,6 +2,20 @@
 
 面向船舶装备故障诊断的离线RAG系统。当前默认后端已经用Java重写，前端页面、接口路径、知识数据和功能保持不变。
 
+## 小组成员与分工
+
+班级：**24 软工 03 班**
+
+| 成员 | 姓名 | 学号 | 角色 | 主要分工 | 验收 / 交付 |
+| --- | --- | --- | --- | --- | --- |
+| 成员一 | 吴忧 | 20244350305 | 项目负责人、Java RAG 与后端架构 | Spring Boot API、QaService 问答编排、三路检索、ONNX bge、llama.cpp Qwen、接口协调 | JUnit 通过、本地 Qwen、三路证据、74 题回归 |
+| 成员二 | 李浚加 | 20244350303 | Java 知识图谱与数据工程 | OntologyService、GraphDatabaseService、KnowledgeRepository、SensorService、UCI、数据本体 | 1,096 个实体、7,248 条关系；图谱子图与遥测 API |
+| 成员三 | 邓荣祺 | 20244350309 | 前端与交互设计 | 保持原 HTML/CSS/JS 七个页面并与 Java API 联调；历史对话、答案导出、图谱 SVG、报告状态 | 所有页面与交互通过，保持原前端语言 |
+| 成员四 | 李睿峰 | 20244350320 | Java 评测与质量保障 | JUnit 集成测试、74 题 HTTP 回归、延迟与资源测量、失败分析、专家盲评表 | 自动口径解答 97.3%、Top-1 97.1%、最大 1.45 秒 |
+| 成员五 | 王晨屹 | 20244350332 | Java 部署、文档与展示 | Maven/JAR、JRE 17、Docker、模型清单、调用关系图、代码截图、文档与成员分包 | Java 启动可复现，材料同步 Java 版 |
+
+默认后端为 `java-backend`，运行时不导入、不调用 Python。Python 只用于模型下载与 ONNX 导出、旧版对照和 HTTP 评测客户端。
+
 ## 当前架构
 
 | 层级 | 当前实现 |
@@ -18,17 +32,16 @@ Java运行时不会导入Python，也不会调用Python问答服务。backend目
 
 ## 快速启动Java后端
 
-当前开发机已安装Java17、Maven和模型缓存，可直接运行：
+在解压后的项目根目录（包含 `start.ps1` 的目录）打开 PowerShell；已安装 Java 17、Maven 和模型缓存时可直接运行：
 
 ~~~powershell
-cd E:\Project
 .\start.ps1
 ~~~
 
 脚本在JAR不存在时自动执行Maven构建，然后启动Java后端。也可以手动：
 
 ~~~powershell
-cd E:\Project\java-backend
+cd java-backend
 mvn -q -DskipTests package
 $env:PORT="4173"
 java "-Dfile.encoding=UTF-8" -jar target\marine-insight-java.jar
